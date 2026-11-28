@@ -1,6 +1,6 @@
 # Game Off 2026 - Psychological Horror Prototype
 
-`0.1.6-proto` is a complete playable point-and-click horror prototype created for Game Off 2026.
+`0.1.7-proto` is a complete playable point-and-click horror prototype created for Game Off 2026.
 
 The player explores a liminal building by switching between the Normal reality and the Other Side, recovering memories, and following the truth behind a father's disappearance. The current prototype includes the full route from the Lobby to the Forest, revelation letter, ending evaluation, and restart loop.
 
@@ -16,7 +16,7 @@ Main Menu
   -> Forest
   -> Revelation Letter
   -> Ending
-  -> Restart to Lobby
+  -> Restart to Main Menu
 ```
 
 The ending depends on the number of optional Memories recovered:
@@ -54,7 +54,7 @@ The ending depends on the number of optional Memories recovered:
 | Right click | Examine |
 | SHIFT / HUD button | Switch reality in supported rooms |
 | Escape / Enter / Space | Advance or close the current story overlay |
-| Restart game | Reset runtime progress and return to the Lobby |
+| Restart game | Reset runtime progress and return to the Main Menu |
 
 ## Unity setup
 
@@ -105,15 +105,12 @@ Room-specific references:
 
 This is a game jam prototype, not a final release.
 
-The current `0.1.6-proto` candidate contains the complete loop, audio foundation, lighting systems, visual foundations, interaction feedback, and the Main Menu / Intro flow. Remaining work is delivery-oriented:
+The current `0.1.7-proto` release candidate contains the complete loop, audio foundation, lighting systems, visual foundations, interaction feedback, credits/dedication, and the Main Menu / Intro flow. Remaining work is delivery-oriented:
 
-- final letter and ending copy
-- final Story Overlay / antique-letter artwork
-- final credits presentation
-- optional Spanish localization if the delivery schedule remains safe
-- additional SFX, visual polish, and accessibility validation
-- validation of the candidate WebGL / Windows builds
+- final release build validation
 - private itch.io page testing before public submission
+- public GitHub / itch.io metadata verification
+- final artifact checks for WebGL and Windows
 
 ## Code health
 

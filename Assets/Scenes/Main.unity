@@ -147,8 +147,8 @@ Transform:
   m_GameObject: {fileID: 3782575}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -18, y: -10, z: 0}
-  m_LocalScale: {x: 4, y: 4, z: 1}
+  m_LocalPosition: {x: -17.25, y: -9.5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 323593157}
@@ -189,15 +189,15 @@ BoxCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
-    border: {x: 0.049999997, y: 0.049999997, z: 0.049999997, w: 0.049999997}
+    border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.16, y: 0.16}
+    oldSize: {x: 4, y: 2}
     newSize: {x: 14, y: 4}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.16, y: 0.16}
+  m_Size: {x: 4, y: 2}
   m_EdgeRadius: 0
 --- !u!212 &3782578
 SpriteRenderer:
@@ -225,7 +225,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -248,8 +248,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 10911, guid: 0000000000000000f000000000000000, type: 0}
-  m_Color: {r: 0.0047169924, g: 1, b: 0.20743698, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 8447aecfa8155e34897dc0cdc0bf6363, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -1047,7 +1047,6 @@ Transform:
   - {fileID: 579717978}
   - {fileID: 449775198}
   - {fileID: 323593157}
-  - {fileID: 1020804984}
   m_Father: {fileID: 1232907071}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &240745949
@@ -1943,6 +1942,7 @@ Transform:
   - {fileID: 3782576}
   - {fileID: 321088949}
   - {fileID: 240745950}
+  - {fileID: 1020804984}
   m_Father: {fileID: 235184494}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &354126088
@@ -1977,7 +1977,6 @@ Transform:
   - {fileID: 487310842}
   - {fileID: 803532680}
   - {fileID: 2036302251}
-  - {fileID: 2143808083}
   m_Father: {fileID: 1232907071}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &381934505
@@ -2812,7 +2811,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &590018794
 Transform:
   m_ObjectHideFlags: 0
@@ -2829,7 +2828,6 @@ Transform:
   - {fileID: 1648742831}
   - {fileID: 1349663637}
   - {fileID: 849505682}
-  - {fileID: 1966146471}
   m_Father: {fileID: 1232907071}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &605763469
@@ -3517,7 +3515,6 @@ Transform:
   - {fileID: 168096023}
   - {fileID: 2059141113}
   - {fileID: 1006877795}
-  - {fileID: 1961025058}
   m_Father: {fileID: 1232907071}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &817440293
@@ -4015,6 +4012,7 @@ Transform:
   - {fileID: 1021783998}
   - {fileID: 1878112358}
   - {fileID: 1198215901}
+  - {fileID: 1966146471}
   m_Father: {fileID: 590018794}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &943452006
@@ -4442,6 +4440,7 @@ Transform:
   - {fileID: 381934506}
   - {fileID: 818924707}
   - {fileID: 966445945}
+  - {fileID: 1961025058}
   m_Father: {fileID: 803572626}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1015603539
@@ -4504,12 +4503,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1020804983}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2, y: 1.5, z: -1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 12.5, y: -2, z: -1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 235184494}
+  m_Father: {fileID: 323593157}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1020804985
 MonoBehaviour:
@@ -4581,13 +4580,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 4, y: 4}
+    oldSize: {x: 3, y: 2}
     newSize: {x: 4, y: 4}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.5, y: 1.5}
+  m_Size: {x: 3, y: 2}
   m_EdgeRadius: 0
 --- !u!212 &1020804987
 SpriteRenderer:
@@ -4638,7 +4637,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 100
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: aa5cae508d76f4b4ba04a9770b7bfd95, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 00f371e543a60584aa98990c2cf9ac2c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -5061,12 +5060,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1099507577}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 12.75, y: 6, z: -1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1429042742}
+  m_Father: {fileID: 1351447787}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1099507579
 MonoBehaviour:
@@ -6205,7 +6204,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   useDebugStartRoom: 0
-  debugStartRoomId: forest
+  debugStartRoomId: basement
 --- !u!4 &1253440029
 Transform:
   m_ObjectHideFlags: 0
@@ -6517,7 +6516,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: bf8c4c41e175bce42b766aceaeda55fa, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 8011d8338be604042bab7656ab5f4f03, type: 3}
   m_Color: {r: 0.754717, g: 0.4805981, b: 0.4805981, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -6762,6 +6761,7 @@ Transform:
   - {fileID: 1297668469}
   - {fileID: 242158925}
   - {fileID: 60781734}
+  - {fileID: 1099507578}
   m_Father: {fileID: 1429042742}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1355921306
@@ -7538,7 +7538,6 @@ Transform:
   - {fileID: 2114568017}
   - {fileID: 840072521}
   - {fileID: 1351447787}
-  - {fileID: 1099507578}
   m_Father: {fileID: 1232907071}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1443049459
@@ -8514,7 +8513,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1675550462
 Transform:
   m_ObjectHideFlags: 0
@@ -10087,7 +10086,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.5, y: -0.25}
+  m_Offset: {x: 0.5, y: -2.75}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -10097,7 +10096,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 8, y: 12}
+  m_Size: {x: 8, y: 7}
   m_EdgeRadius: 0
 --- !u!212 &1889221580
 SpriteRenderer:
@@ -10425,12 +10424,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1961025057}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 7.02, y: 0.71, z: -1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 803572626}
+  m_Father: {fileID: 1006877795}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1961025059
 MonoBehaviour:
@@ -10523,7 +10522,7 @@ GameObject:
   - component: {fileID: 1966146473}
   - component: {fileID: 1966146472}
   m_Layer: 0
-  m_Name: memory_05_toolbox
+  m_Name: Toolbox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10537,12 +10536,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1966146470}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2, y: 1.5, z: -1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 13, y: 1.25, z: -1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 590018794}
+  m_Father: {fileID: 849505682}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1966146472
 MonoBehaviour:
@@ -10557,14 +10556,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractableBehaviour
   data:
-    id: memory_05_toolbox
+    id: toolbox
     displayName: Toolbox
-    description: A toolbox shows years of worn paint and repeated use.
-    descriptionInNormalReality: 
-    descriptionInOtherReality: The tools return me to my father's orchard and the quiet pride he found in helping others.
+    description: An old toolbox, sealed by rust and time.
+    descriptionInNormalReality: The toolbox is rusted shut. It looks like it has not been opened for years.
+    descriptionInOtherReality: The toolbox is open. Inside, worn tools seem to preserve memories of the orchard and a working life.
     memoryId: Memory_05
     interactionType: 0
-    visibleInNormalReality: 0
+    visibleInNormalReality: 1
     visibleInOtherReality: 1
     itemId: 
     requiredItemId: 
@@ -10572,10 +10571,10 @@ MonoBehaviour:
     resultFlag: Memory_05
     linkedRoomId: 
     consumeAfterUse: 0
-    requiresLantern: 0
-  normalSprite: {fileID: 0}
-  otherSideSprite: {fileID: 0}
-  useRealitySprites: 0
+    requiresLantern: 1
+  normalSprite: {fileID: -1973033327, guid: 45926c5e8a187b440aac822c7f16e1cb, type: 3}
+  otherSideSprite: {fileID: 1068192585, guid: 45926c5e8a187b440aac822c7f16e1cb, type: 3}
+  useRealitySprites: 1
 --- !u!61 &1966146473
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -10606,21 +10605,21 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: -0.2, y: -0.2}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 4, y: 4}
+    oldSize: {x: 4.5, y: 3}
     newSize: {x: 4, y: 4}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.5, y: 1.5}
+  m_Size: {x: 3.8, y: 2.1}
   m_EdgeRadius: 0
 --- !u!212 &1966146474
 SpriteRenderer:
@@ -10671,7 +10670,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 100
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: aa5cae508d76f4b4ba04a9770b7bfd95, type: 3}
+  m_Sprite: {fileID: -1973033327, guid: 45926c5e8a187b440aac822c7f16e1cb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -10886,7 +10885,8 @@ Transform:
   m_LocalPosition: {x: 6, y: -0.25, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 2143808083}
   m_Father: {fileID: 2036302251}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1993412826
@@ -10955,7 +10955,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.1, y: 0.5}
+  m_Offset: {x: 0, y: -2.0000002}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -10965,7 +10965,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 10.2, y: 9.7}
+  m_Size: {x: 10.2, y: 4.7000003}
   m_EdgeRadius: 0
 --- !u!212 &1993412828
 SpriteRenderer:
@@ -11997,7 +11997,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: d4a82d2e68eb41747856d6968e12d6e4, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 8011d8338be604042bab7656ab5f4f03, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -12113,7 +12113,7 @@ GameObject:
   - component: {fileID: 2143808085}
   - component: {fileID: 2143808084}
   m_Layer: 0
-  m_Name: memory_04_wall_clock
+  m_Name: Clock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12127,12 +12127,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2143808082}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2, y: 1.5, z: -1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -1.75, y: 2.5, z: -1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 354126089}
+  m_Father: {fileID: 1993412825}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2143808084
 MonoBehaviour:
@@ -12147,14 +12147,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractableBehaviour
   data:
-    id: memory_04_wall_clock
-    displayName: Broken Wall Clock
-    description: The clock has stopped at 11:30.
-    descriptionInNormalReality: 
-    descriptionInOtherReality: The stopped hands preserve the last ordinary conversation I shared with my father.
+    id: clock
+    displayName: Clock
+    description: The clock seems old. Its hands are gone, yet it still makes the passage of time feel uncertain.
+    descriptionInNormalReality: The clock seems old. Its hands are gone, yet it still makes the passage of time feel uncertain.
+    descriptionInOtherReality: The hands have returned, frozen at 11:30 as if this memory refuses to move forward.
     memoryId: Memory_04
     interactionType: 0
-    visibleInNormalReality: 0
+    visibleInNormalReality: 1
     visibleInOtherReality: 1
     itemId: 
     requiredItemId: 
@@ -12163,9 +12163,9 @@ MonoBehaviour:
     linkedRoomId: 
     consumeAfterUse: 0
     requiresLantern: 0
-  normalSprite: {fileID: 0}
-  otherSideSprite: {fileID: 0}
-  useRealitySprites: 0
+  normalSprite: {fileID: -1433506577, guid: 4d8c5272e3053174ba36db85b8bad880, type: 3}
+  otherSideSprite: {fileID: 1654824941, guid: 4d8c5272e3053174ba36db85b8bad880, type: 3}
+  useRealitySprites: 1
 --- !u!61 &2143808085
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -12196,7 +12196,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -12204,7 +12204,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 4, y: 4}
+    oldSize: {x: 2, y: 2}
     newSize: {x: 4, y: 4}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -12259,9 +12259,9 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 100
+  m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: aa5cae508d76f4b4ba04a9770b7bfd95, type: 3}
+  m_Sprite: {fileID: -1433506577, guid: 4d8c5272e3053174ba36db85b8bad880, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

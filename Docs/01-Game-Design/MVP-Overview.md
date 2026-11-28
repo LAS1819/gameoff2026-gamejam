@@ -1,7 +1,7 @@
-# Game Off 2026 - Prototype 0.1.5
+# Game Off 2026 - Prototype 0.1.7
 
-- Version: 0.1.6-proto
-- Updated: 2026-11-27
+- Version: 0.1.7-proto
+- Updated: 2026-11-28
 - Status: complete playable vertical slice
 - Current sprint: 4 - final polish, QA, and delivery
 
@@ -61,7 +61,7 @@ The Forest cannot return to the Basement. It is the terminal narrative route.
 
 - final copy and translations
 - final letter artwork
-- dedicated Credits scene
+- finalize the credits / dedication text and QA names
 - additional SFX
 - visual polish and accessibility checks
 - final WebGL and Windows build validation

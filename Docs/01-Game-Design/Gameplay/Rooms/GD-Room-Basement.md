@@ -1,6 +1,6 @@
 # GD Room - Basement Design
 
-> **Estado `0.1.6-proto`:** caja, manivela, válvula, vapor, manifestación, luz
+> **Estado `0.1.7-proto`:** caja, manivela, válvula, vapor, manifestación, luz
 > global, linterna activa y salida al Forest están implementados.
 
 - Versión 0.4

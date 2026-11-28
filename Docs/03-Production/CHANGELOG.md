@@ -2,6 +2,40 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.7-proto] - 2026-11-28 - Release checkpoint and final interaction fixes
+
+**Added:**
+
+- Added a third Ending overlay page for credits and the special dedication.
+- Named Memory interactables now use stable scene IDs: `clock` and `toolbox`.
+- Added Lantern gating to the Toolbox Memory 05 interaction.
+- Added explicit ownership rules for nested interactables, with exact ID/name matching before parent inheritance.
+
+**Changed:**
+
+- Updated the Library Clock to remain as a moving child of the Shelf Secret Door and keep its own `clock` data.
+- Updated the Basement Toolbox copy and sprites between the closed Normal state and the open Other Side state.
+- Retired the separate legacy SHIFT UI binding in favor of the centralized HUD controller.
+- Reduced repetitive runtime debug logging across room loading, reality changes, Lantern updates, examination, transitions and Forest depth.
+- Kept only meaningful warnings and errors for diagnostics and missing runtime state.
+
+**Fixed:**
+
+- Fixed nested `Clock` interactables inheriting `shelf_secret_door` data.
+- Fixed Computer Tower and Computer Monitor data binding after the hierarchy correction.
+- Fixed Wardrobe closed/open hitboxes inheriting and resolving the `wardrobe` data consistently.
+- Fixed Memory 05 discovery without an active Lantern.
+- Fixed Memory 04 and Memory 05 scene/catalog IDs to match their dedicated interactables.
+- Fixed repeated informational debug output that could grow to hundreds of Player Log entries during a complete playthrough.
+
+**Release:**
+
+- Version 0.1.7-proto is the safe checkpoint candidate for WebGL and Windows delivery.
+- This version preserves the complete playable loop and closes the final nested-interaction and Lantern-gating fixes.
+- The remaining work before publication is build validation, itch.io upload, and public metadata verification.
+
+---
+
 ## [0.1.6-proto] - 2026-11-27 - Lighting and Forest implementation
 
 **Added:**

@@ -1,6 +1,6 @@
 # Room Forest - Technical Spec
 
-> **Estado `0.1.6-proto`:** profundidad 1-6, sala final, carta, finales, luces
+> **Estado `0.1.7-proto`:** profundidad 1-6, sala final, carta, finales, luces
 > progresivas y
 > restart están implementados. Credits separado sigue siendo opcional.
 
@@ -534,9 +534,9 @@ When `Restart game` is pressed:
 
 1. reset flags and inventory;
 2. reset `ForestDepthLevel` to 1;
-3. load or return to the Lobby in Main;
+3. load or return to the Main Menu in Main;
 4. restore normal gameplay controls;
-5. unload the Credits scene.
+5. complete the third Credits / Dedication page in the Story Overlay.
 
 Credits should remain a small presentation scene, not a new gameplay manager.
 The existing `GameManager` owns progress, while a single `CreditsController`
