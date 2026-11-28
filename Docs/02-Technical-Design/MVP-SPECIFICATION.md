@@ -1,14 +1,14 @@
 # MVP Specification - Start here
 
-- Version: 0.1.6-proto
+- Version: 0.1.7-proto
 - Status: Complete playable prototype for test builds
 - Sprint: 4 - final polish, validation, and delivery
-- Last updated: 2026-11-27
+- Last updated: 2026-11-28
 - Primary scene: `Assets/Scenes/Main.unity`
 
 ## Prototype objective
 
-Provide one complete, testable game loop from the Lobby to a Memory-driven ending, then return to the Lobby.
+Provide one complete, testable game loop from the Lobby to a Memory-driven ending, then return to the Main Menu.
 
 ```text
 Lobby
@@ -18,7 +18,7 @@ Lobby
   -> Forest
   -> Revelation Letter
   -> Ending
-  -> Restart
+  -> Restart to Main Menu
 ```
 
 ## Playable systems
@@ -85,7 +85,7 @@ Implemented states:
 - configurable `memoryDiscoveryDuration` and manual Continue control
 - three ending variants
 - recovered Memories summary
-- restart to Lobby
+- restart to Main Menu
 
 ## Forest terminal flow
 
@@ -129,20 +129,19 @@ The prototype is accepted when:
 - Forest levels 1-5 change frames, light position and global intensity consistently
 - level 6 activates Table, ceiling light and Revelation Letter
 - no cursor-follow light is required for the current release
-- Restart resets flags, inventory, Forest depth, and active room
+- Restart resets flags, inventory, Forest depth, lantern state, and active room
 - Unity compiles without errors or warnings
 
 ## Sprint 4 work
 
-- final narrative copy and letter art
-- finalize the third Credits / Dedication page and QA names
-- optional English / Spanish localization if it does not endanger delivery
-- final SFX and audio polish
-- final accessibility pass
-- WebGL and Windows delivery build validation
-- itch.io private-draft and publication checks
-- shared HUD, font, inventory, cursor, and Memory presentation polish
-- room-by-room visual sweep
+- final narrative copy and letter art integrated
+- third Credits / Dedication page and QA names integrated
+- English delivery copy frozen
+- final SFX and audio polish integrated
+- final accessibility pass completed
+- nested-interaction hierarchy and Lantern gating stabilized
+- WebGL and Windows delivery build validation pending
+- itch.io private-draft and publication checks pending
 - Lantern and room/reality global-light baseline implemented in Sprint 4 Block 5; cursor-follow light deferred
 
 ## Technical rules

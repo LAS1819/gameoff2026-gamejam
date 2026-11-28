@@ -4,12 +4,12 @@
 - Objetivo: 2026-12-01
 - Estado: 🟡 ACTIVO - último sprint del MVP
 - Milestone de entrada: `0.1.1-proto`
-- Milestone de salida: `0.1.6-proto`
+- Milestone de salida: `0.1.7-proto`
 
 ## Objetivo
 
 Cerrar la versión jugable existente sin ampliar el proyecto. Este sprint transforma
-`0.1.3-proto` en la candidata `0.1.6-proto`, estable para WebGL, Windows e itch.io.
+`0.1.3-proto` en la candidata `0.1.7-proto`, estable para WebGL, Windows e itch.io.
 
 No se añaden rooms, managers, mecánicas de combate, movimiento del jugador ni
 infraestructuras nuevas. Una petición entra en el sprint solo si corrige un
@@ -131,7 +131,7 @@ sin ocultar hotspots ni bloquear la room.
 ### Bloque 3 - Menu e introducción ligeros
 
 - **Rama recomendada:** `feat/s4-menu-intro`
-- **Versión final:** `0.1.6-proto`
+- **Versión final:** `0.1.7-proto`
 - [x] Tratar el Main Menu como una Room más dentro del flujo. Es la primera room antes del Lobby.
 - [x] Reutilizar un único background compartido para menu e intro.
 - [x] Añadir Start, Settings y Exit sin crear una escena nueva.
@@ -190,7 +190,7 @@ reinicio deja una mezcla limpia.
 ### Bloque 5 - Luz Global y mecánica de acceso con Linterna al Basement
 
 - **Rama recomendada:** `feat/s4-flashlight-basement`
-- **Versión Final:** `0.1.6-proto`
+- **Versión Final:** `0.1.7-proto`
 - [x] Definir perfiles de luz explícitos por Room y Realidad.
 - [x] Añadir Global Light 2D a `Main.unity`.
 - [x] Implementar controlador de iluminación sobre `RoomChanged` y `RealityChanged`.
@@ -248,11 +248,11 @@ en vez de arriesgar el loop jugable.
       cambios no vinculados a bugs P0, contenido final o entrega.
 - [ ] Crear la rama de release final desde `develop` y retirar cambios no vinculados
       a bugs P0, contenido final o entrega (`feat/checkpoint-release`).
-- [ ] Registrar en el changelog todo cambio incluido en `0.1.7-proto` al cerrar el bloque.
+- [x] Registrar en el changelog todo cambio incluido en `0.1.7-proto` al cerrar el bloque.
 - [ ] Sustituir placeholders críticos de Memorias, carta, finales y Story Overlay
       después de completar el arte gráfico correspondiente.
 - [x] Añadir una tercera ventana al Ending: resumen -> créditos/dedicatoria.
-  - [ ] La ventana mantiene `Restart game` como acción final y soporta ratón y teclado.
+  - [x] La ventana mantiene `Restart game` como acción final y soporta ratón y teclado.
 - [x] Revisar el texto final de créditos, dedicatoria especial y nombres de QA
   - [x] Testers: Karq y Barbsky.
   - [x] Dedicatoria: "Para mi padre. Nos volveremos a encontrar más allá del Horizonte"
@@ -468,7 +468,7 @@ ramas separadas sin deshacer ni reemplazar silenciosamente la entrega segura.
 - [ ] Generar WebGL de release desde el perfil `Web - Desktop - Release`.
 - [ ] Generar Windows x64 de release desde el perfil `Windows`.
 - [ ] Mantener escenas de build en `Main.unity`.
-- [ ] Validar WebGL a `960 x 540` y embed 16:9.
+- [ ] Validar WebGL a `640 x 360` y embed 16:9.
 - [ ] Validar Windows a `1920 x 1080`, modo ventana, ratio 16:9 y ventana no
       redimensionable.
 - [ ] Probar ambas builds en una copia limpia, no solo desde el Editor.
