@@ -13,9 +13,16 @@ public class HUDStoryOverlayView
     private Label body;
     private Label memoryCount;
     private Label credits;
+    private VisualElement actions;
     private Button close;
     private Button restart;
     private StoryOverlayMode mode = StoryOverlayMode.Letter;
+    private int introPage;
+    private int endingPage;
+    private string introPageOneTitle;
+    private string introPageOneBody;
+    private string introPageTwoTitle;
+    private string introPageTwoBody;
 
     public bool IsVisible
     {
@@ -50,31 +57,16 @@ public class HUDStoryOverlayView
             return;
         }
 
-        var mouse = Mouse.current;
-        if (mouse != null
-            && mouse.leftButton.wasPressedThisFrame
-            && TryGetHudPoint(mouse.position.ReadValue(), out var point))
-        {
-            if (mode == StoryOverlayMode.Letter
-                && close != null
-                && close.worldBound.Contains(point))
-            {
-                Close();
-            }
-            else if (mode == StoryOverlayMode.Ending
-                && restart != null
-                && restart.worldBound.Contains(point))
-            {
-                Restart();
-            }
-        }
     }
 
     public void ShowLetter(string overlayTitle, string overlayBody, string hint)
     {
         mode = StoryOverlayMode.Letter;
+        panel.EnableInClassList("story-overlay-panel-letter", true);
         eyebrow.text = "A LETTER";
         title.text = overlayTitle;
+        title.style.fontSize = 18f;
+        title.style.whiteSpace = WhiteSpace.Normal;
         body.text = overlayBody;
         memoryCount.text = string.Empty;
         credits.text = string.Empty;
@@ -89,21 +81,86 @@ public class HUDStoryOverlayView
         close.Focus();
     }
 
-    public void ShowEnding(string endingTitle, string farewell, string creditsText, int recoveredCount)
+    public void ShowIntro(string introTitle, string introBody, string hint)
+    {
+        mode = StoryOverlayMode.Intro;
+        introPage = 0;
+        introPageOneTitle = introTitle;
+        introPageOneBody = introBody;
+        introPageTwoTitle = "The invitation";
+        introPageTwoBody = "It asked me to meet him inside the building marked HORIZON.\n\nI came here to find answers. I have not yet understood that I came to say goodbye.";
+        panel.EnableInClassList("story-overlay-panel-letter", true);
+        eyebrow.text = "INTRODUCTION 1/2";
+        title.text = introPageOneTitle;
+        title.style.fontSize = 16f;
+        title.style.whiteSpace = WhiteSpace.Normal;
+        body.text = introPageOneBody;
+        memoryCount.text = string.Empty;
+        credits.text = string.Empty;
+        close.text = "Next";
+        close.style.display = DisplayStyle.Flex;
+        close.SetEnabled(true);
+        close.focusable = true;
+        restart.style.display = DisplayStyle.None;
+        restart.SetEnabled(false);
+        Show();
+        ApplyLayout(StoryOverlayMode.Intro);
+        close.Focus();
+    }
+
+    public void ShowEnding(string endingTitle, string farewell, int recoveredCount)
     {
         mode = StoryOverlayMode.Ending;
+        endingPage = 0;
+        panel.EnableInClassList("story-overlay-panel-letter", false);
+        panel.RemoveFromClassList("story-overlay-panel-ending-credits");
         eyebrow.text = "ENDING";
         title.text = endingTitle;
+        title.style.fontSize = 16f;
+        title.style.whiteSpace = WhiteSpace.Normal;
         body.text = farewell;
         memoryCount.text = $"Recovered Memories: {Mathf.Clamp(recoveredCount, 0, 5)} / 5";
-        credits.text = creditsText;
+        credits.text = string.Empty;
+        close.text = "Credits";
+        close.style.display = DisplayStyle.Flex;
+        close.SetEnabled(true);
+        close.focusable = true;
+        restart.text = "Restart game";
+        restart.style.display = DisplayStyle.None;
+        restart.SetEnabled(false);
+        restart.focusable = false;
+        Show();
+        ApplyLayout(mode);
+        close.Focus();
+    }
+
+    private void ShowEndingCredits()
+    {
+        endingPage = 1;
+        panel.AddToClassList("story-overlay-panel-ending-credits");
+        eyebrow.text = "CREDITS";
+        title.text = "Silent Feel";
+        title.style.fontSize = 16f;
+        title.style.whiteSpace = WhiteSpace.Normal;
+        body.text =
+            "Developed by Zig-Art Studio\n"
+            + "Luxus Zigard - Solo Developer\n\n"
+            + "QA Testers\n"
+            + "Karq and Barbsky\n\n"
+            + "Created for Game Off 2026\n"
+            + "Made with Unity 6000.6.9f1";
+        memoryCount.text = string.Empty;
+        credits.text =
+            "Special Dedication\n"
+            + "For my father,\n"
+            + "we will meet again beyond the Horizon.";
         close.style.display = DisplayStyle.None;
         close.SetEnabled(false);
+        close.focusable = false;
         restart.text = "Restart game";
         restart.style.display = DisplayStyle.Flex;
         restart.SetEnabled(true);
         restart.focusable = true;
-        Show();
         ApplyLayout(mode);
         restart.Focus();
     }
@@ -157,7 +214,7 @@ public class HUDStoryOverlayView
         memoryCount = GetOrCreateLabel(panel, "story-overlay-memory-count", "story-overlay-memory-count");
         credits = GetOrCreateLabel(panel, "story-overlay-credits", "story-overlay-credits");
 
-        var actions = panel.Q<VisualElement>("story-overlay-actions");
+        actions = panel.Q<VisualElement>("story-overlay-actions");
         if (actions == null)
         {
             actions = new VisualElement { name = "story-overlay-actions" };
@@ -213,29 +270,98 @@ public class HUDStoryOverlayView
 
     private void Bind()
     {
-        close.UnregisterCallback<PointerDownEvent>(OnClosePointerDown);
-        close.RegisterCallback<PointerDownEvent>(OnClosePointerDown);
-        restart.UnregisterCallback<PointerDownEvent>(OnRestartPointerDown);
-        restart.RegisterCallback<PointerDownEvent>(OnRestartPointerDown);
+        close.UnregisterCallback<ClickEvent>(OnCloseClicked);
+        close.RegisterCallback<ClickEvent>(OnCloseClicked);
+        restart.UnregisterCallback<ClickEvent>(OnRestartClicked);
+        restart.RegisterCallback<ClickEvent>(OnRestartClicked);
     }
 
-    private void OnClosePointerDown(PointerDownEvent _) => Close();
-    private void OnRestartPointerDown(PointerDownEvent _) => Restart();
+    private void OnCloseClicked(ClickEvent _)
+    {
+        Close();
+    }
+
+    private void OnRestartClicked(ClickEvent _)
+    {
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySFX(SFXCue.UiClick);
+        }
+        Restart();
+    }
 
     private void HandlePrimaryAction()
     {
-        if (mode == StoryOverlayMode.Letter)
+        if (mode == StoryOverlayMode.Letter || mode == StoryOverlayMode.Intro)
         {
             Close();
         }
         else
         {
-            Restart();
+            if (endingPage == 0)
+            {
+                Close();
+            }
+            else
+            {
+                if (AudioManager.Instance != null)
+                {
+                    AudioManager.Instance.PlaySFX(SFXCue.UiClick);
+                }
+                Restart();
+            }
         }
     }
 
     private void Close()
     {
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySFX(SFXCue.UiClick);
+        }
+
+        if (mode == StoryOverlayMode.Intro)
+        {
+            if (introPage == 0)
+            {
+                introPage = 1;
+                eyebrow.text = "INTRODUCTION 2/2";
+                title.text = introPageTwoTitle;
+                body.text = introPageTwoBody;
+                close.text = "Continue";
+                close.Focus();
+                return;
+            }
+
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.SetFlag(GameFlagNames.MainMenuEntryUnlocked, true);
+            }
+            if (RoomManager.Instance != null)
+            {
+                RoomManager.Instance.RefreshInteractables();
+            }
+            Hide();
+            return;
+        }
+
+        if (mode == StoryOverlayMode.Ending)
+        {
+            if (endingPage == 0)
+            {
+                ShowEndingCredits();
+            }
+            else
+            {
+                if (AudioManager.Instance != null)
+                {
+                    AudioManager.Instance.PlaySFX(SFXCue.UiClick);
+                }
+                Restart();
+            }
+            return;
+        }
+
         if (mode != StoryOverlayMode.Letter)
         {
             Hide();
@@ -250,20 +376,20 @@ public class HUDStoryOverlayView
             ? GameManager.Instance.CountRecoveredMemories()
             : 0;
         var ending = ResolveEnding(count);
-        ShowEnding(ending.title, ending.farewell, "Game design and development", count);
+        ShowEnding(ending.title, ending.farewell, count);
     }
 
     private static (string title, string farewell) ResolveEnding(int count)
     {
         if (count <= 2)
         {
-            return ("Bad Ending - Denial", "You are still not ready to leave the lie behind. The farewell remains unfinished.");
+            return ("Bad Ending\nDenial", "You are still not ready to leave the lie behind. The farewell remains unfinished.");
         }
         if (count <= 4)
         {
-            return ("Neutral Ending - Escape", "You understood part of the truth, but there is still one word that could not be spoken.");
+            return ("Neutral Ending\nEscape", "You understood part of the truth, but there is still one word that could not be spoken.");
         }
-        return ("True Ending - Reunion", "You accept his death and your own. At last, you can stop searching for answers and say goodbye.");
+        return ("True Ending\nReunion", "You accept his death and your own. At last, you can stop searching for answers and say goodbye.");
     }
 
     private void Restart()
@@ -276,7 +402,7 @@ public class HUDStoryOverlayView
         GameManager.Instance.InitializeMVP();
         if (RoomManager.Instance != null)
         {
-            RoomManager.Instance.LoadRoom(GameManager.LobbyRoomId);
+            RoomManager.Instance.LoadRoom(GameManager.MainMenuRoomId);
         }
         if (RealityManager.Instance != null)
         {
@@ -308,38 +434,60 @@ public class HUDStoryOverlayView
         overlay.style.justifyContent = Justify.Center;
 
         var panelWidth = Mathf.Clamp(width * 0.58f, 420f, 620f);
-        var panelHeight = Mathf.Min(300f, Mathf.Max(220f, height - 40f));
-        panel.style.position = Position.Absolute;
-        panel.style.left = (width - panelWidth) * 0.5f;
-        panel.style.top = (height - panelHeight) * 0.5f;
+        var panelHeight = Mathf.Clamp(height - 24f, 220f, 320f);
+        panel.style.position = Position.Relative;
+        panel.style.left = StyleKeyword.Auto;
+        panel.style.top = StyleKeyword.Auto;
         panel.style.width = panelWidth;
         panel.style.height = panelHeight;
+        panel.style.minHeight = 220f;
+        panel.style.maxHeight = 320f;
+        panel.style.overflow = Overflow.Visible;
     }
 
     private void ApplyLayout(StoryOverlayMode layoutMode)
     {
-        if (layoutMode == StoryOverlayMode.Letter)
+        if (layoutMode == StoryOverlayMode.Letter || layoutMode == StoryOverlayMode.Intro)
         {
             title.style.position = Position.Relative;
             body.style.position = Position.Relative;
             memoryCount.style.position = Position.Relative;
             credits.style.position = Position.Relative;
-            body.style.marginBottom = 54f;
+            title.style.marginBottom = 4f;
+            body.style.marginTop = 6f;
+            body.style.marginBottom = 8f;
+            body.style.flexShrink = 1f;
+            body.style.overflow = Overflow.Visible;
+            actions.style.position = Position.Relative;
+            actions.style.bottom = StyleKeyword.Auto;
+            close.style.position = StyleKeyword.Auto;
+            close.style.left = StyleKeyword.Auto;
+            close.style.bottom = StyleKeyword.Auto;
             return;
         }
 
-        title.style.position = Position.Absolute;
-        title.style.left = 28f;
-        title.style.top = 35f;
-        body.style.position = Position.Absolute;
-        body.style.left = 28f;
-        body.style.top = 92f;
-        memoryCount.style.position = Position.Absolute;
-        memoryCount.style.left = 28f;
-        memoryCount.style.top = 150f;
-        credits.style.position = Position.Absolute;
-        credits.style.left = 28f;
-        credits.style.top = 182f;
+        title.style.position = Position.Relative;
+        title.style.left = StyleKeyword.Auto;
+        title.style.top = StyleKeyword.Auto;
+        title.style.marginBottom = 4f;
+        body.style.position = Position.Relative;
+        body.style.left = StyleKeyword.Auto;
+        body.style.top = StyleKeyword.Auto;
+        body.style.marginTop = 4f;
+        body.style.marginBottom = 6f;
+        memoryCount.style.position = Position.Relative;
+        memoryCount.style.left = StyleKeyword.Auto;
+        memoryCount.style.top = StyleKeyword.Auto;
+        memoryCount.style.marginBottom = 4f;
+        credits.style.position = Position.Relative;
+        credits.style.left = StyleKeyword.Auto;
+        credits.style.top = StyleKeyword.Auto;
+        credits.style.marginBottom = 8f;
+        actions.style.position = Position.Relative;
+        actions.style.bottom = StyleKeyword.Auto;
+        restart.style.position = StyleKeyword.Auto;
+        restart.style.left = StyleKeyword.Auto;
+        restart.style.bottom = StyleKeyword.Auto;
     }
 
     private bool TryGetHudPoint(Vector2 screenPoint, out Vector2 point)

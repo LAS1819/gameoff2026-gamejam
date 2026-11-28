@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEngine;
 
 public static partial class DefaultRoomCatalog
 {
@@ -8,7 +9,15 @@ public static partial class DefaultRoomCatalog
         {
             id = GameManager.BasementRoomId,
             displayName = "Basement",
-            connectedRoomIds = new List<string> { GameManager.LibraryRoomId, GameManager.LobbyRoomId }
+            connectedRoomIds = new List<string> { GameManager.LibraryRoomId, GameManager.LobbyRoomId },
+            lightingProfile = CreateLightingProfile(
+                0.06f,
+                new Color(1f, 0.82f, 0.58f),
+                0.045f,
+                new Color(0.58f, 0.68f, 0.82f),
+                true,
+                0.32f,
+                0.26f)
         };
 
         AddBasementInteractables(basement);
@@ -19,15 +28,17 @@ public static partial class DefaultRoomCatalog
     {
         basement.interactables.Add(new InteractableData
         {
-            id = "memory_05_toolbox",
+            id = "toolbox",
             displayName = "Toolbox",
-            description = "A toolbox shows years of worn paint and repeated use.",
-            descriptionInOtherReality = "The tools return me to my father's orchard and the quiet pride he found in helping others.",
+            description = "An old toolbox, sealed by rust and time.",
+            descriptionInNormalReality = "The toolbox is rusted shut. It looks like it has not been opened for years.",
+            descriptionInOtherReality = "The toolbox is open. Inside, worn tools seem to preserve memories of the orchard and a working life.",
             memoryId = GameFlagNames.Memory_05,
             interactionType = InteractionType.Examine,
-            visibleInNormalReality = false,
+            visibleInNormalReality = true,
             visibleInOtherReality = true,
-            resultFlag = GameFlagNames.Memory_05
+            resultFlag = GameFlagNames.Memory_05,
+            requiresLantern = true
         });
 
         basement.interactables.Add(new InteractableData
@@ -40,7 +51,8 @@ public static partial class DefaultRoomCatalog
             interactionType = InteractionType.Examine,
             visibleInNormalReality = true,
             visibleInOtherReality = true,
-            resultFlag = GameFlagNames.BasementShelfLeftExplored
+            resultFlag = GameFlagNames.BasementShelfLeftExplored,
+            requiresLantern = true
         });
 
         basement.interactables.Add(new InteractableData
@@ -53,7 +65,8 @@ public static partial class DefaultRoomCatalog
             interactionType = InteractionType.Examine,
             visibleInNormalReality = true,
             visibleInOtherReality = true,
-            resultFlag = GameFlagNames.BasementShelfRightExplored
+            resultFlag = GameFlagNames.BasementShelfRightExplored,
+            requiresLantern = true
         });
 
         basement.interactables.Add(new InteractableData
@@ -66,7 +79,8 @@ public static partial class DefaultRoomCatalog
             interactionType = InteractionType.Use,
             visibleInNormalReality = true,
             visibleInOtherReality = true,
-            resultFlag = GameFlagNames.BasementEvidenceFound
+            resultFlag = GameFlagNames.BasementEvidenceFound,
+            requiresLantern = true
         });
 
         basement.interactables.Add(new InteractableData
@@ -79,7 +93,8 @@ public static partial class DefaultRoomCatalog
             interactionType = InteractionType.Examine,
             visibleInNormalReality = true,
             visibleInOtherReality = true,
-            resultFlag = GameFlagNames.BasementPipelinesExplored
+            resultFlag = GameFlagNames.BasementPipelinesExplored,
+            requiresLantern = true
         });
 
         basement.interactables.Add(new InteractableData
@@ -94,7 +109,8 @@ public static partial class DefaultRoomCatalog
             visibleInOtherReality = false,
             requiredItemId = "valve_handle",
             consumeRequiredItemOnUse = true,
-            resultFlag = GameFlagNames.PressureValveRepaired
+            resultFlag = GameFlagNames.PressureValveRepaired,
+            requiresLantern = true
         });
 
         basement.interactables.Add(new InteractableData
@@ -118,7 +134,8 @@ public static partial class DefaultRoomCatalog
             interactionType = InteractionType.Examine,
             visibleInNormalReality = false,
             visibleInOtherReality = true,
-            resultFlag = GameFlagNames.DenialManifestationVisible
+            resultFlag = GameFlagNames.DenialManifestationVisible,
+            requiresLantern = true
         });
 
         basement.interactables.Add(new InteractableData

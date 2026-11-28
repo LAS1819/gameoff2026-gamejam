@@ -1,6 +1,6 @@
 # Technical design
 
-This folder contains the active technical reference for the `0.1.2-proto` vertical slice and the implementation history behind it.
+This folder contains the active technical reference for the `0.1.7-proto` vertical slice and the implementation history behind it.
 
 ## Start here
 
@@ -14,6 +14,7 @@ This folder contains the active technical reference for the `0.1.2-proto` vertic
 
 | Room | Game design | Technical design |
 | --- | --- | --- |
+| Main Menu | [GD-Room-Main-Menu.md](../01-Game-Design/Gameplay/Rooms/GD-Room-Main-Menu.md) | [TD-Room-Main-Menu.md](./Gameplay/Rooms/TD-Room-Main-Menu.md) |
 | Lobby | [GD-Room-Lobby.md](../01-Game-Design/Gameplay/Rooms/GD-Room-Lobby.md) | [TD-Room-Lobby.md](./Gameplay/Rooms/TD-Room-Lobby.md) |
 | Hallway | [GD-Room-Hallway.md](../01-Game-Design/Gameplay/Rooms/GD-Room-Hallway.md) | [TD-Room-Hallway.md](./Gameplay/Rooms/TD-Room-Hallway.md) |
 | Bedroom | [GD-Room-Bedroom.md](../01-Game-Design/Gameplay/Rooms/GD-Room-Bedroom.md) | [TD-Room-Bedroom.md](./Gameplay/Rooms/TD-Room-Bedroom.md) |
@@ -26,11 +27,17 @@ This folder contains the active technical reference for the `0.1.2-proto` vertic
 - [Interaction model](./Gameplay/TD-Interactables.md)
 - [Memories](./Gameplay/TD-Memories.md)
 - [Room architecture](./Gameplay/Rooms/TD-Room-Architecture.md)
+- [Lighting and Lantern system](./TD-Lighting-System.md)
 - [HUD](./UI/TD-HUD.md)
 - [Sprint 4 fonts](./UI/TD-Fonts.md)
 - [Sprint 4 inventory](./UI/TD-Inventory.md)
 - [Sprint 4 item sprites](./UI/TD-Item-Sprites.md)
+- [Sprint 4 cursor](./UI/TD-Cursor.md)
+- [Sprint 4 overlay backgrounds](./UI/TD-Overlay-Backgrounds.md)
 - [Audio](./Audio/TD-Audio-System.md)
+- [SFX](./Audio/TD-SFX.md)
+- [Music](./Audio/TD-Music.md)
+- [Ambience](./Audio/TD-Ambience.md)
 
 ## Sprint history
 
@@ -49,7 +56,7 @@ This folder contains the active technical reference for the `0.1.2-proto` vertic
 - Unity Input System only
 - no null-propagation operators in runtime scripts
 - UI Toolkit through `PanelRenderer`
-- no active Lantern gameplay in the current build; its HUD icon only represents possession
-- no persistent save or global clock in the `0.1.2-proto` scope
+- Lantern activation, global room/reality lighting and local Sprite Lights are implemented in `0.1.7-proto`
+- no persistent save or global clock in the `0.1.7-proto` scope
 
-Older sprint documents remain as historical records. They should not override the current `0.1.2-proto` specification.
+Older sprint documents remain as historical records. They should not override the current `0.1.7-proto` specification.

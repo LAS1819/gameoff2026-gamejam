@@ -91,8 +91,28 @@ public partial class RoomManager : MonoBehaviour
             RoomChanged.Invoke(CurrentRoom);
         }
         
-        Debug.Log($"[RoomManager] Loaded room: {roomId}");
         return true;
+    }
+
+    public void RefreshForestDepth()
+    {
+        if (CurrentRoom == null
+            || !CurrentRoom.id.Equals(GameManager.ForestRoomId, StringComparison.OrdinalIgnoreCase))
+        {
+            return;
+        }
+
+        var forestRoot = FindRoomRootById(GameManager.ForestRoomId);
+        if (forestRoot == null)
+        {
+            return;
+        }
+
+        var depthController = forestRoot.GetComponentInChildren<ForestDepthController>(true);
+        if (depthController != null)
+        {
+            depthController.RefreshDepth();
+        }
     }
 
     private void BindCurrentRoomInteractables()

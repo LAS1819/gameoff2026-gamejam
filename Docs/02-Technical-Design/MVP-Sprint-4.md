@@ -4,12 +4,12 @@
 - Objetivo: 2026-12-01
 - Estado: 🟡 ACTIVO - último sprint del MVP
 - Milestone de entrada: `0.1.1-proto`
-- Milestone de salida: `0.1.2-proto`
+- Milestone de salida: `0.1.7-proto`
 
 ## Objetivo
 
 Cerrar la versión jugable existente sin ampliar el proyecto. Este sprint transforma
-`0.1.1-proto` en la candidata `0.1.2-proto`, estable para WebGL, Windows e itch.io.
+`0.1.3-proto` en la candidata `0.1.7-proto`, estable para WebGL, Windows e itch.io.
 
 No se añaden rooms, managers, mecánicas de combate, movimiento del jugador ni
 infraestructuras nuevas. Una petición entra en el sprint solo si corrige un
@@ -65,21 +65,65 @@ estado en Editor, WebGL y Windows.
 - [x] Mantener contraste y fallback si una fuente o sprite todavía no está listo.
 - [x] Actualizar documentación pertinente.
 - [x] Actualizar Changelog.
-- [ ] PR hacia `develop` y después hacia `main`
-- [ ] Crear nuevas Builds, verificar funcionamiento en WebGL y Windows y subir a Itch.io junto con el Changelog nuevo.
+- [x] PR hacia `develop` y después hacia `main`
+- [x] Crear nuevas Builds, verificar funcionamiento en WebGL y Windows y subir a Itch.io junto con el Changelog nuevo.
 
 **Gate:** HUD e inventario siguen siendo legibles a `640 x 360` y en el embed
 WebGL `640 x 360`; ningún texto nuevo corta controles.
 
+**Hallazgos:**
+
+- **Karq - WebGL:**
+  - *Sensación general:* "Está guapo, tío, muy emotivo si sabes de qué va realmente. Me gusta. La música queda genial, la verdad, acompaña muy bien la experiencia. Me ha costado un ratillo pasármelo eh? Buen puzle."
+  - *Bugs/Sugerencias/Ideas encontrados:*
+    - [x] **Memorias**: igual no es un bug, pero sólo se pueden consultar una vez las Memorias. Luego, ya no más. Además, desaparecen solas las ventanas de Memorias haciendo que el botón Continue tenga poco sentido y que puedas perder info, además.
+      - *Solución Luxus:* bien visto, quizá sería mejor mantener las ventanas de Memorias abiertas hasta que el jugador decida cerrarlas, evitando así la pérdida de información y dando más sentido al botón Continue.
+    - [x] **Memorias:** estarían bien que pudiesen volver a verse las Memorias. En estos momentos sólo se ve una vez y ya está. Esto mejora la experiencia y da más tiempo a apreciar los detalles de cada Memoria (gráfico y texto).
+      - *Solución Luxus:* implementar la posibilidad de volver a consultar las Memorias al pulsar sobre el Interactuable que las contiene.
+    - [x] **Cuarto de la Derecha (Bedroom)**: cuando inspeccionas la Ventana, el texto no se ve con el fondo blanco.
+      - *Solución Luxus:* considerar cambiar el color del texto o añadir un fondo semitransparente al background del texto para mejorar la legibilidad.
+    - [x] **Items de Inventario:** los objetos del inventario se tienen que poder desseleccionar pinchando otra vez (o algo por el estilo) porque a veces se queda seleccionado algo del inventario y "te raya" no poder dejar de usarlo.
+      - *Solución Luxus:* permitir que los objetos del inventario se desseleccionen al hacer clic nuevamente sobre ellos o al interactuar con otro objeto, evitando así que el jugador quede bloqueado con un objeto seleccionado. NOTA: esto se había resuelto anteriormente, pero parece que no se ha solucionado en todos los Interactables.
+    - [x] **Manivela:** he podido obtener la Manivela 2 veces, una vez puesta en la tubería, en la realidad alternativa se puede volver a recoger.
+    - [x] **Monstruo del Sótano:** tras el game loop completo, no me ha vuelto a salir el Monstruo del Sótano. Aún así, cuando he instalado la manivela en la tubería, y activado la Otra Realidad, se ha visto cómo desaparecía a causa del vapor.
+      - *Solución Luxus:* revisar la lógica de aparición y desaparición del Monstruo del Sótano para asegurar que se comporte de manera consistente en todas las realidades y tras completar el game loop.
+    - [x] **UI Carta Revelación**: los textos de la Carta Revelación no se encuadran en el espacio destinado, causando que parte del texto se corte o quede fuera de la vista.
+      - *Solución Luxus:* ajustar el layout de la Carta Revelación para que los textos se encuadren correctamente dentro del espacio disponible, asegurando que toda la información sea visible y legible.
+    - [x] **UI Resumen Final**: los textos del Resumen Final no se encuadran correctamente en el espacio destinado, causando que parte del texto se corte o quede fuera de la vista.
+      - *Solución Luxus:* ajustar el layout del Resumen Final para que los textos se encuadren correctamente dentro del espacio disponible, asegurando que toda la información sea visible y legible.
+    - [x] **Interactable Carta Revelación:** ahora mismo, la Carta Revelación queda detrás del panel del Inventario, sólo se ve unos píxeles y es difícil de interactuar con ella.
+      - *Solución Luxus:* subir la posición Y de los elementos de la Mesa y la Carta para que queden por encima del panel del Inventario, asegurando que sean completamente visibles e interactuables.
+      - *Solución Luxus 2:* bajar unos píxeles (8 o así) la posición del Panel del Inventario para que no interfiera con la visibilidad de la Carta Revelación ni con la Personal Effects Box.
+      - *Idea:* podríamos añadir un poco de transparencia al background del panel, pero como algo estético, no como solución al problema de visibilidad de la Carta Revelación.
+    - [ ] **Linterna:** he encontrado la Linterna en la habitación, pensaba que servía para algo, pero no he tenido ocasión de saber para qué.
+      - *Comentario Luxus:* tranquilo, la mecánica de la Linterna todavía no está implementada. Tenemos pendiente implementar un sistema de luz global para que la Linterna tenga que usarse en el Sótano, mediante uso de Sprites Light 2D alrededor del cursor del ratón.
+
 ### Bloque 2 - Interacción y feedback compartido
 
 - **Rama recomendada:** `feat/s4-interaction-feedback`
-- [ ] Añadir cursor personalizado con cursor sistema como fallback.
-- [ ] Mostrar el nombre del interactable solo al hacer hover, sin ensuciar la vista.
-- [ ] Revisar el fade de transición entre rooms.
-- [ ] Revisar el pulse de cambio de realidad.
-- [ ] Crear o ajustar el background visual del overlay de Memorias.
-- [ ] Mantener Continue, timeout y cierre por Escape / Enter / Space.
+- **Estado:** ✅ COMPLETADO
+- **Versión final:** `0.1.3-proto`
+- [x] Corrección de hallazgos de bugs encontrados en versión `0.1.2-proto`
+  - [x] Inventario: seleccionar otra vez el mismo item deselecciona el item.
+  - [x] Inventario: las acciones resueltas limpian la selección obsoleta.
+  - [x] Manivela: el Personal Effects Box evita una segunda recolección.
+  - [x] Feedback sobre fondos claros: fondo semitransparente aplicado a los textos.
+  - [x] Memorias: el overlay permanece abierto hasta cerrar manualmente.
+  - [x] Carta Revelación: layout flex relativo revisado para evitar cortes por resolución o loop.
+  - [x] Resumen Final: layout flex relativo revisado para evitar cortes por resolución o loop.
+  - [x] Carta Revelación y Mesa elevadas en Y y sobre la interferencia del inventario.
+- [x] Añadir cursor personalizado con cursor sistema como fallback.
+  - [x] Hook técnico disponible.
+  - [x] Cursor personalizado implementado con fallback al sistema.
+- [x] Mostrar el nombre del interactable solo al hacer hover, sin ensuciar la vista.
+- [POSPUESTO] Revisar el fade de transición entre rooms.
+- [POSPUESTO] Revisar el pulse de cambio de realidad.
+- [x] Mantener el background visual del overlay de Memorias con panel legible y close manual.
+- [x] Mantener Continue, timeout y cierre por Escape / Enter / Space.
+  - [x] Continue cerrado por botón.
+  - [x] Escape / Enter / Space disponibles en Memorias.
+  - [x] Timeout eliminado de Memorias.
+- [x] Añadidos backgrounds para ventanas de Memorias, Carta y Resumen Final.
 
 **Gate:** hover, cursor, transiciones y Memorias funcionan con ratón y teclado,
 sin ocultar hotspots ni bloquear la room.
@@ -87,29 +131,196 @@ sin ocultar hotspots ni bloquear la room.
 ### Bloque 3 - Menu e introducción ligeros
 
 - **Rama recomendada:** `feat/s4-menu-intro`
-- [ ] Reutilizar un único background compartido para menu e intro.
-- [ ] Añadir Start, Settings y Exit sin crear una escena nueva.
-- [ ] Implementar Settings solo si puede resolverse dentro del HUD existente.
-- [ ] Añadir una intro breve con opción de saltar.
-- [ ] Comprobar que Start devuelve al estado inicial limpio.
-- [ ] Comprobar que Exit funciona en Windows y no pretende persistir estado.
+- **Versión final:** `0.1.7-proto`
+- [x] Tratar el Main Menu como una Room más dentro del flujo. Es la primera room antes del Lobby.
+- [x] Reutilizar un único background compartido para menu e intro.
+- [x] Añadir Start, Settings y Exit sin crear una escena nueva.
+- [x] Implementar Settings como feedback dentro del flujo existente; se pospone configuración real.
+- [x] Añadir una intro breve con Continue por ratón y teclado.
+- [x] Diseñar con Aseprite y crear gráficos (v1) para el Background y los Interactables y Visuales.
+- [x] Importar los gráficos diseñados en Aseprite al proyecto y verificar su correcta visualización.
+- [x] Sustituir sprites de test con los gráficos importados desde Aseprite.
+- [x] Comprobar que Start devuelve al estado inicial limpio.
+- [x] Comprobar que Exit funciona en Windows, informa en WebGL y no pretende persistir estado.
+- [x] Comprobar que Restart vuelve a Main Menu y limpia flags/runtime.
+- [x] Comprobar hover/tint/scale en Start, Settings y Exit.
+- [x] Comprobar que la Intro de dos páginas no solapa título y cuerpo.
 
-**Gate:** el camino `Menu -> Intro -> Lobby -> Restart -> Lobby` funciona.
+**Gate:** el camino `Menu -> Intro -> Lobby -> Restart -> Main Menu` funciona.
 Si Settings o Exit depende de infraestructura nueva, se recorta.
 
 ### Bloque 4 - SFX y mezcla base
 
 - **Rama recomendada:** `feat/s4-sfx-base`
-- [ ] Añadir cues para clic, SHIFT, transición, pickup/use y carta.
-- [ ] Añadir un cue específico al descubrir una Memoria.
-- [ ] Respetar `Master / Music / Ambient / SFX`.
-- [ ] Evitar duplicados al cambiar de room o reiniciar.
-- [ ] Ajustar volumen según build WebGL y Windows.
+- **Versión final prevista:** `0.1.5-proto`
+- [x] Confirmar plan sonoro y catálogo mínimo antes de producir clips.
+- [x] Añadir cues para clic, SHIFT, transición, pickup/use y carta.
+- [x] Añadir un cue específico al descubrir una Memoria.
+- [x] Respetar `Master / Music / Ambient / SFX`.
+- [x] Evitar duplicados al cambiar de room o reiniciar.
+- [x] Ajustar volumen mediante volumen raíz, volumen por clip y mixer SFX.
+- [x] Documentar producción en Sonic Pi y importación en Unity.
+
+Plan técnico acordado:
+
+- mantener `AudioManager` como fachada pública;
+- mantener `MusicManager` para el tema principal existente;
+- añadir `SFXManager` solo si se necesitan AudioSources reutilizables;
+- añadir `AmbientManager` solo si hay varias pistas ambientales simultáneas;
+- escuchar eventos existentes: `RoomChanged`, `RealityChanged`, `InteractionResolved`
+  y descubrimiento de Memorias;
+- no llamar `AudioSource.Play()` desde cada Room o Interactable;
+- usar los cuatro grupos existentes del `MainAudioMixer`: `Master`, `Music`,
+  `Ambient` y `SFX`;
+- conservar el 2D audio y el loop de música por defecto;
+- no crear ambientes por room antes de validar el base building drone;
+- priorizar 12 SFX reconocibles y 2-4 ambientes reutilizables.
+
+Documentación de referencia:
+
+- [GD-Audio.md](../01-Game-Design/Audio/GD-Audio.md) - intención narrativa;
+- [TD-Audio-System.md](./Audio/TD-Audio-System.md) - arquitectura vigente;
+- [TD-SFX.md](./Audio/TD-SFX.md) - catálogo de efectos;
+- [TD-Music.md](./Audio/TD-Music.md) - música y transiciones;
+- [TD-Ambience.md](./Audio/TD-Ambience.md) - ambientes y realidad.
 
 **Gate:** acciones críticas tienen audio coherente, el tema no se duplica y el
 reinicio deja una mezcla limpia.
 
-### Bloque 5 - Barrido visual de Lobby
+### Bloque 5 - Luz Global y mecánica de acceso con Linterna al Basement
+
+- **Rama recomendada:** `feat/s4-flashlight-basement`
+- **Versión Final:** `0.1.7-proto`
+- [x] Definir perfiles de luz explícitos por Room y Realidad.
+- [x] Añadir Global Light 2D a `Main.unity`.
+- [x] Implementar controlador de iluminación sobre `RoomChanged` y `RealityChanged`.
+- [x] Implementar estado separado `FlashlightActive` sin añadir batería ni inventario.
+- [x] Añadir toggle de Linterna desde el icono del HUD y tecla `F`.
+- [ ] Cursor-follow Light 2D diferido para una iteración posterior.
+- [x] Desactivar automáticamente la Linterna al cambiar de Room o reiniciar.
+- [x] Añadir `requiresLantern` a los interactables clave del Basement.
+- [x] Bloquear `Use` y `Examine` oscuros antes de consumir items o activar flags.
+- [x] Reutilizar `UiDenied` y `LightSwitch` sin crear cues nuevos.
+- [x] Mostrar mensajes narrativos "demasiado oscuro" para caja, tuberías, estanterías y válvula.
+- [x] Mantener Library/Forest exit operativas como navegación cuando sus flags correspondan.
+- [x] Mezclar el cartel de Main Menu, la luz de Bedroom, el ordenador y el sótano sobre sus perfiles base.
+- [x] Añadir Sprite Light 2D al cartel HORIZON.
+- [x] Añadir Sprite Light 2D al haz del techo de Bedroom.
+- [x] Añadir luces roja y azul progresivas al Forest.
+- [x] Hacer que Forest comience en nivel 1 con luces visibles.
+- [x] Reducir luz global y oscurecer el recorrido por profundidad sin tintar el cielo.
+- [x] Resolver el avance 5 -> 6 en un solo clic.
+- [x] Validar transición Library -> Basement -> Library y acceso final al Forest.
+- [x] Añadir texturas `unlit` para elementos que no deben verse afectados por la luz global
+- [ ] Validar Editor, WebGL y Windows a `640 x 360`.
+
+Documentación técnica:
+
+- [TD-Lighting-System.md](./TD-Lighting-System.md)
+- [TD-Room-Basement.md](./Gameplay/Rooms/TD-Room-Basement.md)
+- [GD-Room-Basement.md](../01-Game-Design/Gameplay/Rooms/GD-Room-Basement.md)
+- [TD-HUD.md](./UI/TD-HUD.md)
+
+**Gate:**
+
+- Las Rooms tienen su propia iluminación independiente, controlada por el sistema de luz global. Variando un poco los parámetros de luz global (intensidad, color) según la Room y la Realidad, se puede mantener la coherencia visual sin perder referencias.
+- La Linterna permite explorar el Basement sin perder referencias visuales.
+- Los interactables clave no resuelven ni consumen items mientras están a oscuras.
+- El estado activo no permanece encendido después de salir del Basement o reiniciar.
+
+---
+
+### Bloque 6 - Release checkpoint segura (GitHub e itch.io)
+
+- **Rama recomendada:** `feat/checkpoint-release`
+- **Destino humano:** `develop` -> `main`
+- **Versión de checkpoint:** `0.1.7-proto`
+- **Tag recomendado:** `v0.1.7-proto`
+- **Objetivo:** dejar una entrega jugable, pública y recuperable antes de iniciar cualquier pulido opcional de Rooms o bloque experimental.
+
+Este bloque no es un lote de mejoras. Es la última puerta P0 del sprint: si no
+se completa antes de la entrega, debe conservarse el último checkpoint estable
+en vez de arriesgar el loop jugable.
+
+#### 6.1 Congelar la candidata
+
+- [x] Crear la rama limpia `feat/checkpoint-release` desde `develop` y retirar
+      cambios no vinculados a bugs P0, contenido final o entrega.
+- [ ] Crear la rama de release final desde `develop` y retirar cambios no vinculados
+      a bugs P0, contenido final o entrega (`feat/checkpoint-release`).
+- [x] Registrar en el changelog todo cambio incluido en `0.1.7-proto` al cerrar el bloque.
+- [ ] Sustituir placeholders críticos de Memorias, carta, finales y Story Overlay
+      después de completar el arte gráfico correspondiente.
+- [x] Añadir una tercera ventana al Ending: resumen -> créditos/dedicatoria.
+  - [x] La ventana mantiene `Restart game` como acción final y soporta ratón y teclado.
+- [x] Revisar el texto final de créditos, dedicatoria especial y nombres de QA
+  - [x] Testers: Karq y Barbsky.
+  - [x] Dedicatoria: "Para mi padre. Nos volveremos a encontrar más allá del Horizonte"
+    - Inglés: "For my father. We will meet again beyond the Horizon"
+- [x] No mezclar idiomas en el runtime; mantener inglés.
+- [ ] Congelar el scope: no iniciar nuevos puzles, rooms, guardado, combate,
+      movimiento libre ni sistemas de iluminación fuera del alcance aprobado.
+
+#### 6.2 Validar la candidata
+
+- [x] Validar el recorrido completo en Editor sin trampas ni ayuda de depuración.
+- [x] Validar Memorias 0-2, 3-4 y 5, carta revelación y tres finales.
+- [x] Validar Menu -> Intro -> Lobby -> Ending -> Restart -> Main Menu.
+- [x] Confirmar que Restart limpia inventario, flags, Forest, Linterna y overlays.
+- [x] Revisar consola, Player Log y warnings sin errores bloqueantes.
+- [x] Verificar la matriz de aceptación P0 de este documento.
+- [ ] Guardar una captura o vídeo breve de inicio, HUD, puzzle final y ending.
+
+#### 6.3 Construir y archivar
+
+- [ ] Generar WebGL Release desde `Web - Desktop - Release`.
+- [ ] Generar Windows x64 Release desde `Windows`.
+- [ ] Mantener `Main.unity` como única escena incluida en las builds.
+- [ ] Validar WebGL a `640 x 360` y dentro de un embed 16:9.
+- [ ] Validar Windows a `1920 x 1080`, modo ventana, ratio 16:9 y
+      redimensionado desactivado.
+- [ ] Probar ambas builds desde una copia limpia, no solo desde el Editor.
+- [ ] Comprimir el contenido de cada build y conservar nombres versionados:
+      `SilentFeel-0.1.7-proto-WebGL.zip` y
+      `SilentFeel-0.1.7-proto-Windows-x64.zip`.
+- [ ] Registrar fuera del repositorio las builds probadas y sus ZIP finales,
+      hashes/fecha si el flujo de publicación lo permite.
+
+#### 6.4 Crear el checkpoint
+
+- [ ] Tras superar el Gate, mergear `develop` -> `main`.
+- [ ] Crear el tag humano `v0.1.7-proto` sobre el commit aprobado.
+- [ ] Crear el GitHub Release asociado a `v0.1.7-proto` solo después de verificar el merge y el nombre de versión.
+- [ ] Verificar que el repositorio público contiene fuente, README, changelog, licencia y enlaces vigentes.
+- [ ] Actualizar README con versión, controles, plataformas, créditos y tecnología utilizada (Unity, C#, VS Code, Sonic Pi, Aseprite, Excel).
+- [ ] Verificar que todos los enlaces apuntan al repositorio, build guide y checklist de itch.io correctos.
+
+#### 6.5 Publicar en itch.io
+
+- [ ] Crear portada/cover y capturas sin spoilers.
+- [ ] Actualizar descripción, controles, aviso de contenido, metadatos y tags.
+- [ ] Configurar versión visible `0.1.7-proto`.
+- [ ] Subir WebGL y Windows como archivos separados.
+- [ ] Mantener la entrega privada mientras se realiza QA desde itch.io.
+- [ ] Probar embed, caché privada/incógnito, descarga ZIP y flujo completo.
+- [ ] Añadir enlaces públicos a GitHub, créditos y licencia.
+- [ ] Publicar la página solo después de superar el Gate completo.
+
+**Gate obligatorio:** la build candidata inicia y completa el loop en Editor,
+WebGL y Windows desde una copia limpia. El estado de GitHub e itch.io coincide
+con `0.1.7-proto`, los archivos descargables son los probados y Restart vuelve
+al estado inicial limpio.
+
+**Criterio de corte:** si el contenido final o los ajustes visuales no están
+listos a tiempo, publicar el checkpoint `0.1.7-proto` con fallbacks ya probados.
+
+No bloquear la entrega por mejoras de los Bloques 7-12 ni por el lote
+experimental. Una vez creado el checkpoint, esas mejoras pueden continuar en
+ramas separadas sin deshacer ni reemplazar silenciosamente la entrega segura.
+
+---
+
+### Bloque 7 - Barrido visual de Lobby (continuación)
 
 - **Rama recomendada:** `art/s4-lobby-polish`
 - [ ] Mejorar fondo y composición sin mover los hotspots.
@@ -120,7 +331,7 @@ reinicio deja una mezcla limpia.
 
 **Gate:** una captura Normal y una captura final deben ser legibles en un vistazo.
 
-### Bloque 6 - Barrido visual de Hallway
+### Bloque 8 - Barrido visual de Hallway
 
 - **Rama recomendada:** `art/s4-hallway-polish`
 - [ ] Mejorar fondos Normal / Other Side.
@@ -131,7 +342,7 @@ reinicio deja una mezcla limpia.
 
 **Gate:** SHIFT cambia la percepción sin confundir el camino ni ocultar hotspots.
 
-### Bloque 7 - Barrido visual de Bedroom
+### Bloque 9 - Barrido visual de Bedroom
 
 - **Rama recomendada:** `art/s4-bedroom-polish`
 - [ ] Mejorar ordenador, torre, monitor y Floppy Disk.
@@ -142,7 +353,7 @@ reinicio deja una mezcla limpia.
 
 **Gate:** luz, armario, llave y ordenador siguen claros en ambas realidades.
 
-### Bloque 8 - Barrido visual de Library
+### Bloque 10 - Barrido visual de Library
 
 - **Rama recomendada:** `art/s4-library-polish`
 - [ ] Mejorar estantería principal, estantería secreta y Worn Book.
@@ -153,7 +364,7 @@ reinicio deja una mezcla limpia.
 
 **Gate:** el secreto y el panel son visibles sin instrucciones externas.
 
-### Bloque 9 - Barrido visual de Basement
+### Bloque 11 - Barrido visual de Basement
 
 - **Rama recomendada:** `art/s4-basement-polish`
 - [ ] Mejorar caja de efectos, válvula, manivela y tuberías.
@@ -164,7 +375,7 @@ reinicio deja una mezcla limpia.
 
 **Gate:** todo el puzzle sigue resoluble sin recurrir a nombres internos o logs.
 
-### Bloque 10 - Barrido visual de Forest
+### Bloque 12 - Barrido visual de Forest
 
 - **Rama recomendada:** `art/s4-forest-polish`
 - [ ] Mejorar fondo y las cuatro capas por profundidad.
@@ -175,18 +386,17 @@ reinicio deja una mezcla limpia.
 
 **Gate:** profundidad, carta y finales son legibles sin solapamientos.
 
-### Bloque 11 - Lote experimental
+### Bloque 13 - Lote experimental
 
-- **Rama recomendada:** `feat/s4-lantern-light`
-- [ ] Probar primero linterna alrededor del cursor en una sola escena.
-- [ ] Añadir Luz Global solo si el modo aislado no rompe legibilidad.
-- [ ] Exponer una prueba de luces 2D progresivas en Forest.
-- [ ] No obligar linterna o luz para resolver puzzles existentes.
+- **Rama recomendada:** `feat/s4-forest-light-progress`
+- [ ] No iniciar hasta cerrar el Linterna/Global Light del Bloque 5.
+- [ ] Exponer una prueba aislada de luces 2D progresivas en Forest.
+- [ ] Mantener la linterna ausente en Forest; no añadir una regla nueva por allí.
+- [ ] No obligar luz 2D para resolver puzzle, carta o finales existentes.
 - [ ] Mantener fallback visual sin Light 2D.
 
 **Gate:** prueba aislada estable en WebGL y Windows. Si supera el corte del
-29/11, crear una rama nueva por extensión: `feat/s4-lantern-propagation` o
-`feat/s4-forest-light-progress`.
+29/11, crear una rama nueva por extensión: `feat/s4-forest-light-progress`.
 
 ## Prioridades
 
@@ -224,9 +434,9 @@ reinicio deja una mezcla limpia.
 ### P1 - Audio
 
 - [ ] Validar volumen relativo entre música, UI y futuros SFX.
-- [ ] Añadir únicamente SFX de alto valor para interacción, SHIFT, error y carta.
-- [ ] Comprobar que el audio inicia, se mantiene y no se duplica tras reiniciar.
-- [ ] Confirmar el enrutado al mixer `Master / Music / Ambient / SFX`.
+- [x] Añadir únicamente SFX de alto valor para interacción, SHIFT, error y carta.
+- [x] Comprobar que el audio inicia, se mantiene y no se duplica tras reiniciar.
+- [x] Confirmar el enrutado al mixer `Master / Music / Ambient / SFX`.
 - [ ] Si no hay SFX final, dejar mezclado de forma limpia con la música existente;
       no posponer la entrega por un sistema de audio nuevo.
 
@@ -258,7 +468,7 @@ reinicio deja una mezcla limpia.
 - [ ] Generar WebGL de release desde el perfil `Web - Desktop - Release`.
 - [ ] Generar Windows x64 de release desde el perfil `Windows`.
 - [ ] Mantener escenas de build en `Main.unity`.
-- [ ] Validar WebGL a `960 x 540` y embed 16:9.
+- [ ] Validar WebGL a `640 x 360` y embed 16:9.
 - [ ] Validar Windows a `1920 x 1080`, modo ventana, ratio 16:9 y ventana no
       redimensionable.
 - [ ] Probar ambas builds en una copia limpia, no solo desde el Editor.
@@ -283,7 +493,7 @@ reinicio deja una mezcla limpia.
 | Hallway → Library | Libro, disquete, panel y Basement estables |
 | Bedroom / Library cruzado | No se pierde la progresión al alternar rooms |
 | Basement | Caja, manivela, presión, vapor y manifestación sincronizados |
-| Forest | Profundidad 0-6, sala final, carta y salida narrativa |
+| Forest | Profundidad 1-6, sala final, carta y salida narrativa |
 | Finales | Se alcanzan 0-2, 3-4 y 5 Memorias |
 | Restart | Vuelve al Lobby con estado limpio |
 | WebGL | Inicia y completa el loop desde itch.io |
@@ -306,18 +516,19 @@ reinicio deja una mezcla limpia.
 
 ## Lote experimental condicionado
 
-- Mecánica activa de linterna y Luz Global.
 - Luces 2D progresivas específicas del Forest.
 - Nuevos puzles o rutas que alarguen el recorrido.
+- Propagación de iluminación local a rooms fuera del Basement.
 
 Estos elementos pueden entrar solo después de cerrar P0 y P1 si hay tiempo
 realista para probarlos sin tocar el flujo base. La implementación debe ser
 ligera, reutilizar `HUDController`, el evento de realidad y los resolvers
 existentes, y no crear un manager nuevo por feature.
 
-La mecánica de linterna no debe convertirse en una condición obligatoria para
-resolver puzzles existentes. Si no cabe en el plazo, debe volver a ser solo un
-indicador visual de posesión como en `0.1.1-proto`.
+La mecánica de linterna del Bloque 5 es una fundación obligatoria para el alcance
+planeado del sprint. Debe integrarse sin cambiar la secuencia existente del
+puzzle del Basement ni obligar a completar una interacción nueva para salir al
+Forest.
 
 ## Definition of Done
 
@@ -389,7 +600,7 @@ este orden:
 | Bedroom | Ordenador, armario, monstruo, luz, ventanas, Memory 03 | Puzzle completo y retorno a Hallway |
 | Library | Estantería, Worn Book, panel, Memory 04 | Libro, disco, código y acceso a Basement |
 | Basement | Caja, válvula, vapor, tuberías, manifestación, Memory 05 | Evidencia, reparación y salida a Forest |
-| Forest | Profundidad 0-6, mesas/luz/carta, final | Los tres rangos de final y restart |
+| Forest | Profundidad 1-6, mesas/luz/carta, final | Los tres rangos de final y restart |
 
 Cada Room debe cerrar con:
 
@@ -404,8 +615,6 @@ Cada Room debe cerrar con:
 
 Solo debe implementarse tras confirmar que P0 y P1 están en verde:
 
-- linterna activa con iluminación de cursor;
-- Luz Global compartida;
 - elementos específicos de iluminación por Room;
 - luces 2D progresivas del Forest;
 - 1-2 hotspots narrativos adicionales por Room;
@@ -415,9 +624,9 @@ La extensión debe usar el pipeline URP 2D ya presente. Debe existir un MVP
 intermedio: primero una habitación y una realidad, después una segunda prueba,
 y solo entonces propagación al resto.
 
-La propuesta más segura es validar una luz de linterna dentro de Basement,
-donde ya existe una dirección de claridad y evidencia. No comenzar por una
-migración global sin una prueba visual aislada.
+El Bloque 5 valida primero la linterna dentro del Basement. Solo después se
+considera propagación visual; no convertirla en una migración global sin una
+prueba estable en WebGL y Windows.
 
 ### P2 - Probablemente se recorte
 

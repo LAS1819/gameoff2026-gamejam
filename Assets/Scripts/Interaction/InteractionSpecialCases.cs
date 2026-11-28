@@ -3,6 +3,56 @@ using UnityEngine;
 
 internal static class InteractionSpecialCases
 {
+    public static bool ResolveMainMenuStart()
+    {
+        var gameManager = GameManager.Instance;
+        if (gameManager == null)
+        {
+            return false;
+        }
+
+        if (UIManager.Instance == null)
+        {
+            Debug.LogError("[InteractionSpecialCases] UIManager instance not found while opening Main Menu intro.");
+            return false;
+        }
+
+        gameManager.SetFlag(GameFlagNames.MainMenuIntroStarted, true);
+        UIManager.Instance.ShowIntro(
+            "After six months",
+            "For six months, I believed my father had disappeared and would return to explain everything.\n\nToday, a message arrived in his handwriting.",
+            "Continue");
+
+        if (RoomManager.Instance != null)
+        {
+            RoomManager.Instance.RefreshInteractables();
+        }
+
+        return true;
+    }
+
+    public static bool ResolveMainMenuSettings()
+    {
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySFX(SFXCue.UiDenied);
+        }
+        ShowFeedback("Settings are not available in this prototype.", 1.8f);
+        return true;
+    }
+
+    public static bool ResolveMainMenuExit()
+    {
+#if UNITY_EDITOR
+        ShowFeedback("Exit is disabled inside the Unity Editor.", 1.8f);
+#elif UNITY_WEBGL
+        ShowFeedback("Close the browser tab to exit the game.", 2f);
+#else
+        Application.Quit();
+#endif
+        return true;
+    }
+
     public static bool ResolveLightSwitch(InteractableData interactable)
     {
         return InteractionLightCases.ResolveLightSwitch(interactable);
@@ -48,6 +98,16 @@ internal static class InteractionSpecialCases
 
         var inventory = InventoryManager.Instance;
         var gameManager = GameManager.Instance;
+        var handleAlreadyCollected = (inventory != null && inventory.HasItem("valve_handle"))
+            || (gameManager != null
+                && (gameManager.HasFlag(GameFlagNames.ValveHandleFound)
+                    || gameManager.HasFlag(GameFlagNames.PressureValveRepaired)));
+        if (handleAlreadyCollected)
+        {
+            ShowFeedback("The box is empty. The handle has already been taken.", 1.8f);
+            return true;
+        }
+
         if (inventory != null && !inventory.HasItem("valve_handle"))
         {
             inventory.AddItem(InteractionItemFactory.CreateValveHandle());
@@ -137,15 +197,33 @@ internal static class InteractionSpecialCases
             return true;
         }
 
-        if (gameManager.ForestDepthLevel == 5)
+        var previousDepth = gameManager.ForestDepthLevel;
+        var advanced = gameManager.AdvanceForestDepth();
+        if (!advanced)
         {
-            gameManager.AdvanceForestDepth();
-            ShowFeedback("The forest disappears. A table waits in the darkness.", 2f);
             return true;
         }
 
-        gameManager.AdvanceForestDepth();
-        ShowFeedback("The trees move closer.", 1f);
+        if (RoomManager.Instance != null)
+        {
+            RoomManager.Instance.RefreshForestDepth();
+        }
+
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySFX(SFXCue.RoomTransition);
+        }
+
+        var newDepth = gameManager.ForestDepthLevel;
+        if (newDepth >= 6)
+        {
+            ShowFeedback("The forest disappears. A table waits in the darkness.", 2f);
+        }
+        else
+        {
+            ShowFeedback("The trees move closer.", 1f);
+        }
+
         return true;
     }
 

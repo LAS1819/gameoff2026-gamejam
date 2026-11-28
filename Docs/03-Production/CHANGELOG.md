@@ -2,6 +2,195 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.7-proto] - 2026-11-28 - Release checkpoint and final interaction fixes
+
+**Added:**
+
+- Added a third Ending overlay page for credits and the special dedication.
+- Named Memory interactables now use stable scene IDs: `clock` and `toolbox`.
+- Added Lantern gating to the Toolbox Memory 05 interaction.
+- Added explicit ownership rules for nested interactables, with exact ID/name matching before parent inheritance.
+
+**Changed:**
+
+- Updated the Library Clock to remain as a moving child of the Shelf Secret Door and keep its own `clock` data.
+- Updated the Basement Toolbox copy and sprites between the closed Normal state and the open Other Side state.
+- Retired the separate legacy SHIFT UI binding in favor of the centralized HUD controller.
+- Reduced repetitive runtime debug logging across room loading, reality changes, Lantern updates, examination, transitions and Forest depth.
+- Kept only meaningful warnings and errors for diagnostics and missing runtime state.
+
+**Fixed:**
+
+- Fixed nested `Clock` interactables inheriting `shelf_secret_door` data.
+- Fixed Computer Tower and Computer Monitor data binding after the hierarchy correction.
+- Fixed Wardrobe closed/open hitboxes inheriting and resolving the `wardrobe` data consistently.
+- Fixed Memory 05 discovery without an active Lantern.
+- Fixed Memory 04 and Memory 05 scene/catalog IDs to match their dedicated interactables.
+- Fixed repeated informational debug output that could grow to hundreds of Player Log entries during a complete playthrough.
+
+**Release:**
+
+- Version 0.1.7-proto is the safe checkpoint candidate for WebGL and Windows delivery.
+- This version preserves the complete playable loop and closes the final nested-interaction and Lantern-gating fixes.
+- The remaining work before publication is build validation, itch.io upload, and public metadata verification.
+
+---
+
+## [0.1.6-proto] - 2026-11-27 - Lighting and Forest implementation
+
+**Added:**
+
+- Added room and reality profiles for the Global Light 2D system.
+- Added the HORIZON sign Sprite Light 2D and activation with the intro/entrance state.
+- Added the Bedroom ceiling-beam Sprite Light 2D controlled by `BedroomLightOn`.
+- Added progressive red/blue Ambulance Lights in Forest levels 1-5.
+- Added the Forest level 1 direct-start baseline.
+- Added final Ceiling/ceiling-light presentation in Forest level 6.
+
+**Changed:**
+
+- Forest now starts at level 1 and advances through levels 2-5 before level 6.
+- Forest backgrounds follow the 1-5 frame sequence without reusing level 5 by accident.
+- Forest Ambulance Lights scale from 0.20 to 1.00 and lower Y position from 3.00 to 0.00.
+- Forest global light decreases from 0.24 at level 1 to 0.06 at level 6.
+- The Forest sky keeps its original Sprite and color; no sky tint is applied.
+- Lantern, HORIZON, ceiling and Forest local lights follow existing flags and replay reset.
+
+**Fixed:**
+
+- Fixed direct Forest start hiding the Ambulance Lights at level 1.
+- Fixed the Forest level 5 -> 6 transition requiring a second click.
+- Fixed stale Forest depth/light state after Room and Reality changes.
+- Fixed the final level activating table, letter and ceiling light in one synchronized refresh.
+- Fixed local light state restoration after Room changes and replay.
+- Cursor-follow light remains deferred for the next iteration.
+
+---
+
+## [0.1.5-proto] - 2026-11-27 - SFX foundation
+
+**Added:**
+
+- Added a reusable `SFXManager` with a central root volume and per-cue volumes.
+- Added 13 Mono OGG SFX clips covering UI, navigation, inventory and world events.
+- Routed one-shot effects and the steam loop through the `SFX` Audio Mixer group.
+- Added Sonic Pi source scripts for interface, navigation, inventory and world event SFX.
+- Added UI clicks for interactables, inventory slots, modal buttons and SHIFT.
+- Added SHIFT, room transition, pickup/use, Story, Memory, door, shelf, lamp and pressure valve cues.
+- Added a continuous steam loop controlled by Basement, Other Side and `SteamEnabled` state.
+- Added modal button fixes so Next/Continue advance exactly once.
+- Updated audio technical documentation and Sprint 4 SFX validation notes.
+
+**Changed:**
+
+- SFX playback now uses semantic cue IDs instead of direct `AudioSource.Play()` calls from gameplay objects.
+- One-shot SFX share a dedicated source and the steam loop has a separate source.
+- Individual cue volumes combine with the central SFX root volume.
+- Memory discovery now plays one dedicated cue when the overlay opens.
+- Room transitions and Forest level advances use the room transition cue.
+- Modal close actions route through a centralized UI click handler.
+
+**Fixed:**
+
+- Fixed modal Next/Continue buttons no longer responding consistently.
+- Fixed duplicate possible UI click playback in Story overlays.
+- Fixed the steam loop remaining active outside the Basement/Other Side condition.
+- Fixed SFX event subscription duplication after scene/runtime lifecycle changes.
+- Fixed invalid item and denied interaction feedback to use the UI denied cue.
+- Fixed door transitions to use the shared door/transition cue.
+
+---
+
+## [0.1.4-proto] - 2026-11-25 - Main Menu and Intro room flow
+
+**Added:**
+
+- Main Menu implemented as the first `RoomData` before the Lobby
+- Reusable scene hierarchy for final Background, Game Title, Horizon sign, Start, Settings, Exit, and Entrance Door
+- Final Aseprite Main Menu background, title, button sprites, entrance door, and HORIZON on/off states
+- Brief two-page Intro displayed through the existing Story Overlay system
+- Dedicated Main Menu game-design and technical-design room documents
+- Main Menu runtime flags for intro started and entrance unlocked
+- Two-page introductory overlay with `Next` and `Continue` controls
+
+**Changed:**
+
+- Fresh game startup now loads `MainMenu` in Editor and builds
+- Start hides menu actions, preserves the graffiti title, and opens the Intro
+- Continuing the Intro illuminates the HORIZON sign and enables the Entrance Door
+- Entrance Door transitions to a clean Lobby in Normal Reality
+- Ending Restart clears runtime state and returns to Main Menu to replay the Intro
+- Intro text is divided into two readable pages to prevent title/body overlap
+- Main Menu Start, Settings, and Exit buttons use warm tint and slight scale feedback on hover/press
+- Main Menu hides Inventory, SHIFT, and Lantern while retaining feedback for Settings and Exit
+- Room lookup accepts normalized room names such as `MainMenu` and `main_menu`
+
+**Fixed:**
+
+- Fixed menu actions requiring a separate Canvas or gameplay scene
+- Fixed the Intro mode sharing the Letter-to-Ending close behavior
+- Fixed WebGL Exit implying that a browser tab can be closed programmatically
+
+**Notes:**
+
+- Settings is intentionally a feedback-only placeholder in `0.1.4-proto`
+- Exit closes Windows builds, reports browser-tab behavior in WebGL, and is disabled in Editor
+- Final Aseprite assets are assigned; no replacement pass is required for 0.1.4
+- Fade and pulse polish remain deferred from the previous block
+
+---
+
+## [0.1.3-proto] - 2026-11-24 - Interaction feedback and shared overlay backgrounds
+
+**Added:**
+
+- Custom 32x32 retro cursor with a precise hotspot and automatic fallback to the system cursor
+- Dedicated cursor technical-design guidance in `TD-Cursor.md`
+- Pixel-art 9-slice backgrounds for Memory, Revelation Letter, and Ending overlays
+- Memory panel background with an archive-inspired blue-gray frame
+- Parchment-style Revelation Letter background
+- Dark wood and gold Ending/Summary background
+- Clear cream and gold text colors for the dark Ending/Summary panel
+- Dedicated technical-design guidance for overlay backgrounds in `TD-Overlay-Backgrounds.md`
+
+**Changed:**
+
+- Memory interactables now unlock and reopen Memories only through right-click Examine
+- Left-click Use on a Memory interactable provides a contextual prompt to examine it more closely
+- Memory, Letter, and Ending panels now use flexible UI Toolkit layouts instead of brittle absolute text positioning
+- Ending titles split by final type and outcome into two readable lines
+- Inventory panel remains lower and slightly transparent without changing slot dimensions
+- The Revelation Letter and final Table are raised above the Inventory panel interaction area
+- USS cursor styles removed to avoid runtime cursor warnings; the HUD now owns the single global cursor
+- Final Story Overlay text now uses a light palette against the dark Ending background while the Letter preserves dark text on paper
+- Sprint 4 documentation now distinguishes implemented behavior from deferred transition and reality effects
+
+**Fixed:**
+
+- Fixed Memory overlays only being available once after discovery
+- Fixed Personal Effects Box visibility and Normal/Other Side use semantics
+- Fixed duplicate Valve Handle collection
+- Fixed Revelation Letter and Ending text clipping inconsistently across loops
+- Fixed the Ending title overlapping or being cut by its surrounding layout
+- Fixed the Inventory panel covering the Revelation Letter and Personal Effects Box
+- Fixed runtime warnings caused by UI Toolkit `cursor: link` declarations
+- Fixed dark text becoming unreadable over the Ending/Summary background
+
+**QA/Deferred:**
+
+- Room transition fade is documented but remains visually deferred
+- Reality change pulse is documented but remains visually deferred
+- Lantern interaction, local 2D lighting, and cursor-follow lighting remain outside the MVP
+
+**Notes:**
+
+- `0.1.3-proto` closes Sprint 4 Block 2 interaction and feedback polish
+- The release preserves the complete playable loop and adds no new room or mechanic
+- Fade/pulse implementation remains an optional follow-up rather than a delivery blocker
+- Remaining work is final build validation, itch.io delivery preparation, localization, credits, and submission polish
+
+---
+
 ## [0.1.2-proto] - 2026-11-24 - Shared UI foundations and replay stabilization
 
 **Added:**

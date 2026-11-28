@@ -38,7 +38,6 @@ internal static class InteractionExamineTransitionProcessor
             descriptionText = $"You inspected {interactable.displayName}.";
         }
 
-        Debug.Log($"[InteractionManager] Examine: {interactable.displayName} - {descriptionText}");
 
         var ui = UIManager.Instance;
         if (ui != null)
@@ -99,11 +98,6 @@ internal static class InteractionExamineTransitionProcessor
             return false;
         }
 
-        if (gameManager.HasFlag(interactable.memoryId))
-        {
-            return false;
-        }
-
         if (!MemoryCatalog.TryGet(interactable.memoryId, out var memory))
         {
             Debug.LogWarning($"[MemoryDiscovery] Missing catalog entry for '{interactable.memoryId}'.");
@@ -143,7 +137,11 @@ internal static class InteractionExamineTransitionProcessor
             InteractionOutcomeProcessor.MarkConsumedIfNeeded(interactable, onConsumed);
         }
 
-        Debug.Log($"[InteractionManager] ResolveTransition: attempting to load room '{interactable.linkedRoomId}'");
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySFX(SFXCue.DoorAction);
+        }
+
 
         if (RoomManager.Instance == null)
         {
@@ -152,7 +150,6 @@ internal static class InteractionExamineTransitionProcessor
         }
 
         var success = RoomManager.Instance.LoadRoom(interactable.linkedRoomId);
-        Debug.Log($"[InteractionManager] LoadRoom('{interactable.linkedRoomId}') returned: {success}");
 
         if (success && !string.IsNullOrEmpty(interactable.resultFlag) && GameManager.Instance != null)
         {

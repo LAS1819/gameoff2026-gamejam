@@ -1,6 +1,6 @@
 # TD-HUD - HUD mínimo runtime (Sprint 2)
 
-- **Versión:** 3.4
+- **Versión:** 3.6
 - **Creado:** 2026-11-06
 - **Actualizado:** 2026-11-24
 - **Autor:** @LAS1819
@@ -8,7 +8,7 @@
 
 ## Objetivo
 
-Mantener el HUD mínimo, estable y usable de `0.1.2-proto` sin crear una
+Mantener el HUD mínimo, estable y usable de `0.1.7-proto` sin crear una
 segunda arquitectura de UI.
 
 Incluye:
@@ -31,6 +31,8 @@ El Bloque 1 se diseña sin cambiar el sistema base del HUD:
 - [TD-Fonts.md](TD-Fonts.md): fuente retro compartida y fallback.
 - [TD-Inventory.md](TD-Inventory.md): reemplazo visual de los tres slots.
 - [TD-Item-Sprites.md](TD-Item-Sprites.md): iconos prioritarios por item.
+- [TD-Cursor.md](TD-Cursor.md): cursor personalizado y fallback del sistema.
+- [TD-Overlay-Backgrounds.md](TD-Overlay-Backgrounds.md): fondos de Memorias, Carta y Final.
 
 La implementación debe preservar el layout, los eventos y los estados existentes.
 
@@ -60,9 +62,9 @@ Patrón:
 
 ### Compatibilidad
 
-- [UIShiftButton.cs](../../../Assets/Scripts/UI/UIShiftButton.cs) se mantiene como referencia histórica.
-- El HUD centralizado (HUDController) gestiona completamente el `shift-button` ahora.
-- El viejo `ShiftPanel` con su PanelRenderer debe ser eliminado de la escena para evitar duplicación.
+- El HUD centralizado (`HUDController`) gestiona completamente el `shift-button`.
+- El sistema separado `UIShiftButton` y sus assets UXML/USS legado fueron retirados.
+- No debe añadirse otro `ShiftPanel` ni otro binding al mismo elemento.
 
 ## Jerarquía visual esperada
 
@@ -99,6 +101,8 @@ quedan limitados al viewport y tienen fallback por teclado y pointer.
 - Se refresca al recibir `InventoryManager.ItemAdded` / `ItemRemoved`.
 - Slots alternan clases `empty` / `full`.
 - Los seis items del MVP muestran su Sprite por `item.id`.
+- Un click sobre el item seleccionado lo deselecciona.
+- Las interacciones resueltas limpian la selección para evitar usos obsoletos.
 - `Floppy Disk`, `Basement Code` y `Valve Handle` usan el mismo flujo gráfico
   que Staff Key, Library Key y Worn Book.
 - Los IDs futuros sin Sprite conservan el fallback textual del slot.
@@ -107,7 +111,36 @@ quedan limitados al viewport y tienen fallback por teclado y pointer.
 
 - `UIManager.ShowFeedback(...)` delega en `HUDController`.
 - Mensajes temporales con auto-hide.
+- El texto de feedback usa un fondo semitransparente oscuro para mantener
+  contraste sobre fondos claros.
 - `InteractionManager` envía feedback en pickup/use/examine y errores de gating.
+
+### Memorias
+
+- `Use` o clic principal sobre el interactable solo muestra feedback narrativo
+  ("mira más de cerca").
+- `Examine` mediante clic derecho es la única acción que desbloquea, recupera
+  o reabre la Memoria.
+- El descubrimiento muestra el overlay completo y permanece abierto.
+- Al volver a Examinar el mismo Interactable se abre de nuevo; la flag de
+  descubrimiento solo registra progreso y no impide la reconsulta.
+- El timeout automático está eliminado.
+- Continue, Escape, Enter y Space cierran el overlay.
+
+### Layout del Story Overlay
+
+- Carta y Resumen usan paneles relativos al viewport.
+- El panel limita su alto a `220-320 px` y permite que título, cuerpo y acciones
+  adapten su espacio sin solaparse.
+- El texto usa `flex-shrink` y ajuste normal para evitar cortes intermitentes
+  entre loops o resoluciones.
+- En el gate `640 x 360`, el panel mantiene el contenido dentro de la vista
+  y conserva acciones accesibles.
+
+### Hover
+
+- El nombre del interactable visible aparece solo mientras el cursor está sobre él.
+- El tooltip usa el sistema HUD y desaparece fuera del hotspot o ante overlays.
 
 ### SHIFT
 
@@ -123,9 +156,13 @@ quedan limitados al viewport y tienen fallback por teclado y pointer.
 - Este sprite representa la silueta de la `Linterna` sin obtener.
 - Cuando el jugador recoge la `Linterna` en `Bedroom`, el `HUD` cambia al Sprite 1 del mismo atlas.
 - El Sprite 1 representa la `Linterna` obtenida, pero apagada.
-- No existe estado activo de linterna en `0.1.1-proto`; el icono representa
-  únicamente si la herramienta fue obtenida.
-- Light 2D, batería y gating por uso se mantienen fuera del MVP.
+- El Sprite 2 representa la `Linterna` encendida.
+- Solo puede activarse en la `Basement`.
+- `F` y el clic sobre el icono usan el mismo toggle.
+- No existe batería ni consumo de la herramienta.
+- Dejar el Basement desactiva automáticamente la linterna.
+- [TD-Lighting-System.md](../TD-Lighting-System.md) define perfiles, gating y
+  criterios de QA.
 - El icono se sitúa por encima del `shift-button`, sin romper la compactación visual del `HUD`.
 
 ### Transiciones visuales
@@ -159,21 +196,68 @@ Las vistas específicas mantienen su propio estado:
 - `HUDStoryOverlayView`: carta, final, reinicio y navegación modal.
 - `HUDMemoryDiscoveryView`: construcción, fade y presentación temporal de una Memoria.
 
-### Arte de Memorias
+### Arte de overlays
 
-El overlay de descubrimiento usa un sprite horizontal de `320 x 112` píxeles recomendado.
+Los requisitos visuales completos están separados en
+[TD-Overlay-Backgrounds.md](TD-Overlay-Backgrounds.md):
 
-El recurso representa padre e hijo como sombras y debe seleccionarse por `memoryId`. No se recomienda dibujar una composición distinta con dimensiones diferentes para cada Memoria.
+- Memorias: panel azul ceniza con detalles de archivo;
+- Carta: textura de papel sin texto pintado;
+- Resumen Final: marco oscuro con ornamento dorado.
 
-El overlay muestra un botón `Continue` y se cierra automáticamente después de `memoryDiscoveryDuration` segundos.
-El valor inicial recomendado es `10`, configurable desde el Inspector de `HUDController`.
+Los PNG sirven como fondo. Los textos permanecen en UI Toolkit para permitir
+wrap, redimensionado y localización.
 
-Import settings:
+---
 
-- `Filter Mode = Point`;
-- mip maps desactivados;
-- compresión sin pérdida para las primeras pruebas;
-- escala sin recorte (`scale-to-fit`) para mantener completas las siluetas.
+## Feedback sobre fondos claros
+
+Mantener el background semitransparente en los textos temporales:
+
+- `feedback-text`: fondo `rgba(18,16,24,0.82)`, borde dorado tenue;
+- `hover-name-text`: fondo `rgba(18,16,24,0.82)`, borde dorado tenue;
+- padding mínimo de `6 px 12 px`;
+- texto blanco con opacidad `0.95`;
+- no añadir sombra de texto ni sustitutos con outline.
+
+El fondo pertenece al texto, no a la room. No debe aplicarse transparencia
+global al Inventario ni a los slots. Para HUD sobre fondo claro, se recomienda
+un fondo opaco al `82-90%` para que el copy siga legible.
+
+---
+
+## Transición entre rooms
+
+Usar el mismo elemento `transition-overlay` para todas las rooms:
+
+- duración objetivo: `0.35 s`;
+- fondo oscuro: `rgba(0,0,0,0.70)`;
+- apertura y cierre con opacity: `0.3 s` de transición;
+- no se deben crear overlays por room;
+- no bloquear controles después de terminar la transición;
+- respetar `RoomChanged` como único evento disparador.
+
+Si se incorpora un sprite o patrón de fade, debe ocupar toda la pantalla y
+mantener el centro visual simple. Evitar 9-slice, bordes pixelados o animaciones
+que requieran nuevos assets por room.
+
+---
+
+## Pulse de cambio de realidad
+
+Usar `reality-pulse` como flash global y breve:
+
+- duración objetivo: `0.25 s`;
+- tint suave: `rgba(120,130,255,0.18)`;
+- cubrir toda la pantalla;
+- dispararse solo en `RealityChanged`;
+- no bloquear mouse ni teclado;
+- no sustituir por animación de todos los interactables.
+
+El pulse comunica el cambio de realidad; no debe usarse como efecto de carga
+de room ni como sustituto del fade de transición.
+
+---
 
 ## USS compatible con esta versión de UI Toolkit
 
@@ -200,10 +284,9 @@ Usar:
 
 En [Main.unity](../../../Assets/Scenes/Main.unity), en `HUDRoot`:
 
-- **Delete el GameObject `ShiftPanel`** (hijo de HUDRoot)
-  - `UIShiftButton.cs` y [ShiftUI.uxml](../../../Assets/UI/ShiftUI.uxml) son
-    referencias históricas; no deben coexistir como un segundo SHIFT runtime
-  - Ya no es necesario; todo está en el HUD centralizado
+- No añadir un GameObject `ShiftPanel` como segundo runtime de SHIFT.
+  Todo el elemento visual y su callback viven dentro de `HUD.uxml`,
+  `HUD-style-sheet.uss` y `HUDController`.
 
 ### 2) HUDRoot configuración final
 

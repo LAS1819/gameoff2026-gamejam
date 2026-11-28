@@ -25,7 +25,6 @@ public class UIManager : MonoBehaviour
     private void Start()
     {
         TryResolveHudController();
-        Debug.Log($"[{uiManagerName}] Initialized");
     }
 
     /// <summary>
@@ -40,7 +39,7 @@ public class UIManager : MonoBehaviour
         }
         else
         {
-            Debug.Log($"[{uiManagerName}] ShowFeedback fallback: {message}");
+            Debug.LogWarning($"[{uiManagerName}] ShowFeedback fallback: {message}");
         }
     }
 
@@ -76,9 +75,26 @@ public class UIManager : MonoBehaviour
     public void ShowStoryOverlay(string title, string body, string hint = "Continue", StoryOverlayMode mode = StoryOverlayMode.Letter)
     {
         TryResolveHudController();
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySFX(SFXCue.StoryOpen);
+        }
         if (hudController != null)
         {
             hudController.ShowStoryOverlay(title, body, hint, mode);
+        }
+    }
+
+    public void ShowIntro(string title, string body, string hint = "Continue")
+    {
+        TryResolveHudController();
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySFX(SFXCue.StoryOpen);
+        }
+        if (hudController != null)
+        {
+            hudController.ShowIntro(title, body, hint);
         }
     }
 
@@ -91,12 +107,16 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    public void ShowEndingOverlay(string title, string farewell, string credits, int memoryCount)
+    public void ShowEndingOverlay(string title, string farewell, int memoryCount)
     {
         TryResolveHudController();
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySFX(SFXCue.StoryOpen);
+        }
         if (hudController != null)
         {
-            hudController.ShowEndingOverlay(title, farewell, credits, memoryCount);
+            hudController.ShowEndingOverlay(title, farewell, memoryCount);
         }
     }
 

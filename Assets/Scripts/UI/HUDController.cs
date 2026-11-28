@@ -1,12 +1,14 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
 public enum StoryOverlayMode
 {
     Letter,
-    Ending
+    Ending,
+    Intro
 }
 
 [RequireComponent(typeof(PanelRenderer))]
@@ -18,6 +20,7 @@ public class HUDController : MonoBehaviour
     [Header("Lantern icon")]
     [SerializeField] private Sprite lanternNotObtainedSprite;
     [SerializeField] private Sprite lanternObtainedSprite;
+    [SerializeField] private Sprite lanternActiveSprite;
     [SerializeField] private string lanternItemId = "flashlight_tool";
 
     [Header("Inventory item icons")]
@@ -35,6 +38,10 @@ public class HUDController : MonoBehaviour
     [SerializeField] private Sprite memory04Concept;
     [SerializeField] private Sprite memory05Concept;
 
+    [Header("Cursor")]
+    [SerializeField] private Texture2D customCursorTexture;
+    [SerializeField] private Vector2 customCursorHotspot = Vector2.zero;
+
     [Header("Timings")]
     [SerializeField] private float feedbackDuration = 2f;
     [SerializeField] private float roomTransitionDuration = 0.35f;
@@ -43,6 +50,7 @@ public class HUDController : MonoBehaviour
 
     private PanelRenderer.VersionedUIReloadCallback reloadCallback;
     private Label feedbackText;
+    private Label hoverNameText;
     private VisualElement shiftButton;
     private VisualElement lanternIcon;
     private VisualElement transitionOverlay;
@@ -58,6 +66,7 @@ public class HUDController : MonoBehaviour
     private bool roomEventsSubscribed;
     private bool realityEventsSubscribed;
     private bool shiftClickBound;
+    private bool lanternClickBound;
 
     private HUDInventoryView inventoryView;
     private HUDStoryOverlayView storyView;
@@ -65,6 +74,10 @@ public class HUDController : MonoBehaviour
 
     private void OnEnable()
     {
+        UnityEngine.Cursor.SetCursor(
+            customCursorTexture,
+            customCursorHotspot,
+            CursorMode.Auto);
         ResolvePanelRenderer();
         if (panelRenderer == null)
         {
@@ -100,10 +113,76 @@ public class HUDController : MonoBehaviour
         {
             storyView.Update();
         }
+        if (memoryView != null)
+        {
+            memoryView.Update();
+        }
+        UpdateInteractableHover();
+    }
+
+    private void UpdateInteractableHover()
+    {
+        if (hoverNameText == null)
+        {
+            return;
+        }
+
+        var name = ResolveHoveredInteractableName();
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            hoverNameText.text = string.Empty;
+            hoverNameText.style.opacity = 0f;
+            return;
+        }
+
+        hoverNameText.text = name;
+        hoverNameText.style.opacity = 1f;
+    }
+
+    private static string ResolveHoveredInteractableName()
+    {
+        if (UIManager.Instance != null && UIManager.Instance.IsStoryOverlayVisible())
+        {
+            return string.Empty;
+        }
+
+        var mouse = Mouse.current;
+        var camera = Camera.main;
+        if (mouse == null || camera == null)
+        {
+            return string.Empty;
+        }
+
+        var ray = camera.ScreenPointToRay(mouse.position.ReadValue());
+        var hits = Physics2D.RaycastAll(ray.origin, ray.direction);
+        for (var index = 0; index < hits.Length; index++)
+        {
+            var behaviour = hits[index].collider.GetComponent<InteractableBehaviour>();
+            if (behaviour == null)
+            {
+                behaviour = hits[index].collider.GetComponentInParent<InteractableBehaviour>();
+            }
+            if (behaviour == null || !behaviour.HasData())
+            {
+                continue;
+            }
+
+            var data = behaviour.GetData();
+            if (RoomManager.Instance != null
+                && !RoomManager.Instance.IsInteractableVisible(data))
+            {
+                continue;
+            }
+
+            return data.displayName;
+        }
+
+        return string.Empty;
     }
 
     private void OnDisable()
     {
+        UnityEngine.Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
         CancelInvoke(nameof(TrySubscribeRuntimeEvents));
         if (panelRenderer != null && reloadCallback != null)
         {
@@ -113,6 +192,11 @@ public class HUDController : MonoBehaviour
         {
             shiftButton.UnregisterCallback<ClickEvent>(OnShiftButtonClicked);
             shiftClickBound = false;
+        }
+        if (lanternIcon != null && lanternClickBound)
+        {
+            lanternIcon.UnregisterCallback<ClickEvent>(OnLanternButtonClicked);
+            lanternClickBound = false;
         }
         UnsubscribeRuntimeEvents();
     }
@@ -144,7 +228,22 @@ public class HUDController : MonoBehaviour
     {
         if (storyView != null)
         {
-            storyView.ShowLetter(title, body, hint);
+            if (mode == StoryOverlayMode.Intro)
+            {
+                storyView.ShowIntro(title, body, hint);
+            }
+            else
+            {
+                storyView.ShowLetter(title, body, hint);
+            }
+        }
+    }
+
+    public void ShowIntro(string title, string body, string hint = "Continue")
+    {
+        if (storyView != null)
+        {
+            storyView.ShowIntro(title, body, hint);
         }
     }
 
@@ -156,11 +255,11 @@ public class HUDController : MonoBehaviour
         }
     }
 
-    public void ShowEndingOverlay(string title, string farewell, string credits, int memoryCount)
+    public void ShowEndingOverlay(string title, string farewell, int memoryCount)
     {
         if (storyView != null)
         {
-            storyView.ShowEnding(title, farewell, credits, memoryCount);
+            storyView.ShowEnding(title, farewell, memoryCount);
         }
     }
 
@@ -179,9 +278,13 @@ public class HUDController : MonoBehaviour
 
     public void SetGameplayControlsVisible(bool visible)
     {
+        var isMainMenu = RoomManager.Instance != null
+            && RoomManager.Instance.CurrentRoom != null
+            && RoomManager.Instance.CurrentRoom.id == GameManager.MainMenuRoomId;
+
         if (inventoryPanel != null)
         {
-            inventoryPanel.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
+            inventoryPanel.style.display = visible && !isMainMenu ? DisplayStyle.Flex : DisplayStyle.None;
         }
         if (feedbackText != null)
         {
@@ -189,11 +292,11 @@ public class HUDController : MonoBehaviour
         }
         if (shiftButton != null)
         {
-            shiftButton.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
+            shiftButton.style.display = visible && !isMainMenu ? DisplayStyle.Flex : DisplayStyle.None;
         }
         if (lanternIcon != null)
         {
-            lanternIcon.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
+            lanternIcon.style.display = visible && !isMainMenu ? DisplayStyle.Flex : DisplayStyle.None;
         }
     }
 
@@ -219,7 +322,8 @@ public class HUDController : MonoBehaviour
             GameManager.Instance,
             lanternItemId,
             lanternNotObtainedSprite,
-            lanternObtainedSprite);
+            lanternObtainedSprite,
+            lanternActiveSprite);
     }
 
     private void ResolvePanelRenderer()
@@ -241,6 +345,18 @@ public class HUDController : MonoBehaviour
         hudRoot = root.Q<VisualElement>("hud-root");
         inventoryPanel = root.Q<VisualElement>("inventory-panel");
         feedbackText = root.Q<Label>("feedback-text");
+        hoverNameText = root.Q<Label>("hover-name-text");
+        if (hoverNameText == null)
+        {
+            hoverNameText = new Label
+            {
+                name = "hover-name-text",
+                text = string.Empty
+            };
+            hoverNameText.AddToClassList("hover-name-text");
+            hoverNameText.pickingMode = PickingMode.Ignore;
+            root.Add(hoverNameText);
+        }
         transitionOverlay = root.Q<VisualElement>("transition-overlay");
         realityPulse = root.Q<VisualElement>("reality-pulse");
 
@@ -272,8 +388,11 @@ public class HUDController : MonoBehaviour
         lanternIcon = root.Q<VisualElement>("lantern-icon");
         if (lanternIcon != null)
         {
-            lanternIcon.pickingMode = PickingMode.Ignore;
-            lanternIcon.focusable = false;
+            lanternIcon.pickingMode = PickingMode.Position;
+            lanternIcon.focusable = true;
+            lanternIcon.UnregisterCallback<ClickEvent>(OnLanternButtonClicked);
+            lanternIcon.RegisterCallback<ClickEvent>(OnLanternButtonClicked);
+            lanternClickBound = true;
         }
 
         if (feedbackText != null)
@@ -291,6 +410,7 @@ public class HUDController : MonoBehaviour
 
         RefreshInventory();
         RefreshShiftButtonState();
+        SetGameplayControlsVisible(true);
     }
 
     private void BindShiftButton(VisualElement root)
@@ -310,6 +430,14 @@ public class HUDController : MonoBehaviour
 
         shiftButton.RegisterCallback<ClickEvent>(OnShiftButtonClicked);
         shiftClickBound = true;
+    }
+
+    private void OnLanternButtonClicked(ClickEvent _)
+    {
+        if (LanternController.Instance != null)
+        {
+            LanternController.Instance.TryToggleLantern();
+        }
     }
 
     private void TrySubscribeRuntimeEvents()
@@ -360,6 +488,7 @@ public class HUDController : MonoBehaviour
     private void HandleRoomChanged(RoomData _)
     {
         RefreshShiftButtonState();
+        SetGameplayControlsVisible(true);
         PlayTransitionOverlay();
     }
 
@@ -376,6 +505,11 @@ public class HUDController : MonoBehaviour
 
     private void OnShiftButtonClicked(ClickEvent _)
     {
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySFX(SFXCue.UiClick);
+        }
+
         if (RealityManager.Instance == null)
         {
             Debug.LogError("[HUDController] RealityManager instance not found.");
