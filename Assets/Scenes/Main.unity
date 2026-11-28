@@ -2811,7 +2811,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &590018794
 Transform:
   m_ObjectHideFlags: 0
@@ -2966,7 +2966,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2a05a958a4306649b21ab64293eaaf5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EventManager
-  eventManagerName: EventManager
 --- !u!1 &639422246
 GameObject:
   m_ObjectHideFlags: 0
@@ -4940,7 +4939,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73d00b5080b6bf949b17711c2a206369, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SaveManager
-  saveManagerName: SaveManager
 --- !u!1 &1090192248
 GameObject:
   m_ObjectHideFlags: 0
@@ -11805,7 +11803,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2087590136
 Transform:
   m_ObjectHideFlags: 0

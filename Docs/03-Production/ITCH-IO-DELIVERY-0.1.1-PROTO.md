@@ -210,12 +210,6 @@ Replace the GitHub URL if the repository is moved or published under a different
 </div>
 ```
 
-Optional repository call-to-action:
-
-```html
-
-```
-
 ## Recommended content notice
 
 The page should indicate:
