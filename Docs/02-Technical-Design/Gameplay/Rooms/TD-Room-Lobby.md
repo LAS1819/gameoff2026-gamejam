@@ -1,12 +1,12 @@
 # Room Lobby — Technical Spec
 
-> **Estado `0.1.1-proto`:** implementado mediante `DefaultRoomCatalog.Lobby`.
-> Family Picture, Staff Key, Front Door, Hallway Entrance y reinicio están
-> integrados. No hay save persistente.
+> **Estado `0.1.7-proto`:** implementado mediante `DefaultRoomCatalog.Lobby`.
+> Family Picture, Staff Key, Front Door, Hallway Entrance, Reception Bell,
+> Scattered Newspapers y Key Cabinet están integrados. No hay save persistente.
 
-- Versión 0.1
+- Versión 0.2
 - Creado: 10/11/2026
-- Actualizado: 10/11/2026
+- Actualizado: 29/11/2026
 
 ---
 
@@ -35,6 +35,9 @@ RoomData
   - staff_key
   - front_door
   - hallway_entrance
+  - reception_bell
+  - scattered_newspapers
+  - key_cabinet
 ```
 
 ### Estado inicial
@@ -139,6 +142,12 @@ visibleInOtherReality: true
 - **Textos:**
   - Mundo Normal: "Hace tiempo que nadie responde al timbre."
 
+**Implementación:**
+
+- `ReceptionBell` usa `InteractableData.id = "reception_bell"`.
+- `InteractionType.Use` reutiliza la resolución existente y muestra el texto exacto sin cambiar flags ni consumir items.
+- Solo debe existir en Realidad Normal.
+
 ---
 
 ### 3.5 Scattered Newspapers / Periódicos Esparcidos
@@ -151,6 +160,12 @@ visibleInOtherReality: true
 - **Visible In Other Reality:** `false`
 - **Textos:**
   - Mundo Normal: "Se puede leer: '...continúa la búsqueda...'."
+
+**Implementación:**
+
+- `ScatteredNewspapers` usa `InteractableData.id = "scattered_newspapers"`.
+- `InteractionType.Examine` reutiliza la resolución genérica de descripción.
+- Solo debe existir en Realidad Normal.
 
 ---
 
@@ -173,6 +188,12 @@ visibleInOtherReality: true
 - **Visible In Other Reality:** `false`
 - **Textos:**
   - Mundo Normal: "Decenas de llaves colgaban aquí."
+
+**Implementación:**
+
+- `KeyCabinet` usa `InteractableData.id = "key_cabinet"`.
+- `InteractionType.Examine` reutiliza la resolución genérica de descripción.
+- Solo debe existir en Realidad Normal.
 
 ---
 

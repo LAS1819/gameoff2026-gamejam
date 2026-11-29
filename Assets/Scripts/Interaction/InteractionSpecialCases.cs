@@ -73,6 +73,17 @@ internal static class InteractionSpecialCases
         return InteractionShelfCases.ResolveWornBookUse(interactable, onConsumed);
     }
 
+    public static bool ResolveReceptionBell(InteractableData interactable)
+    {
+        if (interactable == null)
+        {
+            return false;
+        }
+
+        ShowFeedback("No one has answered the bell for a long time.", 2f);
+        return true;
+    }
+
     public static bool ResolveBedroomComputerTower(InteractableData interactable, GameObject sourceObject)
     {
         return InteractionBedroomComputerCases.ResolveTower(interactable, sourceObject);

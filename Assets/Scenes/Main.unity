@@ -1448,7 +1448,7 @@ MonoBehaviour:
     memoryId: 
     interactionType: 0
     visibleInNormalReality: 1
-    visibleInOtherReality: 1
+    visibleInOtherReality: 0
     itemId: 
     requiredItemId: 
     consumeRequiredItemOnUse: 0
@@ -2912,7 +2912,7 @@ MonoBehaviour:
     memoryId: 
     interactionType: 0
     visibleInNormalReality: 1
-    visibleInOtherReality: 1
+    visibleInOtherReality: 0
     itemId: 
     requiredItemId: 
     consumeRequiredItemOnUse: 0
@@ -8202,9 +8202,9 @@ MonoBehaviour:
     descriptionInNormalReality: 
     descriptionInOtherReality: 
     memoryId: 
-    interactionType: 0
+    interactionType: 2
     visibleInNormalReality: 1
-    visibleInOtherReality: 1
+    visibleInOtherReality: 0
     itemId: 
     requiredItemId: 
     consumeRequiredItemOnUse: 0

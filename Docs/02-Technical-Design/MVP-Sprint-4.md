@@ -322,12 +322,12 @@ ramas separadas sin deshacer ni reemplazar silenciosamente la entrega segura.
 
 ### Bloque 7 - Mejoras Finales
 
-- **Rama recomendada:** `feat/s4-final-polish`
+- **Rama:** `feat/s4-final-polish`
   - [ ] Main Room
     - [ ] Gráficos: mejora de gráficos.
   - [ ] Lobby
     - [ ] Gráficos: mejora de gráficos.
-    - [ ] Interactables: añadido de nuevos interactables para aumentar narrativa, immersión y jugabilidad.
+    - [x] Interactables: Reception Bell, Scattered Newspapers y Key Cabinet integrados en el catálogo y la escena.
   - [ ] Hallway
     - [ ] Gráficos: mejora de gráficos.
   - [ ] Bedroom
@@ -340,6 +340,7 @@ ramas separadas sin deshacer ni reemplazar silenciosamente la entrega segura.
     - [ ] Gráficos: mejora de gráficos.
 
 **Gate:** una captura Normal y una captura final deben ser legibles en un vistazo.
+**Versión:** `0.1.8-proto`
 
 ### Bloque 8 - Barrido visual de Hallway
 

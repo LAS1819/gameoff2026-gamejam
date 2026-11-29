@@ -68,6 +68,39 @@ public static partial class DefaultRoomCatalog
             linkedRoomId = GameManager.HallwayRoomId
         });
 
+        lobby.interactables.Add(new InteractableData
+        {
+            id = "reception_bell",
+            displayName = "Reception Bell",
+            description = "No one has answered the bell for a long time.",
+            descriptionInNormalReality = "No one has answered the bell for a long time.",
+            interactionType = InteractionType.Use,
+            visibleInNormalReality = true,
+            visibleInOtherReality = false
+        });
+
+        lobby.interactables.Add(new InteractableData
+        {
+            id = "scattered_newspapers",
+            displayName = "Scattered Newspapers",
+            description = "You can read: '...the search continues...'.",
+            descriptionInNormalReality = "You can read: '...the search continues...'.",
+            interactionType = InteractionType.Examine,
+            visibleInNormalReality = true,
+            visibleInOtherReality = false
+        });
+
+        lobby.interactables.Add(new InteractableData
+        {
+            id = "key_cabinet",
+            displayName = "Key Cabinet",
+            description = "Dozens of keys hung here.",
+            descriptionInNormalReality = "Dozens of keys hung here.",
+            interactionType = InteractionType.Examine,
+            visibleInNormalReality = true,
+            visibleInOtherReality = false
+        });
+
         return lobby;
     }
 }

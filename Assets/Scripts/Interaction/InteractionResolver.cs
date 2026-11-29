@@ -187,6 +187,11 @@ internal static class InteractionResolver
             return InteractionSpecialCases.ResolveWornBookUse(interactable, onConsumed);
         }
 
+        if (interactable.id.Equals("reception_bell", StringComparison.OrdinalIgnoreCase))
+        {
+            return InteractionSpecialCases.ResolveReceptionBell(interactable);
+        }
+
         if (interactable.id.Equals("personal_effects_box", StringComparison.OrdinalIgnoreCase))
         {
             return InteractionSpecialCases.ResolvePersonalEffectsBox(interactable);
