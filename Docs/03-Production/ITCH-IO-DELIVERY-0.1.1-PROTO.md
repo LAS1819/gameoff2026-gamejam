@@ -64,6 +64,7 @@ The embed must remain 16:9. The game uses a 640x360 internal render resolution, 
 Left Click  - Interact, use an item, collect, or change rooms
 Right Click - Examine
 SHIFT / HUD - Switch reality in supported rooms
+F / Lantern - Turn the flashlight on or off in the Basement
 Escape      - Close or advance narrative interfaces
 Enter       - Close or advance narrative interfaces
 Space       - Close or advance narrative interfaces
@@ -79,6 +80,26 @@ Restart     - Reset progress and return to the Main Menu
 - A complete revelation, ending evaluation, and restart loop
 - Three endings based on the number of Memories recovered
 - Runtime HUD, inventory, story overlays, and Memory presentation
+
+### Technology
+
+Unity 6000.6.9f1, C#, Visual Studio Code, Universal Render Pipeline, Unity Input System,
+UI Toolkit, Aseprite, Sonic Pi, Audacity, Microsoft 365, Git, and GitHub.
+
+### Community and feedback
+
+Share bugs, ideas, QA reports, and support for the project through GitHub or the
+Zig-Art Studio community channels. Constructive feedback is especially valuable
+before the final build and itch.io submission.
+
+- [View the public GitHub repository and give feedback](https://github.com/LAS1819/gameoff2026-gamejam)
+- [Zig-Art Studio on itch.io](https://zig-art-studio.itch.io/alumbra-project)
+- [Join the Discord community](https://discord.gg/QPqk5g3hNf)
+- [Join the Telegram channel](https://t.me/zigartstudio)
+- [Follow Zig-Art Studio on LinkedIn](https://www.linkedin.com/company/zigart-studio/)
+- [Follow Zig-Art Studio on Facebook](https://www.facebook.com/ZigArtStudio)
+- [Watch Zig-Art Studio on YouTube](https://www.youtube.com/@Zig-ArtStudio)
+- [Browse games on Unity Play](https://play.unity.com/en/games/)
 
 ### Prototype notes
 
@@ -105,25 +126,40 @@ Replace the GitHub URL if the repository is moved or published under a different
 
 ```html
 <div>
-  <p><strong>Silent Feel</strong> is a psychological horror point-and-click adventure created for <strong>Game Off 2026</strong>.</p>
-
-  <p>A silent building. Two overlapping realities. Five memories someone tried to erase.</p>
-
+  <h2>🕯️ Silent Feel</h2>
   <p>
-    Explore the rooms of an abandoned sanatorium, investigate objects, solve practical puzzles,
-    and switch between the <strong>Normal reality</strong> and the <strong>Other Side</strong> using SHIFT.
-    Things hidden in one reality may become reachable in the other, revealing new routes and
-    fragments of a disturbing personal history.
+    <strong>A psychological horror point-and-click adventure created for Game Off 2026.</strong>
   </p>
 
   <p>
-    Version <strong>0.1.7-proto</strong> starts at the Main Menu and contains the complete playable route:
-    <strong>Lobby, Hallway, Bedroom, Library, Basement, Forest, Revelation Letter, and ending.</strong>
+    <em>A silent building. Two overlapping realities. Five memories someone tried to erase.</em>
   </p>
 
   <hr>
 
-  <h2>Controls</h2>
+  <h2>🌫️ The Story</h2>
+  <p>
+    Explore an abandoned sanatorium and investigate rooms where objects, memories and
+    realities do not agree. Switch between the <strong>Normal reality</strong> and the
+    <strong>Other Side</strong> using <strong>SHIFT</strong> to uncover hidden routes and
+    fragments of a disturbing personal history.
+  </p>
+  <p>
+    You are not only searching for answers. You may be searching for the chance to
+    <strong>say goodbye</strong>.
+  </p>
+
+  <p>
+    <strong>Version 0.1.7-proto</strong> starts at the Main Menu and includes:
+  </p>
+  <p>
+    <strong>Lobby → Hallway → Bedroom / Library → Basement → Forest</strong><br>
+    <strong>Revelation Letter → Ending → Restart</strong>
+  </p>
+
+  <hr>
+
+  <h2>🎮 Controls</h2>
   <table>
     <tbody>
       <tr>
@@ -139,6 +175,10 @@ Replace the GitHub URL if the repository is moved or published under a different
         <td>Switch reality in supported rooms</td>
       </tr>
       <tr>
+        <td><strong>F / Lantern Button</strong></td>
+        <td>Turn the flashlight on or off in the Basement</td>
+      </tr>
+      <tr>
         <td><strong>Escape / Enter / Space</strong></td>
         <td>Close or advance narrative interfaces</td>
       </tr>
@@ -151,24 +191,27 @@ Replace the GitHub URL if the repository is moved or published under a different
 
   <hr>
 
-  <h2>Endings</h2>
-  <p>Recover optional Memories to change the outcome:</p>
+  <h2>🧠 Memories and Endings</h2>
+  <p>
+    Recover optional Memories to uncover the past and influence the final farewell:
+  </p>
   <ul>
-    <li><strong>0-2 Memories:</strong> Bad Ending</li>
-    <li><strong>3-4 Memories:</strong> Neutral Ending</li>
-    <li><strong>5 Memories:</strong> True Ending</li>
+    <li><strong>0-2 Memories:</strong> <strong>Bad Ending — Denial</strong></li>
+    <li><strong>3-4 Memories:</strong> <strong>Neutral Ending — Escape</strong></li>
+    <li><strong>5 Memories:</strong> <strong>True Ending — Reunion</strong></li>
   </ul>
 
   <hr>
 
   <h2>Features</h2>
   <ul>
-    <li>Fixed-camera point-and-click exploration</li>
-    <li>SHIFT-based reality switching</li>
+    <li><strong>Fixed-camera point-and-click</strong> exploration</li>
+    <li><strong>SHIFT</strong>-based reality switching</li>
     <li>Connected rooms, inventory objects, flags, and puzzle progression</li>
-    <li>Five optional Memories with hidden ending consequences</li>
-    <li>A complete revelation, ending evaluation, and restart loop</li>
-    <li>Three endings based on the number of Memories recovered</li>
+    <li>Five optional Memories with meaningful ending consequences</li>
+    <li>A complete revelation, ending evaluation, and clean restart loop</li>
+    <li>Lantern-gated exploration through the dark Basement</li>
+    <li>Global and local 2D lighting, retro cursor, and a centralized HUD</li>
   </ul>
 
   <hr>
@@ -188,6 +231,18 @@ Replace the GitHub URL if the repository is moved or published under a different
 
   <hr>
 
+  <h2>Technology</h2>
+  <ul>
+    <li>Unity 6000.6.9f1 and Universal Render Pipeline</li>
+    <li>C# and Visual Studio Code</li>
+    <li>Unity Input System and UI Toolkit</li>
+    <li>Aseprite for graphics</li>
+    <li>Sonic Pi and Audacity for audio</li>
+    <li>Microsoft 365, Git, and GitHub</li>
+  </ul>
+
+  <hr>
+
   <h2>Content Notice</h2>
   <p>
     Psychological horror, themes of disappearance and death, dark environments,
@@ -196,16 +251,29 @@ Replace the GitHub URL if the repository is moved or published under a different
 
   <hr>
 
+  <h2>💬 Ideas, Feedback and Support</h2>
+  <p>
+    Help improve Silent Feel by sharing feedback, reporting bugs, suggesting ideas,
+    supporting the project, or participating in the Zig-Art Studio community.
+  </p>
+
+  <p>
+    <a href="https://github.com/LAS1819/gameoff2026-gamejam">View the public GitHub repository and give feedback</a><br>
+    <a href="https://zig-art-studio.itch.io/alumbra-project">Zig-Art Studio on itch.io</a><br>
+    <a href="https://discord.gg/QPqk5g3hNf">Join our Discord community</a><br>
+    <a href="https://t.me/zigartstudio">Join our Telegram channel</a><br>
+    <a href="https://www.linkedin.com/company/zigart-studio/">Follow Zig-Art Studio on LinkedIn</a><br>
+    <a href="https://www.facebook.com/ZigArtStudio">Follow Zig-Art Studio on Facebook</a><br>
+    <a href="https://www.youtube.com/@Zig-ArtStudio">Watch Zig-Art Studio on YouTube</a><br>
+    <a href="https://play.unity.com/en/games/">Browse games on Unity Play</a>
+  </p>
+
+  <hr>
+
   <p>
     <strong>Developed by Zig-Art Studio - Luxus Zigard as Solo Developer</strong><br>
     Created for <strong>Game Off 2026</strong><br>
     Made with <strong>Unity 6000.6.9f1</strong>
-  </p>
-
-  <p>
-  <a href="https://github.com/LAS1819/gameoff2026-gamejam">
-    View the source code on GitHub
-  </a>
   </p>
 </div>
 ```
@@ -236,6 +304,7 @@ Avoid describing scene-specific revelations or the truth behind the mystery befo
 - [ ] Content notice is visible
 - [ ] Genres and tags are configured
 - [ ] Public GitHub repository link is present
+- [ ] Zig-Art Studio community and Unity Play links are present
 - [ ] Lobby through Ending and Restart flow works from itch.io
 
 ## Related guides

@@ -273,26 +273,26 @@ en vez de arriesgar el loop jugable.
 
 #### 6.3 Construir y archivar
 
-- [ ] Generar WebGL Release desde `Web - Desktop - Release`.
-- [ ] Generar Windows x64 Release desde `Windows`.
-- [ ] Mantener `Main.unity` como única escena incluida en las builds.
+- [x] Generar WebGL Release desde `Web - Desktop - Release`.
+- [x] Generar Windows x64 Release desde `Windows`.
+- [x] Mantener `Main.unity` como única escena incluida en las builds.
 - [ ] Validar WebGL a `640 x 360` y dentro de un embed 16:9.
 - [ ] Validar Windows a `1920 x 1080`, modo ventana, ratio 16:9 y
       redimensionado desactivado.
 - [ ] Probar ambas builds desde una copia limpia, no solo desde el Editor.
-- [ ] Comprimir el contenido de cada build y conservar nombres versionados:
-      `SilentFeel-0.1.7-proto-WebGL.zip` y
-      `SilentFeel-0.1.7-proto-Windows-x64.zip`.
+- [x] Comprimir el contenido de cada build y conservar nombres versionados:
+      `SilentFeel-web-0.1.7-proto.zip` y
+      `SilentFeel-win-0.1.7-proto.zip`.
 - [ ] Registrar fuera del repositorio las builds probadas y sus ZIP finales,
       hashes/fecha si el flujo de publicación lo permite.
 
 #### 6.4 Crear el checkpoint
 
-- [ ] Tras superar el Gate, mergear `develop` -> `main`.
-- [ ] Crear el tag humano `v0.1.7-proto` sobre el commit aprobado.
-- [ ] Crear el GitHub Release asociado a `v0.1.7-proto` solo después de verificar el merge y el nombre de versión.
+- [x] Tras superar el Gate, mergear `develop` -> `main`.
+- [x] Crear el tag humano `v0.1.7-proto` sobre el commit aprobado.
+- [x] Crear el GitHub Release asociado a `v0.1.7-proto` solo después de verificar el merge y el nombre de versión.
 - [ ] Verificar que el repositorio público contiene fuente, README, changelog, licencia y enlaces vigentes.
-- [ ] Actualizar README con versión, controles, plataformas, créditos y tecnología utilizada (Unity, C#, VS Code, Sonic Pi, Aseprite, Excel).
+- [ ] Actualizar README con versión, controles, plataformas, créditos y tecnología utilizada (Unity, C#, VS Code, Sonic Pi, Aseprite, Microsoft 365).
 - [ ] Verificar que todos los enlaces apuntan al repositorio, build guide y checklist de itch.io correctos.
 
 #### 6.5 Publicar en itch.io

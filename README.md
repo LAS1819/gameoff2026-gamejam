@@ -53,8 +53,35 @@ The ending depends on the number of optional Memories recovered:
 | Left click | Interact, use an item, collect, or transition |
 | Right click | Examine |
 | SHIFT / HUD button | Switch reality in supported rooms |
+| F / HUD lantern button | Turn the flashlight on or off in the Basement |
 | Escape / Enter / Space | Advance or close the current story overlay |
 | Restart game | Reset runtime progress and return to the Main Menu |
+
+## Technology
+
+- Unity `6000.6.9f1` and Universal Render Pipeline (URP)
+- C#
+- Visual Studio Code
+- Unity Input System
+- UI Toolkit
+- Aseprite
+- Sonic Pi
+- Audacity
+- Microsoft 365
+- Git and GitHub
+
+## Community and feedback
+
+Silent Feel is a public Game Off 2026 prototype. Feedback, ideas, QA reports, and community support help shape Zig-Art Studio's next work:
+
+- [Give feedback or report an issue on GitHub](https://github.com/LAS1819/gameoff2026-gamejam)
+- [Zig-Art Studio on itch.io](https://zig-art-studio.itch.io/)
+- [Join the Discord](https://discord.gg/QPqk5g3hNf)
+- [Join the Telegram channel](https://t.me/zigartstudio)
+- [Follow Zig-Art Studio on LinkedIn](https://www.linkedin.com/company/zigart-studio/)
+- [Follow Zig-Art Studio on Facebook](https://www.facebook.com/ZigArtStudio)
+- [Follow Zig-Art Studio on YouTube](https://www.youtube.com/@Zig-ArtStudio)
+- [Browse Unity Play](https://play.unity.com/en/games/)
 
 ## Unity setup
 
