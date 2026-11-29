@@ -137,10 +137,7 @@ visibleInOtherReality: true
 - **Visible In Normal Reality:** `true` <- En esta Room sólo existe la Realidad Normal
 - **Visible In Other Reality:** `false`
 - **Textos:**
-  - Primer Uso: "Pulso el timbre. El sonido resuena por todo el vestíbulo."
-  - Segundo Uso: "Nadie acude..."
-  - Tercer Uso: "Hace tiempo que nadie responde al timbre."
-  - Cuarto Uso: "Todavía sigo esperando."
+  - Mundo Normal: "Hace tiempo que nadie responde al timbre."
 
 ---
 
@@ -149,14 +146,11 @@ visibleInOtherReality: true
 - **Narrativa:** periódicos esparcidos por el vestíbulo que contienen información relevante sobre la historia.
 
 - **Id:** `scattered_newspapers`
-- **Interaction Type:** `Use`
-- **Visible In Normal Reality:** `true`
+- **Interaction Type:** `Examine`
+- **Visible In Normal Reality:** `true` <- En esta Room sólo existe la Realidad Normal
 - **Visible In Other Reality:** `false`
 - **Textos:**
-  - Primer Uso: "Se puede leer: '...continúa la búsqueda...'."
-  - Segundo Uso: "Se puede leer: '...familiares piden colaboración...'."
-  - Tercer Uso: "Se puede leer: '...los equipos de emergencia...'."
-  - Cuarto Uso: "Se puede leer: '...sin nuevas pistas...'."
+  - Mundo Normal: "Se puede leer: '...continúa la búsqueda...'."
 
 ---
 
@@ -178,10 +172,7 @@ visibleInOtherReality: true
 - **Visible In Normal Reality:** `true`
 - **Visible In Other Reality:** `false`
 - **Textos:**
-  - Primer Examine: "Decenas de llaves colgaban aquí."
-  - Segundo Examine: "Ahora no queda ninguna."
-  - Tercer Examine: "Como si todos hubiesen abandonado el edificio a la vez."
-  - Cuarto Examine: "Sólo se puede leer una etiqueta. Pone 'Staff'."
+  - Mundo Normal: "Decenas de llaves colgaban aquí."
 
 ---
 
