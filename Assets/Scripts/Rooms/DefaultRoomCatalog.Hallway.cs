@@ -89,11 +89,22 @@ public static partial class DefaultRoomCatalog
         {
             id = "bedroom_door",
             displayName = "Mysterious Door (Bedroom)",
-            description = "This door leads to the Bedroom.",
+            description = "The bedroom door is mysterious and locked.",
             interactionType = InteractionType.Transition,
             visibleInNormalReality = false,
             visibleInOtherReality = true,
             linkedRoomId = GameManager.BedroomRoomId
+        });
+
+        hallway.interactables.Add(new InteractableData
+        {
+            id = "ashtray",
+            displayName = "Ashtray",
+            description = "The ashtray is clean, with no cigarette butts.",
+            descriptionInOtherReality = "The ashtray is overflowing with ash... but no cigarette butts are visible.",
+            interactionType = InteractionType.Examine,
+            visibleInNormalReality = true,
+            visibleInOtherReality = true
         });
     }
 }

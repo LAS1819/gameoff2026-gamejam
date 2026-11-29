@@ -191,7 +191,9 @@ visibleInOtherReality: true
 - **Tipo de Interacción:** Examine
 - **Textos:**
   - Mundo Normal: "El cenicero está limpio, sin restos de cigarrillos."
+    - English: "The ashtray is clean, with no cigarette butts."
   - Otro Lado: "El cenicero rebosa de ceniza... pero no se ven restos de colillas."
+    - English: "The ashtray is overflowing with ash... but no cigarette butts are visible."
 - **Visible en Normal Reality:** true
 - **Visible en Other Reality:** true
 
