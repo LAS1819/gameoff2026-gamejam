@@ -99,7 +99,7 @@ before the final build and itch.io submission.
 - [Follow Zig-Art Studio on LinkedIn](https://www.linkedin.com/company/zigart-studio/)
 - [Follow Zig-Art Studio on Facebook](https://www.facebook.com/ZigArtStudio)
 - [Watch Zig-Art Studio on YouTube](https://www.youtube.com/@Zig-ArtStudio)
-- [Browse games on Unity Play](https://play.unity.com/en/games/)
+- [Browse games on Unity Play](https://play.unity.com/en/user/5e702a17-797d-44a8-9c66-d775818df0b7)
 
 ### Prototype notes
 
@@ -268,14 +268,14 @@ Replace the GitHub URL if the repository is moved or published under a different
   </p>
 
   <p>
-    <a href="https://github.com/LAS1819/gameoff2026-gamejam">View the public GitHub repository and give feedback</a><br>
-    <a href="https://zig-art-studio.itch.io/alumbra-project">Zig-Art Studio on itch.io</a><br>
-    <a href="https://discord.gg/QPqk5g3hNf">Join our Discord community</a><br>
-    <a href="https://t.me/zigartstudio">Join our Telegram channel</a><br>
-    <a href="https://www.linkedin.com/company/zigart-studio/">Follow Zig-Art Studio on LinkedIn</a><br>
-    <a href="https://www.facebook.com/ZigArtStudio">Follow Zig-Art Studio on Facebook</a><br>
-    <a href="https://www.youtube.com/@Zig-ArtStudio">Watch Zig-Art Studio on YouTube</a><br>
-    <a href="https://play.unity.com/en/games/">Browse games on Unity Play</a>
+    <a href="https://github.com/LAS1819/gameoff2026-gamejam" target="_blank">View the public GitHub repository and give feedback</a><br>
+    <a href="https://zig-art-studio.itch.io/alumbra-project" target="_blank">Zig-Art Studio on itch.io</a><br>
+    <a href="https://discord.gg/QPqk5g3hNf" target="_blank">Join our Discord community</a><br>
+    <a href="https://t.me/zigartstudio" target="_blank">Join our Telegram channel</a><br>
+    <a href="https://www.linkedin.com/company/zigart-studio/" target="_blank">Follow Zig-Art Studio on LinkedIn</a><br>
+    <a href="https://www.facebook.com/ZigArtStudio" target="_blank">Follow Zig-Art Studio on Facebook</a><br>
+    <a href="https://www.youtube.com/@Zig-ArtStudio" target="_blank">Watch Zig-Art Studio on YouTube</a><br>
+    <a href="https://play.unity.com/en/user/5e702a17-797d-44a8-9c66-d775818df0b7" target="_blank">Zig-Art Studio on Unity Play</a>
   </p>
 
   <hr>

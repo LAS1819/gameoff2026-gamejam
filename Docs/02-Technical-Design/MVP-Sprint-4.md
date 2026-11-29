@@ -291,8 +291,8 @@ en vez de arriesgar el loop jugable.
 - [x] Tras superar el Gate, mergear `develop` -> `main`.
 - [x] Crear el tag humano `v0.1.7-proto` sobre el commit aprobado.
 - [x] Crear el GitHub Release asociado a `v0.1.7-proto` solo después de verificar el merge y el nombre de versión.
-- [ ] Verificar que el repositorio público contiene fuente, README, changelog, licencia y enlaces vigentes.
-- [ ] Actualizar README con versión, controles, plataformas, créditos y tecnología utilizada (Unity, C#, VS Code, Sonic Pi, Aseprite, Microsoft 365).
+- [x] Verificar que el repositorio público contiene fuente, README, changelog, licencia y enlaces vigentes.
+- [x] Actualizar README con versión, controles, plataformas, créditos y tecnología utilizada (Unity, C#, VS Code, Sonic Pi, Aseprite, Microsoft 365).
 - [ ] Verificar que todos los enlaces apuntan al repositorio, build guide y checklist de itch.io correctos.
 
 #### 6.5 Publicar en itch.io

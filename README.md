@@ -81,7 +81,7 @@ Silent Feel is a public Game Off 2026 prototype. Feedback, ideas, QA reports, an
 - [Follow Zig-Art Studio on LinkedIn](https://www.linkedin.com/company/zigart-studio/)
 - [Follow Zig-Art Studio on Facebook](https://www.facebook.com/ZigArtStudio)
 - [Follow Zig-Art Studio on YouTube](https://www.youtube.com/@Zig-ArtStudio)
-- [Browse Unity Play](https://play.unity.com/en/games/)
+- [Browse Unity Play](https://play.unity.com/en/user/5e702a17-797d-44a8-9c66-d775818df0b7)
 
 ## Credits
 
