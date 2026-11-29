@@ -269,7 +269,6 @@ Replace the GitHub URL if the repository is moved or published under a different
 
   <p>
     <a href="https://github.com/LAS1819/gameoff2026-gamejam" target="_blank">View the public GitHub repository and give feedback</a><br>
-    <a href="https://zig-art-studio.itch.io/alumbra-project" target="_blank">Zig-Art Studio on itch.io</a><br>
     <a href="https://discord.gg/QPqk5g3hNf" target="_blank">Join our Discord community</a><br>
     <a href="https://t.me/zigartstudio" target="_blank">Join our Telegram channel</a><br>
     <a href="https://www.linkedin.com/company/zigart-studio/" target="_blank">Follow Zig-Art Studio on LinkedIn</a><br>

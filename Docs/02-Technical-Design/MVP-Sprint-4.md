@@ -300,10 +300,10 @@ en vez de arriesgar el loop jugable.
 - [ ] Crear portada/cover y capturas sin spoilers.
 - [ ] Actualizar descripción, controles, aviso de contenido, metadatos y tags.
 - [ ] Configurar versión visible `0.1.7-proto`.
-- [ ] Subir WebGL y Windows como archivos separados.
+- [x] Subir WebGL y Windows como archivos separados.
 - [ ] Mantener la entrega privada mientras se realiza QA desde itch.io.
 - [ ] Probar embed, caché privada/incógnito, descarga ZIP y flujo completo.
-- [ ] Añadir enlaces públicos a GitHub, créditos y licencia.
+- [x] Añadir enlaces públicos a GitHub, créditos y licencia.
 - [ ] Publicar la página solo después de superar el Gate completo.
 
 **Gate obligatorio:** la build candidata inicia y completa el loop en Editor,
@@ -320,14 +320,24 @@ ramas separadas sin deshacer ni reemplazar silenciosamente la entrega segura.
 
 ---
 
-### Bloque 7 - Barrido visual de Lobby (continuación)
+### Bloque 7 - Mejoras Finales
 
-- **Rama recomendada:** `art/s4-lobby-polish`
-- [ ] Mejorar fondo y composición sin mover los hotspots.
-- [ ] Revisar Staff Key, Front Door y Hallway Entrance.
-- [ ] Revisar Memory 01 en Realidad Normal.
-- [ ] Revisar menu e intro sobre el nuevo fondo.
-- [ ] Validar entrada a Hallway y retorno por reinicio.
+- **Rama recomendada:** `feat/s4-final-polish`
+  - [ ] Main Room
+    - [ ] Gráficos: mejora de gráficos.
+  - [ ] Lobby
+    - [ ] Gráficos: mejora de gráficos.
+    - [ ] Interactables: añadido de nuevos interactables para aumentar narrativa, immersión y jugabilidad.
+  - [ ] Hallway
+    - [ ] Gráficos: mejora de gráficos.
+  - [ ] Bedroom
+    - [ ] Gráficos: mejora de gráficos.
+  - [ ] Library
+    - [ ] Gráficos: mejora de gráficos.
+  - [ ] Basement
+    - [ ] Gráficos: mejora de gráficos.
+  - [ ] Forest
+    - [ ] Gráficos: mejora de gráficos.
 
 **Gate:** una captura Normal y una captura final deben ser legibles en un vistazo.
 
