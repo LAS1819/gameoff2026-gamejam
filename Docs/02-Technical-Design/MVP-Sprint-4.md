@@ -256,7 +256,7 @@ en vez de arriesgar el loop jugable.
 - [x] Revisar el texto final de créditos, dedicatoria especial y nombres de QA
   - [x] Testers: Karq y Barbsky.
   - [x] Dedicatoria: "Para mi padre. Nos volveremos a encontrar más allá del Horizonte"
-    - Inglés: "For my father. We will meet again beyond the Horizon"
+    - Inglés: "For my father, we will meet again beyond the Horizon."
 - [x] No mezclar idiomas en el runtime; mantener inglés.
 - [ ] Congelar el scope: no iniciar nuevos puzles, rooms, guardado, combate,
       movimiento libre ni sistemas de iluminación fuera del alcance aprobado.

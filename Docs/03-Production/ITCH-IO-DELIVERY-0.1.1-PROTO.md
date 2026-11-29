@@ -113,8 +113,18 @@ before the final build and itch.io submission.
 
 ```text
 Developed by Zig-Art Studio
+Luxus - Solo Developer
+
+QA Testers
+Karq
+Barbsky
+
 Created for Game Off 2026
 Made with Unity 6000.6.9f1
+
+Special Dedication
+For my father,
+we will meet again beyond the Horizon.
 ```
 
 Replace this block with a final contributor, asset, music, and font credit list if required.
@@ -272,8 +282,14 @@ Replace the GitHub URL if the repository is moved or published under a different
 
   <p>
     <strong>Developed by Zig-Art Studio - Luxus Zigard as Solo Developer</strong><br>
+    <strong>QA Testers:</strong> Karq and Barbsky<br>
     Created for <strong>Game Off 2026</strong><br>
     Made with <strong>Unity 6000.6.9f1</strong>
+  </p>
+
+  <p>
+    <strong>Special Dedication</strong><br>
+    <em>For my father,<br>we will meet again beyond the Horizon.</em>
   </p>
 </div>
 ```
@@ -305,6 +321,8 @@ Avoid describing scene-specific revelations or the truth behind the mystery befo
 - [ ] Genres and tags are configured
 - [ ] Public GitHub repository link is present
 - [ ] Zig-Art Studio community and Unity Play links are present
+- [ ] QA Testers Karq and Barbsky are credited
+- [ ] Special dedication to the father is present
 - [ ] Lobby through Ending and Restart flow works from itch.io
 
 ## Related guides

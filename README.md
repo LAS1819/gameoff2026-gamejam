@@ -83,6 +83,18 @@ Silent Feel is a public Game Off 2026 prototype. Feedback, ideas, QA reports, an
 - [Follow Zig-Art Studio on YouTube](https://www.youtube.com/@Zig-ArtStudio)
 - [Browse Unity Play](https://play.unity.com/en/games/)
 
+## Credits
+
+- **Development:** Zig-Art Studio - Luxus Zigard, Solo Developer
+- **QA Testers:** Karq and Barbsky
+- **Created for:** Game Off 2026
+- **Engine:** Unity `6000.6.9f1`
+
+**Special Dedication:**
+
+> For my father, 
+> we will meet again beyond the Horizon.
+
 ## Unity setup
 
 - Unity `6000.6.9f1`
