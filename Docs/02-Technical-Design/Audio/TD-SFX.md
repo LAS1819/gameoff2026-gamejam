@@ -37,6 +37,8 @@ mediante IDs semánticos.
 | `SHELF_SECRET_ACTION` | activar o retirar el secret shelf | `sfx-world-events-shelf-secret-action-v1.ogg` |
 | `PRESSURE_VALVE_ACTION` | reparar la válvula | `sfx-world-events-pressure-valve-action-v1.ogg` |
 | `STEAM_LOOP` | sonido continuo de vapor | `sfx-world-events-steam-loop-v1.ogg` |
+| `MONSTER_LOOP` | amenaza orgánica continua de Wardrobe Monster y Denial Manifestation | `sfx-world-events-monster-loop-v1.ogg` |
+| `ONIRIC_AMBULANCE_SIREN` | sirena de ambulancia transformada en recuerdo onírico | `sfx-world-events-oniric-ambulance-siren-v1.ogg` |
 
 Los archivos adicionales deben justificarse por una diferencia jugable real.
 
@@ -56,6 +58,8 @@ sfx-world-events-memory-discover-v1.ogg
 sfx-world-events-shelf-secret-action-v1.ogg
 sfx-world-events-pressure-valve-action-v1.ogg
 sfx-world-events-steam-loop-v1.ogg
+sfx-world-events-monster-loop-v1.ogg
+sfx-world-events-oniric-ambulance-siren-v1.ogg
 ```
 
 No son necesarias pistas separadas para:
@@ -135,6 +139,8 @@ respectivamente.
 - `SHELF_SECRET_ACTION`
 - `PRESSURE_VALVE_ACTION`
 - `STEAM_LOOP`
+- `MONSTER_LOOP`
+- `ONIRIC_AMBULANCE_SIREN`
 
 - [x] **WAV RAW de Sonic Pi**
 - [x] **Edición Audacity y compresión a OGG**
@@ -182,6 +188,8 @@ MEMORY_DISCOVERY   = campana suave o armónico de cristal
 ROOM_TRANSITION    = ruido filtrado + fade
 SHELF_SECRET       = madera/mecha mecánica breve
 PRESSURE_VALVE     = metal breve + hiss
+MONSTER_LOOP       = gorgorito orgánico agudo + pulsación amenazante
+AMBULANCE_ONIRIC   = sirena difusa, lenta y suspendida con eco
 ```
 
 ---
@@ -199,6 +207,10 @@ Configuración vigente:
 
 - `AudioSource` one-shot dedicado a cues cortos;
 - `AudioSource` separado para `STEAM_LOOP`;
+- `MONSTER_LOOP` también usa una fuente separada y se mantiene activo solo mientras
+  Wardrobe Monster o Denial Manifestation estén visibles y no resueltos;
+- `ONIRIC_AMBULANCE_SIREN` no debe ser un loop continuo: reproducir ocasionalmente
+  desde el Forest cuando el jugador avanza hacia las luces;
 - volumen raíz configurable desde `SFXManager.SetRootVolume(...)`;
 - volumen individual serializable por cada clip;
 - fuente 2D y `playOnAwake = false`;
