@@ -139,11 +139,18 @@ respectivamente.
 - `SHELF_SECRET_ACTION`
 - `PRESSURE_VALVE_ACTION`
 - `STEAM_LOOP`
-- `MONSTER_LOOP`
-- `ONIRIC_AMBULANCE_SIREN`
 
 - [x] **WAV RAW de Sonic Pi**
 - [x] **Edición Audacity y compresión a OGG**
+
+Nuevos scripts de 0.1.8 pendientes de exportar y validar:
+
+- `MONSTER_LOOP`
+- `ONIRIC_AMBULANCE_SIREN`
+
+- [x] Definición Sonic Pi añadida
+- [ ] WAV RAW exportado
+- [ ] Edición Audacity y compresión a OGG
 
 Actualmente los cuatro scripts son autocontenidos. Un helper compartido solo
 se añadirá si aparecen patrones repetidos suficientes para justificarlo.

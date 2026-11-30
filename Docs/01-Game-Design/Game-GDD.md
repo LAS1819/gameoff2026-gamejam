@@ -1,12 +1,12 @@
 # Game Off 2026 - GAME DESIGN DOCUMENT
 
 - Aventura gráfica de terror psicológico
-- Versión: 0.1.1-proto
+- Versión: 0.1.7-proto
 - Estado: Vertical slice jugable completo
 - Creado: 03/11/2026
-- Actualizado: 23/11/2026
+- Actualizado: 30/11/2026
 
-> **Estado `0.1.1-proto`:** este documento combina el diseño vigente con ideas
+> **Estado `0.1.7-proto`:** este documento combina el diseño vigente con ideas
 > descartadas o aplazadas. El loop completo implementado se define en
 > [MVP-Overview.md](./MVP-Overview.md) y
 > [MVP-SPECIFICATION.md](../02-Technical-Design/MVP-SPECIFICATION.md).
@@ -95,7 +95,7 @@ ________________________________________
 
 ## 4. Sistema Temporal
 
-**Fuera del alcance de `0.1.1-proto`.**
+**Fuera del alcance de `0.1.7-proto`.**
 
 La propuesta inicial de reloj global, espera y eventos por hora se conserva como
 idea histórica, pero no existe en la versión jugable. La progresión actual

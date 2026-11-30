@@ -1,6 +1,6 @@
 # Room Hallway — Technical Spec
 
-> **Estado `0.1.1-proto`:** implementado. Las puertas de Bedroom y Library no
+> **Estado `0.1.7-proto`:** implementado. Las puertas de Bedroom y Library no
 > son placeholders: Bedroom abre en Other Side y Library consume Library Key.
 > Referencias futuras en este documento son históricas.
 

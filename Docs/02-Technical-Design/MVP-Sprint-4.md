@@ -16,8 +16,8 @@ infraestructuras nuevas. Una petición entra en el sprint solo si corrige un
 bloqueo, mejora la claridad, elimina un riesgo de entrega o completa contenido
 ya diseñado.
 
-Las ideas visuales y de presentación son invitadas al sprint, pero el sistema
-base se congela antes de añadir cualquier extensión experimental.
+Las ideas visuales y de presentación se admiten únicamente si no alteran el
+loop ya validado ni retrasan las builds de entrega.
 
 ## Punto de partida
 
@@ -328,7 +328,7 @@ ramas separadas sin deshacer ni reemplazar silenciosamente la entrega segura.
     - [ ] SFX Monstruos: crear y añadir SFX que represente los Monstruos (Bedroom y Basement) y tengan loop continuo.
     - [ ] UI Modal Backgrounds: crear y añadir backgrounds para los modales de UI (ahora están con gráficos provisionales).
     - [ ] UI Modal Exclusivity: asegurar que los modales de UI bloqueen cualquier interacción con otros elementos de la Room. Desconectar colisionadores mientras el modal está activo.
-    - [ ] Música:
+    - [ ] **Música**:
       - [ ] Tema 1: añadir primer tema para Lobby, Hallway, Bedroom
       - [ ] Tema 2: añadir segundo tema para rooms Library, Basement
       - [ ] Tema 3: añadir tercer tema para Main Menu y para Ending
@@ -376,75 +376,9 @@ ramas separadas sin deshacer ni reemplazar silenciosamente la entrega segura.
       - Border Trees v2 -> Añadido de detalles a los 5 sprites.
     - [ ] Textos: mejora de textos con descripciones finales.
 
-**Gate:** una captura Normal y una captura final deben ser legibles en un vistazo.
 **Versión:** `0.1.8-proto`
 
-### Bloque 8 - Barrido visual de Hallway
-
-- **Rama recomendada:** `art/s4-hallway-polish`
-- [ ] Mejorar fondos Normal / Other Side.
-- [ ] Revisar obstáculo, SHIFT y puertas de Bedroom / Library.
-- [ ] Revisar hitboxes después de cualquier ajuste visual.
-- [ ] Revisar Memory 02 en Other Side.
-- [ ] Validar acceso de ida y regreso a Lobby, Bedroom y Library.
-
-**Gate:** SHIFT cambia la percepción sin confundir el camino ni ocultar hotspots.
-
-### Bloque 9 - Barrido visual de Bedroom
-
-- **Rama recomendada:** `art/s4-bedroom-polish`
-- [ ] Mejorar ordenador, torre, monitor y Floppy Disk.
-- [ ] Revisar lámpara, interruptor, armario y monstruo.
-- [ ] Revisar ventana y salida a Hallway.
-- [ ] Revisar Memory 03 en Other Side.
-- [ ] Validar la progresión completa y el retorno a Hallway.
-
-**Gate:** luz, armario, llave y ordenador siguen claros en ambas realidades.
-
-### Bloque 10 - Barrido visual de Library
-
-- **Rama recomendada:** `art/s4-library-polish`
-- [ ] Mejorar estantería principal, estantería secreta y Worn Book.
-- [ ] Revisar Floppy Disk, panel de código y Basement Door.
-- [ ] Revisar salida a Hallway.
-- [ ] Revisar Memory 04 en Other Side.
-- [ ] Validar Worn Book -> Disk -> código -> acceso a Basement.
-
-**Gate:** el secreto y el panel son visibles sin instrucciones externas.
-
-### Bloque 11 - Barrido visual de Basement
-
-- **Rama recomendada:** `art/s4-basement-polish`
-- [ ] Mejorar caja de efectos, válvula, manivela y tuberías.
-- [ ] Revisar vapor, manifestación y estado Normal / Other Side.
-- [ ] Revisar Memory 05 en Other Side.
-- [ ] Revisar salida a Library y salida desbloqueada al Forest.
-- [ ] Validar evidencia -> reparación -> vapor -> manifestación -> Forest.
-
-**Gate:** todo el puzzle sigue resoluble sin recurrir a nombres internos o logs.
-
-### Bloque 12 - Barrido visual de Forest
-
-- **Rama recomendada:** `art/s4-forest-polish`
-- [ ] Mejorar fondo y las cuatro capas por profundidad.
-- [ ] Revisar la sala final, mesa, luz y carta.
-- [ ] Revisar Story Overlay, tres finales y dedicatoria.
-- [ ] Revisar el restart limpio al Lobby.
-- [ ] Validar rangos `0-2`, `3-4` y `5`.
-
-**Gate:** profundidad, carta y finales son legibles sin solapamientos.
-
-### Bloque 13 - Lote experimental
-
-- **Rama recomendada:** `feat/s4-forest-light-progress`
-- [ ] No iniciar hasta cerrar el Linterna/Global Light del Bloque 5.
-- [ ] Exponer una prueba aislada de luces 2D progresivas en Forest.
-- [ ] Mantener la linterna ausente en Forest; no añadir una regla nueva por allí.
-- [ ] No obligar luz 2D para resolver puzzle, carta o finales existentes.
-- [ ] Mantener fallback visual sin Light 2D.
-
-**Gate:** prueba aislada estable en WebGL y Windows. Si supera el corte del
-29/11, crear una rama nueva por extensión: `feat/s4-forest-light-progress`.
+---
 
 ## Prioridades
 
@@ -543,7 +477,7 @@ ramas separadas sin deshacer ni reemplazar silenciosamente la entrega segura.
 | Basement | Caja, manivela, presión, vapor y manifestación sincronizados |
 | Forest | Profundidad 1-6, sala final, carta y salida narrativa |
 | Finales | Se alcanzan 0-2, 3-4 y 5 Memorias |
-| Restart | Vuelve al Lobby con estado limpio |
+| Restart | Vuelve al Main Menu con estado limpio |
 | WebGL | Inicia y completa el loop desde itch.io |
 | Windows | ZIP limpio inicia, juega y reinicia |
 

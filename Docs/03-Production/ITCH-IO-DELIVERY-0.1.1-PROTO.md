@@ -1,7 +1,7 @@
 # itch.io Release Guide - `0.1.7-proto`
 
 > Guía de entrega activa para Sprint 4. Probar primero en draft privado y
-> resolver copy y créditos provisionales antes de publicar.
+> verificar copy, créditos finales, metadatos y enlaces antes de publicar.
 
 This guide prepares the itch.io page for the `0.1.7-proto` candidate build.
 

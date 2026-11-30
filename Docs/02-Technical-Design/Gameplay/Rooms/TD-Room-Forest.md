@@ -250,8 +250,7 @@ Defer:
 - SHIFT-specific Forest variants;
 - item or puzzle dependencies;
 - dynamic object migration between depth layers.
-- final letter copy and tier texts.
-- a dedicated Credits scene.
+- final build-time QA for letter copy and tier texts.
 
 ## 8. Final depth transition
 
@@ -444,7 +443,7 @@ The MVP Story Overlay is implemented for testing:
 - the overlay hides gameplay controls while visible;
 - Escape or the close button changes Letter mode to Ending mode;
 - Ending mode shows the tier title, farewell, credits, and Memory count;
-- the restart button calls the clean runtime reset and loads the Lobby;
+- the restart button calls the clean runtime reset and loads the Main Menu;
 - the letter and right-click examination remain repeatable;
 - the overlay uses parchment-style placeholder colors until final art is added.
 
@@ -490,18 +489,18 @@ The in-overlay credits are valid for the current Game Loop. Use a separate
 `Credits` scene only if it adds clear presentation value without endangering
 restart, localization, or delivery.
 
-Recommended flow:
+Implemented flow:
 
 ```text
 Main
   Forest Letter
     -> StoryOverlay Letter
       -> StoryOverlay Ending
-        -> Credits scene
-          -> return to Main / Lobby
+        -> StoryOverlay Credits / Dedication
+          -> Restart to Main Menu
 ```
 
-Load `Credits` additively instead of replacing `Main` in the MVP. This keeps:
+Credits remain inside the existing Story Overlay instead of loading another scene. This keeps:
 
 - the persistent `GameManager`;
 - the resolved ending data;
@@ -509,26 +508,13 @@ Load `Credits` additively instead of replacing `Main` in the MVP. This keeps:
 - the existing Room catalog;
 - the return path without recreating runtime Singletons.
 
-Suggested scene hierarchy:
-
-```text
-Credits
-  Camera
-  CreditsCanvas
-    CreditsTitle
-    CreditsScroll
-    EndingSummary
-    MemoryCount
-    RestartButton
-```
-
-When entering Credits:
+When entering the third Credits page:
 
 1. preserve `ForestEndingReached`;
 2. hide the gameplay HUD in Main;
 3. disable interaction input in Main;
 4. display the selected ending title and Memory count;
-5. play or scroll the credits.
+5. display credits, QA names, and the special dedication.
 
 When `Restart game` is pressed:
 
@@ -536,16 +522,12 @@ When `Restart game` is pressed:
 2. reset `ForestDepthLevel` to 1;
 3. load or return to the Main Menu in Main;
 4. restore normal gameplay controls;
-5. complete the third Credits / Dedication page in the Story Overlay.
+5. return to the Main Menu with the completed runtime reset.
 
-Credits should remain a small presentation scene, not a new gameplay manager.
-The existing `GameManager` owns progress, while a single `CreditsController`
-owns presentation and the restart command.
+Credits remain a small presentation page, not a new gameplay manager.
+The existing `GameManager` owns progress and the Story Overlay owns presentation.
 
-The alternative of replacing `Main` with `Credits` is possible, but would
-require a deterministic post-load bootstrap to rebuild `RoomManager` and load
-the Lobby. Additive loading is the recommended first implementation for
-Sprint 4 because it avoids extra scene lifecycle state.
+No separate Credits scene is required for the release checkpoint.
 
 ## 13. Recommended implementation sequence
 
@@ -600,6 +582,6 @@ rather than storing separate Spanish and English variables.
 - Escape or the close hint closes the overlay;
 - closing the letter opens the ending state;
 - the ending state shows its Memory tier and recovered Memory count;
-- `Restart` restores the Lobby and runtime defaults;
+- `Restart` restores the Main Menu and runtime defaults;
 - the final state does not expose the four forest background layers;
 - no ritual room, inventory item, or additional puzzle is required.

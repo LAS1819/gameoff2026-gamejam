@@ -6,7 +6,7 @@ The documentation is organized by purpose. Public-facing status always takes pri
 
 - Prototype version: `0.1.7-proto`
 - Unity: `6000.6.9f1`
-- Status: complete playable vertical slice with audio, global lighting and local Sprite Lights
+- Status: complete playable prototype; release 0.1.7 with post-release polish in progress
 - Current sprint: Sprint 4, final polish, validation, and delivery
 
 ## Structure
@@ -44,7 +44,7 @@ Docs/
 1. [01-Game-Design/MVP-Overview.md](./01-Game-Design/MVP-Overview.md) - current playable scope
 2. [01-Game-Design/Gameplay/Puzzle-Flow.md](./01-Game-Design/Gameplay/Puzzle-Flow.md) - complete room progression
 3. [02-Technical-Design/MVP-SPECIFICATION.md](./02-Technical-Design/MVP-SPECIFICATION.md) - current technical MVP
-4. [02-Technical-Design/TD-Lighting-System.md](./02-Technical-Design/TD-Lighting-System.md) - global light and Lantern plan
+4. [02-Technical-Design/TD-Lighting-System.md](./02-Technical-Design/TD-Lighting-System.md) - global light and Lantern system
 5. [02-Technical-Design/MVP-Sprint-3.md](./02-Technical-Design/MVP-Sprint-3.md) - Sprint 3 closeout
 6. [02-Technical-Design/MVP-Sprint-4.md](./02-Technical-Design/MVP-Sprint-4.md) - active final sprint
 7. [03-Production/CHANGELOG.md](./03-Production/CHANGELOG.md) - released prototype milestones
@@ -84,6 +84,6 @@ Use `03-Production/` for:
 ## Document status policy
 
 - Current documents describe the behavior of `0.1.7-proto`.
-- Sprint documents are implementation records and may contain historical decisions.
+- Sprint documents are implementation records. Their old version numbers belong to the milestone in which the work was delivered.
 - Deferred items are explicit; they must not be mistaken for unfinished blockers.
 - New design should update the existing relevant document before creating another one.

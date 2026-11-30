@@ -1,8 +1,23 @@
-# Game Off 2026 - Psychological Horror Prototype
+# Silent Feel
+
+[![Latest release](https://img.shields.io/github/v/release/LAS1819/gameoff2026-gamejam?include_prereleases&label=release)](https://github.com/LAS1819/gameoff2026-gamejam/releases)
+[![Unity](https://img.shields.io/badge/Unity-6000.6.9f1-000000?logo=unity&logoColor=white)](https://unity.com/releases/editor/whats-new/6000.6.9)
+[![Platforms](https://img.shields.io/badge/platforms-WebGL%20%7C%20Windows-blue)](#play)
+[![Status](https://img.shields.io/badge/status-playable%20prototype-yellow)](#current-scope)
+[![License](https://img.shields.io/badge/license-not%20declared-lightgrey)](#license)
+
+**A psychological horror point-and-click prototype for Game Off 2026.**
 
 `0.1.7-proto` is a complete playable point-and-click horror prototype created for Game Off 2026.
 
 The player explores a liminal building by switching between the Normal reality and the Other Side, recovering memories, and following the truth behind a father's disappearance. The current prototype includes the full route from the Lobby to the Forest, revelation letter, ending evaluation, and restart loop.
+
+## Play
+
+- [Latest GitHub release](https://github.com/LAS1819/gameoff2026-gamejam/releases)
+- [Silent Feel on itch.io](https://zig-art-studio.itch.io/alumbra-project)
+
+The current release candidate targets desktop browsers through WebGL and includes a Windows x64 build for download.
 
 ## Playable loop
 
@@ -104,10 +119,11 @@ Silent Feel is a public Game Off 2026 prototype. Feedback, ideas, QA reports, an
 
 ### Open the project
 
-1. Open this repository root with Unity Hub.
-2. Use Unity `6000.6.9f1`.
-3. Open `Assets/Scenes/Main.unity`.
-4. Enter Play Mode.
+1. Clone the repository.
+2. Open the repository root with Unity Hub.
+3. Use Unity `6000.6.9f1`.
+4. Open `Assets/Scenes/Main.unity`.
+5. Enter Play Mode.
 
 The prototype is contained in a single gameplay scene for the current vertical slice.
 
@@ -165,6 +181,15 @@ Runtime scripts currently follow the project Unity C# guidelines:
 
 This repository is public for the Game Off 2026 jam. It may contain work-in-progress assets, prototype copy, design notes, and historical sprint documents. Those artifacts are intentional and help document the development of the vertical slice.
 
+## Contributing and feedback
+
+- Use [GitHub Issues](https://github.com/LAS1819/gameoff2026-gamejam/issues) for bugs, feedback, and questions.
+- Keep reports reproducible: include platform, build version, steps, expected result, and actual result.
+- For implementation suggestions, start with an issue so scope and compatibility can be discussed before a pull request.
+- Community channels and direct studio links are listed in [Community and feedback](#community-and-feedback).
+
 ## License
 
-No project-wide source or asset license has been declared yet. Third-party packages and assets retain their original licenses.
+No project-wide code or asset license has been declared yet. All rights remain reserved unless explicitly stated otherwise.
+
+Third-party packages, fonts, audio, and assets retain their original licenses and attribution requirements. Please do not assume that the repository content can be redistributed, modified, or reused commercially without permission.

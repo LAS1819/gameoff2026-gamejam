@@ -78,14 +78,14 @@ El proyecto encaja con el tema y ya dispone de un vertical slice completo:
 
 SHIFT = cambio entre dos realidades.
 
-Estado de entrega `0.1.1-proto`:
+Estado de entrega `0.1.7-proto`:
 
 1. Sistema SHIFT funcionando.
 2. Lobby, Hallway, Bedroom y Library jugables.
 3. Basement completado.
 4. Forest y profundidad final implementados.
 5. Carta, finales y reinicio funcional.
-6. Loop completo validado.
+6. Loop completo con Restart al Main Menu.
 7. Cinco Memories opcionales integradas en la progresión.
 8. Candidata preparada para validación de builds WebGL y Windows.
 

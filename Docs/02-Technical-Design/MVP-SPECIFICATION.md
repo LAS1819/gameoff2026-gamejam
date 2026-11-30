@@ -96,7 +96,7 @@ Level 1
       -> Table + Ceiling Light + Revelation Letter
         -> Letter Story Overlay
           -> Ending Story Overlay
-            -> Restart / Lobby
+            -> Restart / Main Menu
 ```
 
 ## Ending rules

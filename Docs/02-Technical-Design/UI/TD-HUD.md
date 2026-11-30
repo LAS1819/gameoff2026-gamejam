@@ -176,8 +176,8 @@ quedan limitados al viewport y tienen fallback por teclado y pointer.
 - bloquea controles de gameplay;
 - ofrece un botón Continue;
 - cambia al resumen de Ending;
-- muestra contador de Memorias y créditos provisionales;
-- ofrece Restart game y devuelve al Lobby;
+- muestra contador de Memorias, créditos finales y dedicatoria;
+- ofrece Restart game y devuelve al Main Menu;
 - está preparado para arte final y localización.
 
 ### Separación de responsabilidades
