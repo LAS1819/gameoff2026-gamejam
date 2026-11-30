@@ -122,7 +122,7 @@ public static partial class DefaultRoomCatalog
             id = "code_panel",
             displayName = "Code Panel",
             description = "A small panel with a numeric keypad, likely controlling access to the basement.",
-            descriptionInOtherReality = "The keypad is already unlocked. The real barrier is the door itself.",
+            descriptionInOtherReality = "The keypad needs a code to be unlocked. Where could it be?",
             interactionType = InteractionType.Use,
             visibleInNormalReality = false,
             visibleInOtherReality = true,
