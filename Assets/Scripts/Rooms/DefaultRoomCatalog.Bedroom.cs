@@ -163,5 +163,29 @@ public static partial class DefaultRoomCatalog
             visibleInOtherReality = true,
             linkedRoomId = GameManager.HallwayRoomId
         });
+
+        bedroom.interactables.Add(new InteractableData
+        {
+            id = "poster_1",
+            displayName = "Super Hero Poster",
+            description = "A poster of a Super Hero with yellow hair.",
+            descriptionInNormalReality = "A poster that decorates the room, showing a Super Hero with yellow hair.",
+            descriptionInOtherReality = "The poster looks faded and sad.",
+            interactionType = InteractionType.Examine,
+            visibleInNormalReality = true,
+            visibleInOtherReality = true
+        });
+
+        bedroom.interactables.Add(new InteractableData
+        {
+            id = "bed",
+            displayName = "Bed",
+            description = "A neatly made bed, inviting rest.",
+            descriptionInNormalReality = "The bed looks comfortable and well-kept. A refuge from the day's events.",
+            descriptionInOtherReality = "The bed feels damp and cold. Damp from sadness, and cold from loneliness.",
+            interactionType = InteractionType.Examine,
+            visibleInNormalReality = true,
+            visibleInOtherReality = true
+        });
     }
 }

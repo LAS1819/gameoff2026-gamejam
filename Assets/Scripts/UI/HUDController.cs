@@ -215,7 +215,7 @@ public class HUDController : MonoBehaviour
             feedbackText.RemoveFromClassList("visible");
             return;
         }
-
+        feedbackText.BringToFront();
         feedbackText.AddToClassList("visible");
         if (feedbackRoutine != null)
         {

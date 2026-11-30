@@ -323,20 +323,29 @@ ramas separadas sin deshacer ni reemplazar silenciosamente la entrega segura.
 ### Bloque 7 - Mejoras Finales
 
 - **Rama:** `feat/s4-final-polish`
-  - [ ] Main Room
+  - [ ] **General**
+    - [ ] UI Textos Feedback: hacer que los textos se rendericen sobre los elementos visuales. En estos momentos, aparecen detrás de los Modales de UI.
+    - [ ] SFX Monstruos: crear y añadir SFX que represente los Monstruos (Bedroom y Basement) y tengan loop continuo.
+    - [ ] UI Modal Backgrounds: crear y añadir backgrounds para los modales de UI (ahora están con gráficos provisionales).
+    - [ ] UI Modal Exclusivity: asegurar que los modales de UI bloqueen cualquier interacción con otros elementos de la Room. Desconectar colisionadores mientras el modal está activo.
+  - [ ] **Main Room**
     - [ ] Gráficos: mejora de gráficos.
-  - [ ] Lobby
-    - [ ] Gráficos: mejora de gráficos.
+  - [ ] **Lobby**
+    - [x] Gráficos: mejora de gráficos.
     - [x] Interactables: Reception Bell, Scattered Newspapers y Key Cabinet integrados en el catálogo y la escena.
-  - [ ] Hallway
+  - [ ] **Hallway**
+    - [x] Gráficos: mejora de gráficos.
+    - [x] Interactables: Ashtray integrado en el catálogo y la escena.
+  - [ ] **Bedroom**
     - [ ] Gráficos: mejora de gráficos.
-  - [ ] Bedroom
+    - [x] Interactables: Bed y Super Hero Poster
+    - [ ] Fix Wardrobe Rendering: el Wardrobe está renderizado de forma correcta, pero cuando se interactúa en él, y se abren las puertas, el Renderizado no cuadra con los demás Interactables y se superponen de forma incorrecta. Se debe resolver aumentando la capa de renderizado en el momento que se abren las puertas.
+  - [ ] **Library**
     - [ ] Gráficos: mejora de gráficos.
-  - [ ] Library
+  - [ ] **Basement**
     - [ ] Gráficos: mejora de gráficos.
-  - [ ] Basement
-    - [ ] Gráficos: mejora de gráficos.
-  - [ ] Forest
+    - [ ] Fix Denial Manifestation: cuando se consigue resolver el puzle del Basement y se ve cómo el Denial Manifestation desaparece, vuelve a aparecer el mismo evento de desaparición si se cambia de Realidad sin reiniciar el estado del puzle. Hay que evitar que, una vez el Denial Manifestation ha desaparecido, vuelva a aparecer.
+  - [ ] **Forest**
     - [ ] Gráficos: mejora de gráficos.
 
 **Gate:** una captura Normal y una captura final deben ser legibles en un vistazo.
