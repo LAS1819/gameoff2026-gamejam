@@ -11323,6 +11323,8 @@ MonoBehaviour:
   spriteStateController: {fileID: 1916958769}
   closedInteractionObject: {fileID: 1163408019}
   openInteractionObject: {fileID: 1015603539}
+  closedSortingOrder: 2
+  openSortingOrder: 4
 --- !u!1 &1956994736
 GameObject:
   m_ObjectHideFlags: 0
