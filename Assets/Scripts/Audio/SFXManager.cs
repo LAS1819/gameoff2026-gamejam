@@ -51,9 +51,12 @@ public class SFXManager : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float pressureValveActionVolume = 1f;
     [SerializeField] private AudioClip steamLoopClip;
     [SerializeField, Range(0f, 1f)] private float steamLoopVolume = 0.55f;
+    [SerializeField] private AudioClip monsterLoopClip;
+    [SerializeField, Range(0f, 1f)] private float monsterLoopVolume = 0.45f;
 
     private AudioSource oneShotSource;
     private AudioSource steamSource;
+    private AudioSource monsterSource;
 
     public float RootVolume => rootVolume;
 
@@ -68,6 +71,10 @@ public class SFXManager : MonoBehaviour
         if (steamSource != null)
         {
             steamSource.volume = rootVolume * steamLoopVolume;
+        }
+        if (monsterSource != null)
+        {
+            monsterSource.volume = rootVolume * monsterLoopVolume;
         }
     }
 
@@ -114,6 +121,37 @@ public class SFXManager : MonoBehaviour
         if (steamSource != null && steamSource.isPlaying)
         {
             steamSource.Stop();
+        }
+    }
+
+    public void StartMonsterLoop()
+    {
+        EnsureSources();
+
+        if (monsterLoopClip == null)
+        {
+            Debug.LogWarning("[SFXManager] Missing monster loop clip.");
+            return;
+        }
+
+        if (monsterSource.clip != monsterLoopClip)
+        {
+            monsterSource.clip = monsterLoopClip;
+        }
+
+        monsterSource.loop = true;
+        monsterSource.volume = rootVolume * monsterLoopVolume;
+        if (!monsterSource.isPlaying)
+        {
+            monsterSource.Play();
+        }
+    }
+
+    public void StopMonsterLoop()
+    {
+        if (monsterSource != null && monsterSource.isPlaying)
+        {
+            monsterSource.Stop();
         }
     }
 
@@ -177,18 +215,25 @@ public class SFXManager : MonoBehaviour
         {
             steamSource = FindOrCreateSource("SFX Steam Loop");
         }
+        if (monsterSource == null)
+        {
+            monsterSource = FindOrCreateSource("SFX Monster Loop");
+        }
 
         ResolveOutputGroup();
         if (sfxOutputGroup != null)
         {
             oneShotSource.outputAudioMixerGroup = sfxOutputGroup;
             steamSource.outputAudioMixerGroup = sfxOutputGroup;
+            monsterSource.outputAudioMixerGroup = sfxOutputGroup;
         }
 
         oneShotSource.spatialBlend = 0f;
         oneShotSource.playOnAwake = false;
         steamSource.spatialBlend = 0f;
         steamSource.playOnAwake = false;
+        monsterSource.spatialBlend = 0f;
+        monsterSource.playOnAwake = false;
     }
 
     private AudioSource FindOrCreateSource(string sourceName)

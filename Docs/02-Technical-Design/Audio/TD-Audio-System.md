@@ -1,9 +1,9 @@
 # TD-Audio-System - Audio runtime y mezcla
 
-- **Versión:** 2.0
+- **Versión:** 3.0
 - **Creado:** 2026-11-23
-- **Actualizado:** 2026-11-25
-- **Estado:** Base integrada; SFX implementados; ambientes pendientes
+- **Actualizado:** 2026-11-30
+- **Estado:** Música por progresión, ambiente Forest y loops de amenaza integrados
 
 ---
 
@@ -15,11 +15,14 @@ El proyecto ya dispone de:
 - `MusicManager` para la música principal.
 - `AudioMixer` `MainAudioMixer`.
 - grupos `Master`, `Music`, `Ambient` y `SFX`.
-- un clip musical: `father-theme-progressive-v1.mp3`.
+- tres clips musicales:
+  - `father-theme-progressive-v1.mp3`;
+  - `silent-feel-remember-v1.mp3`;
+  - `Silent-Fill-Ending-Theme.mp3`.
+- ambiente onírico: `ambience-oniric-ambulance-siren-v1.mp3`.
+- loop de amenaza compartido: `sfx-world-events-monster-loop-v1.ogg`.
 
-Los 13 SFX están integrados en el runtime y el loop de vapor está preparado.
-No hay todavía clips ambientales en la escena. El Mixer ya contiene todos los
-buses previstos por el Bloque 4.
+El mixer conserva los buses `Master`, `Music`, `Ambient` y `SFX`.
 
 ---
 
@@ -33,23 +36,25 @@ buses previstos por el Bloque 4.
 
 ### MusicManager
 
-- mantiene el tema activo;
+- mantiene un tema activo;
+- cambia el clip según Main Menu, progresión de Library y Forest;
 - usa el grupo `Music`;
-- loop por defecto;
+- usa una sola fuente con fade corto;
 - volumen y pitch diferentes según Normal / Other Side.
 
 ### SFXManager
 
-- componente futuro mínimo para cues cortos;
+- componente para cues cortos y loops de estado;
 - busca o reutiliza uno o varios AudioSources;
 - reproduce clips por ID;
 - debe enrutar a `SFX`.
 
 ### AmbientManager
 
-- componente futuro mínimo;
+- fuente separada `Ambient Loop`;
 - mantiene una fuente ambiental base;
-- cambia por Room y Reality con fade corto;
+- reproduce la sirena onírica solo en Forest 1-5;
+- se detiene al entrar en Forest 6;
 - debe enrutar a `Ambient`.
 
 ---
@@ -62,6 +67,7 @@ La implementación debe observar sistemas existentes:
 | --- | --- |
 | `RoomManager.RoomChanged` | ambiente y transición |
 | `RealityManager.RealityChanged` | mezcla music/ambience |
+| `GameManager.ForestDepthChanged` | Forest 1-5 ambience y Ending Theme desde nivel 6 |
 | `InteractionManager.InteractionResolved` | pickup, use, door y puzzle |
 | `InventoryManager.ItemAdded/Removed` | pickup |
 | `HUDMemoryDiscoveryView` | cue de descubrimiento |
@@ -139,7 +145,7 @@ Los parámetros del mixer no requieren cambios hasta que exista Settings real.
 
 ### Ambiente
 
-- WAV/OGG;
+- MP3/WAV/OGG;
 - loop sin corte audible;
 - Load Type: `Streaming` o `Decompress On Load`;
 - 2D.

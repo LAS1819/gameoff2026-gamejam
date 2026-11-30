@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Audio;
 
@@ -12,8 +13,10 @@ public class MusicManager : MonoBehaviour
     [SerializeField, Range(0.8f, 1.2f)] private float normalPitch = 1f;
     [SerializeField, Range(0.8f, 1.2f)] private float otherSidePitch = 1.08f;
     [SerializeField, Range(0f, 1f)] private float otherSideVolume = 0.90f;
+    [SerializeField, Range(0f, 2f)] private float trackFadeDuration = 0.35f;
 
     private AudioSource musicSource;
+    private Coroutine trackRoutine;
 
     private void Awake()
     {
@@ -30,6 +33,31 @@ public class MusicManager : MonoBehaviour
         themeFatherClip = clip;
         EnsureSource();
         ApplyClip();
+    }
+
+    public void PlayTrack(AudioClip clip, RealityType reality)
+    {
+        if (clip == null)
+        {
+            return;
+        }
+
+        EnsureSource();
+        if (musicSource.clip == clip)
+        {
+            if (!musicSource.isPlaying)
+            {
+                musicSource.Play();
+            }
+            ApplyReality(reality);
+            return;
+        }
+
+        if (trackRoutine != null)
+        {
+            StopCoroutine(trackRoutine);
+        }
+        trackRoutine = StartCoroutine(SwitchTrackRoutine(clip, reality));
     }
 
     public void EnsureTheme()
@@ -61,7 +89,7 @@ public class MusicManager : MonoBehaviour
     {
         EnsureSource();
 
-        if (musicSource == null || themeFatherClip == null)
+        if (musicSource == null || musicSource.clip == null)
         {
             return;
         }
@@ -73,6 +101,11 @@ public class MusicManager : MonoBehaviour
 
     public void Stop()
     {
+        if (trackRoutine != null)
+        {
+            StopCoroutine(trackRoutine);
+            trackRoutine = null;
+        }
         if (musicSource != null)
         {
             musicSource.Stop();
@@ -154,6 +187,43 @@ public class MusicManager : MonoBehaviour
         musicSource.loop = loop;
         musicSource.outputAudioMixerGroup = musicOutputGroup;
         musicSource.volume = normalVolume;
+    }
+
+    private IEnumerator SwitchTrackRoutine(AudioClip clip, RealityType reality)
+    {
+        var targetVolume = reality == RealityType.OtherSide ? otherSideVolume : normalVolume;
+        var startVolume = musicSource.volume;
+
+        if (musicSource.isPlaying && trackFadeDuration > 0f)
+        {
+            var elapsed = 0f;
+            while (elapsed < trackFadeDuration)
+            {
+                elapsed += Time.deltaTime;
+                musicSource.volume = Mathf.Lerp(startVolume, 0f, elapsed / trackFadeDuration);
+                yield return null;
+            }
+        }
+
+        musicSource.Stop();
+        musicSource.clip = clip;
+        musicSource.pitch = reality == RealityType.OtherSide ? otherSidePitch : normalPitch;
+        musicSource.loop = loop;
+        musicSource.Play();
+
+        if (trackFadeDuration > 0f)
+        {
+            var elapsed = 0f;
+            while (elapsed < trackFadeDuration)
+            {
+                elapsed += Time.deltaTime;
+                musicSource.volume = Mathf.Lerp(0f, targetVolume, elapsed / trackFadeDuration);
+                yield return null;
+            }
+        }
+
+        musicSource.volume = targetVolume;
+        trackRoutine = null;
     }
 
 }

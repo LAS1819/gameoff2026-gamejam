@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class AudioManager : MonoBehaviour
@@ -5,14 +6,20 @@ public class AudioManager : MonoBehaviour
     public static AudioManager Instance { get; private set; }
 
     [SerializeField] private AudioClip themeFatherClip;
+    [SerializeField] private AudioClip rememberThemeClip;
+    [SerializeField] private AudioClip endingThemeClip;
+    [SerializeField] private AudioClip ambulanceAmbientClip;
 
     private MusicManager musicManager;
     private SFXManager sfxManager;
+    private AmbientManager ambientManager;
     private bool roomEventsStarted;
     private bool roomEventsSubscribed;
     private bool realityEventsSubscribed;
     private bool gameEventsSubscribed;
     private bool inventoryEventsSubscribed;
+    private bool forestDepthEventsSubscribed;
+    private bool rememberThemeUnlocked;
 
     private void Awake()
     {
@@ -36,10 +43,17 @@ public class AudioManager : MonoBehaviour
             sfxManager = gameObject.AddComponent<SFXManager>();
         }
 
+        ambientManager = GetComponent<AmbientManager>();
+        if (ambientManager == null)
+        {
+            ambientManager = gameObject.AddComponent<AmbientManager>();
+        }
+
         if (themeFatherClip != null)
         {
             musicManager.Configure(themeFatherClip);
         }
+        ambientManager.Configure(ambulanceAmbientClip);
     }
 
     private void OnEnable()
@@ -72,6 +86,12 @@ public class AudioManager : MonoBehaviour
             InventoryManager.Instance.ItemAdded += HandleItemAdded;
             inventoryEventsSubscribed = true;
         }
+
+        if (!forestDepthEventsSubscribed && GameManager.Instance != null)
+        {
+            GameManager.Instance.ForestDepthChanged += HandleForestDepthChanged;
+            forestDepthEventsSubscribed = true;
+        }
     }
 
     private void OnDisable()
@@ -95,11 +115,16 @@ public class AudioManager : MonoBehaviour
         {
             InventoryManager.Instance.ItemAdded -= HandleItemAdded;
         }
+        if (forestDepthEventsSubscribed && GameManager.Instance != null)
+        {
+            GameManager.Instance.ForestDepthChanged -= HandleForestDepthChanged;
+        }
 
         roomEventsSubscribed = false;
         realityEventsSubscribed = false;
         gameEventsSubscribed = false;
         inventoryEventsSubscribed = false;
+        forestDepthEventsSubscribed = false;
     }
 
     private void Start()
@@ -122,7 +147,9 @@ public class AudioManager : MonoBehaviour
                     ? RealityManager.Instance.CurrentReality
                     : RealityType.Normal);
         }
-        UpdateSteamLoop();
+        rememberThemeUnlocked = false;
+        UpdateAudioContext();
+        StartCoroutine(RefreshAudioContextAfterInitialization());
     }
 
     public void SetThemeClip(AudioClip clip)
@@ -182,11 +209,34 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-    private void HandleRoomChanged(RoomData _)
+    public void StartMonsterLoop()
     {
-        if (musicManager != null)
+        if (sfxManager != null)
         {
-            musicManager.EnsureTheme();
+            sfxManager.StartMonsterLoop();
+        }
+    }
+
+    public void StopMonsterLoop()
+    {
+        if (sfxManager != null)
+        {
+            sfxManager.StopMonsterLoop();
+        }
+    }
+
+    private void HandleRoomChanged(RoomData room)
+    {
+        if (room != null)
+        {
+            if (room.id == GameManager.MainMenuRoomId)
+            {
+                rememberThemeUnlocked = false;
+            }
+            else if (room.id == GameManager.LibraryRoomId)
+            {
+                rememberThemeUnlocked = true;
+            }
         }
 
         if (roomEventsStarted)
@@ -194,7 +244,7 @@ public class AudioManager : MonoBehaviour
             PlaySFX(SFXCue.RoomTransition);
         }
         roomEventsStarted = true;
-        UpdateSteamLoop();
+        UpdateAudioContext();
     }
 
     private void HandleRealityChanged(RealityType reality)
@@ -206,6 +256,7 @@ public class AudioManager : MonoBehaviour
 
         PlaySFX(SFXCue.Shift);
         UpdateSteamLoop();
+        UpdateMonsterLoop();
     }
 
     private void HandleFlagChanged(string flagName)
@@ -258,11 +309,18 @@ public class AudioManager : MonoBehaviour
         {
             UpdateSteamLoop();
         }
+        UpdateMonsterLoop();
     }
 
     private void HandleItemAdded(InventoryItemData _)
     {
         PlaySFX(SFXCue.ItemPickup);
+    }
+
+    private void HandleForestDepthChanged(int _)
+    {
+        UpdateMusic();
+        UpdateForestAmbient();
     }
 
     private void UpdateSteamLoop()
@@ -286,5 +344,111 @@ public class AudioManager : MonoBehaviour
         {
             StopSteamLoop();
         }
+    }
+
+    private void UpdateMonsterLoop()
+    {
+        var roomManager = RoomManager.Instance;
+        var shouldPlay = false;
+
+        if (roomManager != null && roomManager.CurrentRoom != null)
+        {
+            foreach (var interactable in roomManager.CurrentRoom.interactables)
+            {
+                if (interactable == null
+                    || (!interactable.id.Equals("wardrobe_monster", System.StringComparison.OrdinalIgnoreCase)
+                        && !interactable.id.Equals("denial_manifestation", System.StringComparison.OrdinalIgnoreCase)))
+                {
+                    continue;
+                }
+
+                if (roomManager.IsInteractableVisible(interactable))
+                {
+                    shouldPlay = true;
+                    break;
+                }
+            }
+        }
+
+        if (shouldPlay)
+        {
+            StartMonsterLoop();
+        }
+        else
+        {
+            StopMonsterLoop();
+        }
+    }
+
+    private void UpdateForestAmbient()
+    {
+        var roomManager = RoomManager.Instance;
+        var gameManager = GameManager.Instance;
+        var shouldPlay = ambientManager != null
+            && roomManager != null
+            && roomManager.CurrentRoom != null
+            && roomManager.CurrentRoom.id == GameManager.ForestRoomId
+            && gameManager != null
+            && gameManager.ForestDepthLevel < 6;
+
+        if (shouldPlay)
+        {
+            ambientManager.StartAmbient();
+        }
+        else
+        {
+            ambientManager.StopAmbient();
+        }
+    }
+
+    private void UpdateMusic()
+    {
+        if (musicManager == null)
+        {
+            return;
+        }
+
+        var room = RoomManager.Instance != null
+            ? RoomManager.Instance.CurrentRoom
+            : null;
+        var clip = themeFatherClip;
+
+        if (room != null)
+        {
+            if (room.id == GameManager.MainMenuRoomId)
+            {
+                clip = endingThemeClip;
+            }
+            else if (room.id == GameManager.ForestRoomId
+                && GameManager.Instance != null
+                && GameManager.Instance.ForestDepthLevel >= 6)
+            {
+                clip = endingThemeClip;
+            }
+            else if (rememberThemeUnlocked)
+            {
+                clip = rememberThemeClip;
+            }
+        }
+
+        musicManager.PlayTrack(
+            clip,
+            RealityManager.Instance != null
+                ? RealityManager.Instance.CurrentReality
+                : RealityType.Normal);
+    }
+
+    private void UpdateAudioContext()
+    {
+        UpdateMusic();
+        UpdateSteamLoop();
+        UpdateMonsterLoop();
+        UpdateForestAmbient();
+    }
+
+    private IEnumerator RefreshAudioContextAfterInitialization()
+    {
+        yield return new WaitForEndOfFrame();
+        UpdateAudioContext();
     }
 }

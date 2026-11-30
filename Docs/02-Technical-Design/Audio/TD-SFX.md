@@ -216,8 +216,8 @@ Configuración vigente:
 - `AudioSource` separado para `STEAM_LOOP`;
 - `MONSTER_LOOP` también usa una fuente separada y se mantiene activo solo mientras
   Wardrobe Monster o Denial Manifestation estén visibles y no resueltos;
-- `ONIRIC_AMBULANCE_SIREN` no debe ser un loop continuo: reproducir ocasionalmente
-  desde el Forest cuando el jugador avanza hacia las luces;
+- `ONIRIC_AMBULANCE_SIREN` pertenece al grupo `Ambient` y se reproduce como loop
+  durante Forest 1-5, deteniéndose al entrar en nivel 6;
 - volumen raíz configurable desde `SFXManager.SetRootVolume(...)`;
 - volumen individual serializable por cada clip;
 - fuente 2D y `playOnAwake = false`;

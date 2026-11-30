@@ -6390,6 +6390,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   themeFatherClip: {fileID: 8300000, guid: 47976e67bc8f70746ae709dd2ebe107a, type: 3}
+  rememberThemeClip: {fileID: 8300000, guid: f07aaf19bb5454e48a5960f94a808917, type: 3}
+  endingThemeClip: {fileID: 8300000, guid: f4c22760e6098504195391e19451927e, type: 3}
+  ambulanceAmbientClip: {fileID: 8300000, guid: 7b7e75e3f3d4a45489642b49adaa8a2b, type: 3}
 --- !u!114 &1190423512
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6411,6 +6414,7 @@ MonoBehaviour:
   normalPitch: 1
   otherSidePitch: 1.08
   otherSideVolume: 0.9
+  trackFadeDuration: 0.35
 --- !u!114 &1190423513
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6453,6 +6457,8 @@ MonoBehaviour:
   pressureValveActionVolume: 1
   steamLoopClip: {fileID: 8300000, guid: b915968821449fe4cbbaa8c6917f8abf, type: 3}
   steamLoopVolume: 0.55
+  monsterLoopClip: {fileID: 8300000, guid: 7bbf89e6ee4d04a44b2de03d443f786c, type: 3}
+  monsterLoopVolume: 0.45
 --- !u!1 &1195302709
 GameObject:
   m_ObjectHideFlags: 0
