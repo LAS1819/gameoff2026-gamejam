@@ -216,6 +216,13 @@ public class LanternController : MonoBehaviour
         var room = RoomManager.Instance != null
             ? RoomManager.Instance.CurrentRoom
             : null;
+        if (room == null)
+        {
+            globalLight.intensity = 1f;
+            globalLight.color = Color.white;
+            return;
+        }
+
         var profile = room != null ? room.lightingProfile : null;
         if (profile == null)
         {
