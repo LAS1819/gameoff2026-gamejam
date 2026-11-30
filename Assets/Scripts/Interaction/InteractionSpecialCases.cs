@@ -37,7 +37,7 @@ internal static class InteractionSpecialCases
         {
             AudioManager.Instance.PlaySFX(SFXCue.UiDenied);
         }
-        ShowFeedback("Settings are not available in this prototype.", 1.8f);
+        ShowFeedback("Some choices are already fixed here. Settings will remain unavailable in this prototype.", 1.8f);
         return true;
     }
 
@@ -80,7 +80,10 @@ internal static class InteractionSpecialCases
             return false;
         }
 
-        ShowFeedback("No one has answered the bell for a long time.", 2f);
+        ShowFeedback(InteractionFeedbackText.Pick(
+            "No one has answered this bell in a long time.",
+            "The ring fades. No footsteps answer it.",
+            "I wait for a reply, but the building gives me only silence."), 2f);
         return true;
     }
 
@@ -103,7 +106,7 @@ internal static class InteractionSpecialCases
 
         if (RealityManager.Instance == null || RealityManager.Instance.CurrentReality != RealityType.OtherSide)
         {
-            ShowFeedback("The box is ordinary here. There is no handle to reach.", 1.8f);
+            ShowFeedback("The box keeps an ordinary shape here. Whatever I need is hidden from this reality.", 1.8f);
             return true;
         }
 
@@ -115,7 +118,10 @@ internal static class InteractionSpecialCases
                     || gameManager.HasFlag(GameFlagNames.PressureValveRepaired)));
         if (handleAlreadyCollected)
         {
-            ShowFeedback("The box is empty. The handle has already been taken.", 1.8f);
+            ShowFeedback(InteractionFeedbackText.Pick(
+                "The box is empty. I already took what mattered.",
+                "Only dust remains where the handle used to be.",
+                "Nothing useful is hidden here anymore."), 1.8f);
             return true;
         }
 
@@ -130,7 +136,7 @@ internal static class InteractionSpecialCases
             gameManager.SetFlag(GameFlagNames.ValveHandleFound, true);
         }
 
-        ShowFeedback("Inside the box, I find the Valve Handle.", 2f);
+        ShowFeedback("Beneath the papers, I find a heavy Valve Handle. Someone preserved it for this moment.", 2f);
         return true;
     }
 
@@ -143,7 +149,7 @@ internal static class InteractionSpecialCases
 
         if (RealityManager.Instance == null || RealityManager.Instance.CurrentReality != RealityType.Normal)
         {
-            ShowFeedback("The valve does not exist in this reality.", 1.5f);
+            ShowFeedback("The mechanism is warped here. This task belongs to the Normal reality.", 1.5f);
             return true;
         }
 
@@ -172,7 +178,7 @@ internal static class InteractionSpecialCases
 
         if (reality == RealityType.OtherSide)
         {
-            ShowFeedback("The steam burns here. I cannot pass through it.", 2f);
+            ShowFeedback("The steam burns across the threshold. I need the version of the path where it cannot stop me.", 2f);
             return true;
         }
 
@@ -183,11 +189,14 @@ internal static class InteractionSpecialCases
             && gameManager.HasFlag(GameFlagNames.DenialManifestationRejected);
         if (!canEnterForest)
         {
-            ShowFeedback("The exit is still blocked.", 1.8f);
+            ShowFeedback(InteractionFeedbackText.Pick(
+                "The path is still being held closed.",
+                "Something unresolved keeps this route sealed.",
+                "The exit remembers a way forward, but I am not ready yet."), 1.8f);
             return true;
         }
 
-        ShowFeedback("The path is clear now. A door to the forest waits beyond.", 2f);
+        ShowFeedback("The path is clear now. Beyond the door, the forest waits beneath distant red and blue light.", 2f);
         gameManager.SetFlag(GameFlagNames.ForestExitUnlocked, true);
 
         return RoomManager.Instance != null
@@ -204,7 +213,7 @@ internal static class InteractionSpecialCases
 
         if (gameManager.ForestDepthLevel >= 6)
         {
-            ShowFeedback("The path ends here. The final room waits.", 2f);
+            ShowFeedback("The path ends. The table and the letter are waiting now.", 2f);
             return true;
         }
 
@@ -228,11 +237,15 @@ internal static class InteractionSpecialCases
         var newDepth = gameManager.ForestDepthLevel;
         if (newDepth >= 6)
         {
-            ShowFeedback("The forest disappears. A table waits in the darkness.", 2f);
+            ShowFeedback("The forest falls away. A table, a light, and a letter remain.", 2f);
         }
         else
         {
-            ShowFeedback("The trees move closer.", 1f);
+            ShowFeedback(InteractionFeedbackText.Pick(
+                "The lights draw closer.",
+                "The trees close the distance behind me.",
+                "The siren-colored glow feels nearer than before.",
+                "The path shifts, but the lights remain ahead."), 1f);
         }
 
         return true;
@@ -306,7 +319,7 @@ internal static class InteractionSpecialCases
             GameManager.Instance.SetFlag(GameFlagNames.BasementDoorVisible, true);
         }
 
-        ShowFeedback("The code is accepted. The Basement Door is now accessible.", 2f);
+        ShowFeedback("The numbers are accepted. The Basement remembers that I was allowed to enter.", 2f);
         return true;
     }
 

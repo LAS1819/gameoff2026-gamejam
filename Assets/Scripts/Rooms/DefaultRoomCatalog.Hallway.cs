@@ -27,8 +27,8 @@ public static partial class DefaultRoomCatalog
         {
             id = "memory_02_ammonite_stain",
             displayName = "Ammonite Stain",
-            description = "A damp stain follows the shape of an ammonite.",
-            descriptionInOtherReality = "The stain opens a childhood memory of fossils and summers spent beside my father.",
+            description = "A damp mark curls across the wall like an ammonite.",
+            descriptionInOtherReality = "For a moment, the stain becomes a fossil in my hands and the sound of my father's voice returns with it.",
             memoryId = GameFlagNames.Memory_02,
             interactionType = InteractionType.Examine,
             visibleInNormalReality = false,
@@ -40,7 +40,7 @@ public static partial class DefaultRoomCatalog
         {
             id = "hallway_obstacle",
             displayName = "Hallway Obstacle",
-            description = "A massive figure blocks the path in this reality.",
+            description = "A shape fills the corridor. It does not move, yet the path feels sealed.",
             interactionType = InteractionType.Examine,
             visibleInNormalReality = true,
             visibleInOtherReality = false,
@@ -51,7 +51,7 @@ public static partial class DefaultRoomCatalog
         {
             id = "shift_trigger",
             displayName = "Shifting Point",
-            description = "Reality feels thin at this spot.",
+            description = "The corridor seems to hesitate here, as if one memory could replace another.",
             interactionType = InteractionType.Toggle,
             visibleInNormalReality = true,
             visibleInOtherReality = true,
@@ -73,8 +73,8 @@ public static partial class DefaultRoomCatalog
         {
             id = "library_door",
             displayName = "Library Door",
-            description = "A locked door to the library, half-hidden behind the shape of the corridor.",
-            descriptionInOtherReality = "The Library is behind this door. It is locked, and the key is still somewhere in the house.",
+            description = "A locked Library door waits half-hidden in the corridor.",
+            descriptionInOtherReality = "The door remembers the key, even if I still do not know where it is.",
             interactionType = InteractionType.Transition,
             visibleInNormalReality = false,
             visibleInOtherReality = true,
@@ -88,8 +88,8 @@ public static partial class DefaultRoomCatalog
         hallway.interactables.Add(new InteractableData
         {
             id = "bedroom_door",
-            displayName = "Mysterious Door (Bedroom)",
-            description = "The bedroom door is mysterious and locked.",
+            displayName = "Bedroom Door",
+            description = "A familiar bedroom door stands where the corridor should be empty.",
             interactionType = InteractionType.Transition,
             visibleInNormalReality = false,
             visibleInOtherReality = true,
@@ -100,8 +100,8 @@ public static partial class DefaultRoomCatalog
         {
             id = "ashtray",
             displayName = "Ashtray",
-            description = "The ashtray is clean, with no cigarette butts.",
-            descriptionInOtherReality = "The ashtray is overflowing with ash... but no cigarette butts are visible.",
+            description = "The ashtray is clean. Not a single cigarette has been left behind.",
+            descriptionInOtherReality = "Ash covers the dish, but there are no cigarettes. Something has vanished and left the proof behind.",
             interactionType = InteractionType.Examine,
             visibleInNormalReality = true,
             visibleInOtherReality = true

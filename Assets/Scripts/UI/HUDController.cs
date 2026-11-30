@@ -499,7 +499,11 @@ public class HUDController : MonoBehaviour
         if (RealityManager.Instance != null)
         {
             var label = RealityManager.Instance.CurrentReality == RealityType.OtherSide ? "Other Side" : "Normal";
-            ShowFeedback($"Reality: {label}.", 1.25f);
+            ShowFeedback(
+                label == "Other Side"
+                    ? "The room shifts. The truth feels closer than it should."
+                    : "The familiar room returns, but it no longer feels convincing.",
+                1.25f);
         }
     }
 

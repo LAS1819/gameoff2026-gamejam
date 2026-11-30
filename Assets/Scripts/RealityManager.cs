@@ -223,7 +223,10 @@ public class RealityManager : MonoBehaviour
         {
             if (UIManager.Instance != null)
             {
-                UIManager.Instance.ShowFeedback("Shift unavailable here.", 1.25f);
+                UIManager.Instance.ShowFeedback(InteractionFeedbackText.Pick(
+                    "Reality feels fixed in this room.",
+                    "There is nothing for me to shift here.",
+                    "This place only has one face right now."), 1.25f);
             }
 
             var roomId = "<unknown>";

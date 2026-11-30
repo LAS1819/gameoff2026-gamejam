@@ -136,7 +136,6 @@ public partial class RoomManager : MonoBehaviour
                 continue;
             }
 
-            var currentData = behaviour.GetData();
             var catalogMatch = FindCatalogMatchForTransform(behaviour.transform, roomRoot.transform);
 
             if (catalogMatch == null)
@@ -144,11 +143,7 @@ public partial class RoomManager : MonoBehaviour
                 continue;
             }
 
-            if (currentData == null || string.IsNullOrEmpty(currentData.id) ||
-                !currentData.id.Equals(catalogMatch.id, StringComparison.OrdinalIgnoreCase))
-            {
-                behaviour.Configure(catalogMatch);
-            }
+            behaviour.Configure(catalogMatch);
         }
     }
 

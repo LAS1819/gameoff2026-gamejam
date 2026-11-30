@@ -23,7 +23,7 @@ internal static class InteractionExamineTransitionProcessor
             var uiManager = UIManager.Instance;
             if (uiManager != null)
             {
-                uiManager.ShowFeedback("This is only accessible in the Other Side.", 1.5f);
+                uiManager.ShowFeedback("The path has no shape in this reality. The Other Side is where it answers.", 1.5f);
             }
 
             return false;
@@ -35,7 +35,7 @@ internal static class InteractionExamineTransitionProcessor
         var descriptionText = interactable.GetDescriptionForReality(currentReality);
         if (string.IsNullOrWhiteSpace(descriptionText))
         {
-            descriptionText = $"You inspected {interactable.displayName}.";
+            descriptionText = $"I inspect the {interactable.displayName}, but it keeps its secret.";
         }
 
 

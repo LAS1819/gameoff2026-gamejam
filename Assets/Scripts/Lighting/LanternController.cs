@@ -92,7 +92,10 @@ public class LanternController : MonoBehaviour
 
         if (!gameManager.HasFlag(GameFlagNames.HasFlashlight))
         {
-            ShowFeedback("I need to find the flashlight first.", 1.8f);
+            ShowFeedback(InteractionFeedbackText.Pick(
+                "I still need a flashlight before I can face this dark.",
+                "The light tool is still missing. I should have found it before coming here.",
+                "Without a flashlight, I cannot choose to see more."), 1.8f);
             PlayDeniedCue();
             return false;
         }
@@ -103,7 +106,7 @@ public class LanternController : MonoBehaviour
         if (currentRoom == null
             || !currentRoom.id.Equals(GameManager.BasementRoomId, StringComparison.OrdinalIgnoreCase))
         {
-            ShowFeedback("The flashlight is only useful in the Basement.", 1.8f);
+            ShowFeedback("The flashlight cannot reveal anything useful here. The Basement is where I will need it.", 1.8f);
             PlayDeniedCue();
             return false;
         }

@@ -17,7 +17,7 @@ internal static class InteractionLightCases
             var uiManager = UIManager.Instance;
             if (uiManager != null)
             {
-                uiManager.ShowFeedback("The switch only works in the normal reality.", 1.6f);
+                uiManager.ShowFeedback("The switch belongs to the Normal room. It does not answer me from here.", 1.6f);
             }
 
             return false;
@@ -78,7 +78,11 @@ internal static class InteractionLightCases
         var ui = UIManager.Instance;
         if (ui != null)
         {
-            ui.ShowFeedback(nextState ? "You switch on the ceiling light." : "You switch off the ceiling light.", 1.75f);
+            ui.ShowFeedback(
+                nextState
+                    ? "The ceiling light wakes up with a tired hum."
+                    : "The room keeps its shape for a moment, then falls back into darkness.",
+                1.75f);
         }
 
         return true;

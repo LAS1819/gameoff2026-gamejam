@@ -24,9 +24,10 @@ internal static class InteractionGuard
                 {
                     AudioManager.Instance.PlaySFX(SFXCue.UiDenied);
                 }
-                ShowFeedback(
-                    "It is too dark to understand. Turn on the flashlight.",
-                    1.8f);
+                ShowFeedback(InteractionFeedbackText.Pick(
+                    "I can barely make out the shape of it. I need the flashlight.",
+                    "The dark is hiding too much. I should turn on the flashlight.",
+                    "I cannot understand this without a little light."), 1.8f);
                 return false;
             }
         }
@@ -65,7 +66,10 @@ internal static class InteractionGuard
             {
                 AudioManager.Instance.PlaySFX(SFXCue.UiDenied);
             }
-            ShowFeedback("Required item missing.", 1.5f);
+            ShowFeedback(InteractionFeedbackText.Pick(
+                "Something is missing. I cannot do this yet.",
+                "I am close, but I still need another item.",
+                "I cannot solve this with my hands empty."), 1.5f);
             return false;
         }
 
@@ -81,7 +85,10 @@ internal static class InteractionGuard
             {
                 AudioManager.Instance.PlaySFX(SFXCue.UiDenied);
             }
-            ShowFeedback($"Select {requiredName} first.", 1.5f);
+            ShowFeedback(InteractionFeedbackText.Pick(
+                $"The {requiredName} should be the right item. I need to select it first.",
+                $"I think this needs the {requiredName}.",
+                $"I should select the {requiredName} before trying again."), 1.5f);
             return false;
         }
 
@@ -110,7 +117,10 @@ internal static class InteractionGuard
             return;
         }
 
-        ShowFeedback("Something blocks the way in this reality.", 1.5f);
+        ShowFeedback(InteractionFeedbackText.Pick(
+            "The corridor is sealed from this side of reality.",
+            "Something in this reality still blocks the way.",
+            "The path exists, but I cannot reach it from here."), 1.5f);
     }
 
     private static void ShowFeedback(string message, float duration)

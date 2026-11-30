@@ -21,9 +21,9 @@ public static partial class DefaultRoomCatalog
         {
             id = "memory_01_family_picture",
             displayName = "Family Picture",
-            description = "An old picture remains in the frame.",
-            descriptionInNormalReality = "In the picture, my father and I stand together beneath the first steps of a memory.",
-            descriptionInOtherReality = "The picture feels like the beginning of a memory I have kept safe.",
+            description = "An old family picture rests inside a dust-covered frame.",
+            descriptionInNormalReality = "My father and I stand side by side. I remember the day, but not what I felt.",
+            descriptionInOtherReality = "The picture feels warmer here, as if someone is still waiting inside the memory.",
             memoryId = GameFlagNames.Memory_01,
             interactionType = InteractionType.Examine,
             visibleInNormalReality = true,
@@ -36,7 +36,7 @@ public static partial class DefaultRoomCatalog
             id = "staff_key",
             itemId = "staff_key",
             displayName = "Staff Key",
-            description = "A brass key marked with the staff insignia.",
+            description = "A brass key marked with the building's faded staff insignia.",
             interactionType = InteractionType.Pickup,
             visibleInNormalReality = true,
             visibleInOtherReality = false,
@@ -48,7 +48,7 @@ public static partial class DefaultRoomCatalog
         {
             id = "front_door",
             displayName = "Front Door",
-            description = "A heavy door with an old brass keyhole.",
+            description = "A heavy inner door. Its old brass lock is still waiting for the staff key.",
             interactionType = InteractionType.Use,
             visibleInNormalReality = true,
             visibleInOtherReality = true,
@@ -61,7 +61,7 @@ public static partial class DefaultRoomCatalog
         {
             id = "hallway_entrance",
             displayName = "Main Hallway Entrance",
-            description = "You can continue into the darkness.",
+            description = "The corridor waits beyond the door, too dark to feel familiar.",
             interactionType = InteractionType.Transition,
             visibleInNormalReality = true,
             visibleInOtherReality = true,
@@ -72,8 +72,8 @@ public static partial class DefaultRoomCatalog
         {
             id = "reception_bell",
             displayName = "Reception Bell",
-            description = "No one has answered the bell for a long time.",
-            descriptionInNormalReality = "No one has answered the bell for a long time.",
+            description = "An old reception bell, polished clean by years of waiting.",
+            descriptionInNormalReality = "No one has answered the bell for a long time. I rang it anyway.",
             interactionType = InteractionType.Use,
             visibleInNormalReality = true,
             visibleInOtherReality = false
@@ -83,8 +83,8 @@ public static partial class DefaultRoomCatalog
         {
             id = "scattered_newspapers",
             displayName = "Scattered Newspapers",
-            description = "You can read: '...the search continues...'.",
-            descriptionInNormalReality = "You can read: '...the search continues...'.",
+            description = "Damp newspapers cover the floor like abandoned conversations.",
+            descriptionInNormalReality = "One visible line survives the damp: '...the search continues...'.",
             interactionType = InteractionType.Examine,
             visibleInNormalReality = true,
             visibleInOtherReality = false
@@ -94,8 +94,8 @@ public static partial class DefaultRoomCatalog
         {
             id = "key_cabinet",
             displayName = "Key Cabinet",
-            description = "Dozens of keys hung here.",
-            descriptionInNormalReality = "Dozens of keys hung here.",
+            description = "An empty key cabinet, each hook still marked with a faded label.",
+            descriptionInNormalReality = "Dozens of keys once hung here. The empty hooks look like a building after everyone left at once.",
             interactionType = InteractionType.Examine,
             visibleInNormalReality = true,
             visibleInOtherReality = false
