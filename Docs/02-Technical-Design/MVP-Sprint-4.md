@@ -328,9 +328,15 @@ ramas separadas sin deshacer ni reemplazar silenciosamente la entrega segura.
     - [ ] SFX Monstruos: crear y añadir SFX que represente los Monstruos (Bedroom y Basement) y tengan loop continuo.
     - [ ] UI Modal Backgrounds: crear y añadir backgrounds para los modales de UI (ahora están con gráficos provisionales).
     - [ ] UI Modal Exclusivity: asegurar que los modales de UI bloqueen cualquier interacción con otros elementos de la Room. Desconectar colisionadores mientras el modal está activo.
+    - [ ] Música:
+      - [ ] Tema 1: añadir primer tema para Lobby, Hallway, Bedroom
+      - [ ] Tema 2: añadir segundo tema para rooms Library, Basement
+      - [ ] Tema 3: añadir tercer tema para Main Menu y para Ending
   - [ ] **Main Room**
     - [ ] Gráficos: mejora de gráficos.
     - [ ] Textos: mejora de textos con descripciones finales.
+    - [ ] Interactables:
+      - [ ] Botón Settings: quitar botón si no se le añade funcionalidad.
   - [ ] **Lobby**
     - [x] Gráficos: mejora de gráficos.
     - [x] Interactables: Reception Bell, Scattered Newspapers y Key Cabinet integrados en el catálogo y la escena.
@@ -361,9 +367,13 @@ ramas separadas sin deshacer ni reemplazar silenciosamente la entrega segura.
       - [x] Box with Tubes, Cables and Syringes integrated in the catalog and the scene.
     - [ ] Textos: mejora de textos con descripciones finales.
     - [ ] Fixes
-      - [ ] *Denial Manifestation*: cuando se consigue resolver el puzle del Basement y se ve cómo el Denial Manifestation desaparece, vuelve a aparecer el mismo evento de desaparición si se cambia de Realidad sin reiniciar el estado del puzle. Hay que evitar que, una vez el Denial Manifestation ha desaparecido, vuelva a aparecer.
+      - [x] *Denial Manifestation*: cuando se consigue resolver el puzle del Basement y se ve cómo el Denial Manifestation desaparece, vuelve a aparecer el mismo evento de desaparición si se cambia de Realidad sin reiniciar el estado del puzle. Hay que evitar que, una vez el Denial Manifestation ha desaparecido, vuelva a aparecer.
   - [ ] **Forest**
     - [ ] Gráficos: mejora de gráficos.
+      - Background Sky v2 -> 5 sprites con detalles de Luna/Eclipse/Anochecer
+      - Outer Forest v2 -> Añadido de detalles a los 5 sprites.
+      - Central Path v2 -> Añadido de detalles a los 5 sprites.
+      - Border Trees v2 -> Añadido de detalles a los 5 sprites.
     - [ ] Textos: mejora de textos con descripciones finales.
 
 **Gate:** una captura Normal y una captura final deben ser legibles en un vistazo.

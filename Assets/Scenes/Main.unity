@@ -3653,7 +3653,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &590018794
 Transform:
   m_ObjectHideFlags: 0
@@ -9744,29 +9744,29 @@ MonoBehaviour:
   ceilingLight: {fileID: 0}
   revelationLetter: {fileID: 0}
   skySprites:
-  - {fileID: -1604152340, guid: 32caf08bf80218a4888aa94be5afe063, type: 3}
-  - {fileID: -12412578, guid: 32caf08bf80218a4888aa94be5afe063, type: 3}
-  - {fileID: -1009518569, guid: 32caf08bf80218a4888aa94be5afe063, type: 3}
-  - {fileID: -663472929, guid: 32caf08bf80218a4888aa94be5afe063, type: 3}
-  - {fileID: 888965854, guid: 32caf08bf80218a4888aa94be5afe063, type: 3}
+  - {fileID: 1045451913, guid: 51877f8a039d4584988edb58a23f9241, type: 3}
+  - {fileID: -1379338870, guid: 51877f8a039d4584988edb58a23f9241, type: 3}
+  - {fileID: -1855636790, guid: 51877f8a039d4584988edb58a23f9241, type: 3}
+  - {fileID: 1222280863, guid: 51877f8a039d4584988edb58a23f9241, type: 3}
+  - {fileID: 1230121371, guid: 51877f8a039d4584988edb58a23f9241, type: 3}
   centralPathSprites:
-  - {fileID: 2118424881, guid: 2a522ba59ffcf0f4aa3c4fd0c0b03d65, type: 3}
-  - {fileID: -1659444797, guid: 2a522ba59ffcf0f4aa3c4fd0c0b03d65, type: 3}
-  - {fileID: 1034239029, guid: 2a522ba59ffcf0f4aa3c4fd0c0b03d65, type: 3}
-  - {fileID: -1254491160, guid: 2a522ba59ffcf0f4aa3c4fd0c0b03d65, type: 3}
-  - {fileID: 992233287, guid: 2a522ba59ffcf0f4aa3c4fd0c0b03d65, type: 3}
+  - {fileID: 1944683071, guid: 612734e416b37ca41ba8205781e94195, type: 3}
+  - {fileID: -1568995338, guid: 612734e416b37ca41ba8205781e94195, type: 3}
+  - {fileID: -656652749, guid: 612734e416b37ca41ba8205781e94195, type: 3}
+  - {fileID: -622950478, guid: 612734e416b37ca41ba8205781e94195, type: 3}
+  - {fileID: -1504759467, guid: 612734e416b37ca41ba8205781e94195, type: 3}
   borderTreesSprites:
-  - {fileID: -139544148, guid: f8f9abceb1c36544e8874ffe3fd2186b, type: 3}
-  - {fileID: 255600169, guid: f8f9abceb1c36544e8874ffe3fd2186b, type: 3}
-  - {fileID: -818498942, guid: f8f9abceb1c36544e8874ffe3fd2186b, type: 3}
-  - {fileID: -1110326195, guid: f8f9abceb1c36544e8874ffe3fd2186b, type: 3}
-  - {fileID: -1451268245, guid: f8f9abceb1c36544e8874ffe3fd2186b, type: 3}
+  - {fileID: 1627273655, guid: 1f179c1034a12dd46bb88ef694f7cbae, type: 3}
+  - {fileID: -1023102689, guid: 1f179c1034a12dd46bb88ef694f7cbae, type: 3}
+  - {fileID: 904755625, guid: 1f179c1034a12dd46bb88ef694f7cbae, type: 3}
+  - {fileID: -524515016, guid: 1f179c1034a12dd46bb88ef694f7cbae, type: 3}
+  - {fileID: -150211536, guid: 1f179c1034a12dd46bb88ef694f7cbae, type: 3}
   outerForestSprites:
-  - {fileID: 195177986, guid: bab894067f6674b4c979d0494e6a9e71, type: 3}
-  - {fileID: 924368852, guid: bab894067f6674b4c979d0494e6a9e71, type: 3}
-  - {fileID: 175101533, guid: bab894067f6674b4c979d0494e6a9e71, type: 3}
-  - {fileID: 1260794113, guid: bab894067f6674b4c979d0494e6a9e71, type: 3}
-  - {fileID: -1663567566, guid: bab894067f6674b4c979d0494e6a9e71, type: 3}
+  - {fileID: -563185229, guid: c18dd6d206c9481478151f979a725c8e, type: 3}
+  - {fileID: -1259189321, guid: c18dd6d206c9481478151f979a725c8e, type: 3}
+  - {fileID: -1929653369, guid: c18dd6d206c9481478151f979a725c8e, type: 3}
+  - {fileID: -390452080, guid: c18dd6d206c9481478151f979a725c8e, type: 3}
+  - {fileID: 1116522872, guid: c18dd6d206c9481478151f979a725c8e, type: 3}
   ambulanceLights: {fileID: 0}
   redLight: {fileID: 0}
   blueLight: {fileID: 0}
