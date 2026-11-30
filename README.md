@@ -12,6 +12,23 @@
 
 The player explores a liminal building by switching between the Normal reality and the Other Side, recovering memories, and following the truth behind a father's disappearance. The current prototype includes the full route from the Lobby to the Forest, revelation letter, ending evaluation, and restart loop.
 
+## Table of contents
+
+- [Play](#play)
+- [Playable loop](#playable-loop)
+- [Prototype highlights](#prototype-highlights)
+- [Controls](#controls)
+- [Content notice](#content-notice)
+- [Technology](#technology)
+- [Unity setup](#unity-setup)
+- [Repository structure](#repository-structure)
+- [Documentation](#documentation)
+- [Current scope](#current-scope)
+- [Community and feedback](#community-and-feedback)
+- [Credits](#credits)
+- [Contributing and feedback](#contributing-and-feedback)
+- [License](#license)
+
 ## Play
 
 - [Latest GitHub release](https://github.com/LAS1819/gameoff2026-gamejam/releases)
@@ -39,6 +56,15 @@ The ending depends on the number of optional Memories recovered:
 - 0-2 Memories: Bad Ending
 - 3-4 Memories: Neutral Ending
 - 5 Memories: True Ending
+
+## Release snapshot (`0.1.7-proto`)
+
+- Complete playable route from Main Menu to Ending/Credits/Restart
+- Memory system with 3 ending outcomes (Bad, Neutral, True)
+- Reality switching (Normal / Other Side) in supported Rooms
+- Forest depth progression with final reveal sequence
+- Updated runtime audio routing (music, ambience, world loops)
+- Finalized public-facing copy and delivery checklists for release
 
 ## Prototype highlights
 
@@ -72,6 +98,11 @@ The ending depends on the number of optional Memories recovered:
 | Escape / Enter / Space | Advance or close the current story overlay |
 | Restart game | Reset runtime progress and return to the Main Menu |
 
+## Content notice
+
+Psychological horror, themes of disappearance and death, dark environments,
+tense visual effects, and some disturbing imagery.
+
 ## Technology
 
 - Unity `6000.6.9f1` and Universal Render Pipeline (URP)
@@ -89,7 +120,7 @@ The ending depends on the number of optional Memories recovered:
 
 Silent Feel is a public Game Off 2026 prototype. Feedback, ideas, QA reports, and community support help shape Zig-Art Studio's next work:
 
-- [Give feedback or report an issue on GitHub](https://github.com/LAS1819/gameoff2026-gamejam)
+- [Give feedback or report an issue on GitHub](https://github.com/LAS1819/gameoff2026-gamejam/issues)
 - [Zig-Art Studio on itch.io](https://zig-art-studio.itch.io/)
 - [Join the Discord](https://discord.gg/QPqk5g3hNf)
 - [Join the Telegram channel](https://t.me/zigartstudio)
@@ -97,18 +128,6 @@ Silent Feel is a public Game Off 2026 prototype. Feedback, ideas, QA reports, an
 - [Follow Zig-Art Studio on Facebook](https://www.facebook.com/ZigArtStudio)
 - [Follow Zig-Art Studio on YouTube](https://www.youtube.com/@Zig-ArtStudio)
 - [Browse Unity Play](https://play.unity.com/en/user/5e702a17-797d-44a8-9c66-d775818df0b7)
-
-## Credits
-
-- **Development:** Zig-Art Studio - Luxus Zigard, Solo Developer
-- **QA Testers:** Karq and Barbsky
-- **Created for:** Game Off 2026
-- **Engine:** Unity `6000.6.9f1`
-
-**Special Dedication:**
-
-> For my father, 
-> we will meet again beyond the Horizon.
 
 ## Unity setup
 
@@ -180,6 +199,18 @@ Runtime scripts currently follow the project Unity C# guidelines:
 ## Public repository note
 
 This repository is public for the Game Off 2026 jam. It may contain work-in-progress assets, prototype copy, design notes, and historical sprint documents. Those artifacts are intentional and help document the development of the vertical slice.
+
+## Credits
+
+- **Development:** Zig-Art Studio - Luxus Zigard (Solo Developer)
+- **QA Testers:** Karq and Barbsky
+- **Created for:** Game Off 2026
+- **Engine:** Unity `6000.6.9f1`
+
+**Special Dedication:**
+
+> For my father,
+> we will meet again beyond the Horizon.
 
 ## Contributing and feedback
 

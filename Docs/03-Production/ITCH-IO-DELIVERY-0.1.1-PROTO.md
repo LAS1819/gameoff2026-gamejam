@@ -4,6 +4,8 @@
 > verificar copy, créditos finales, metadatos y enlaces antes de publicar.
 
 This guide prepares the itch.io page for the `0.1.7-proto` candidate build.
+It is the public-facing source of truth for page copy, controls, credits, and
+release checklist before submission.
 
 ## Release details
 
@@ -19,6 +21,8 @@ This guide prepares the itch.io page for the `0.1.7-proto` candidate build.
 - **Status:** Prototype / released in development
 - **Estimated duration:** 30-60 minutes
 - **Pricing:** Free
+- **Primary language:** English
+- **Build channel:** Draft/Restricted first, then Public
 
 ## Files
 
@@ -29,6 +33,16 @@ This guide prepares the itch.io page for the `0.1.7-proto` candidate build.
 5. Suggested filenames:
    - `SilentFeel-0.1.7-proto-WebGL.zip`
    - `SilentFeel-0.1.7-proto-Windows-x64.zip`
+
+## Metadata quality gate
+
+Before publishing, verify:
+
+- cover, screenshots, and trailer (if present) use current visual identity;
+- title/subtitle are consistent with `Silent Feel` branding;
+- version is exactly `0.1.7-proto`;
+- no draft text (`TODO`, placeholders, or internal notes) remains visible;
+- all outbound links are active and point to official Zig-Art Studio channels.
 
 ## Page configuration
 
@@ -57,6 +71,9 @@ The embed must remain 16:9. The game uses a 640x360 internal render resolution, 
 > Version `0.1.7-proto` starts at the Main Menu and contains the complete playable route through the Lobby, Hallway, Bedroom, Library, Basement, Forest, Revelation Letter, and ending.
 >
 > Recover optional Memories to change the outcome. Finding 0-2 Memories leads to the Bad Ending, 3-4 to the Neutral Ending, and all 5 to the True Ending.
+
+Use this paragraph block as the default store copy. Keep spoilers limited to
+mechanics and high-level premise; avoid revealing scene-level twists.
 
 ### Controls
 
@@ -92,7 +109,7 @@ Share bugs, ideas, QA reports, and support for the project through GitHub or the
 Zig-Art Studio community channels. Constructive feedback is especially valuable
 before the final build and itch.io submission.
 
-- [View the public GitHub repository and give feedback](https://github.com/LAS1819/gameoff2026-gamejam)
+- [Give feedback or report issues on GitHub](https://github.com/LAS1819/gameoff2026-gamejam/issues)
 - [Zig-Art Studio on itch.io](https://zig-art-studio.itch.io/alumbra-project)
 - [Join the Discord community](https://discord.gg/QPqk5g3hNf)
 - [Join the Telegram channel](https://t.me/zigartstudio)
@@ -108,6 +125,13 @@ before the final build and itch.io submission.
 ### Browser notes
 
 > The WebGL version is recommended for desktop browsers. Use fullscreen for the clearest presentation. A Windows x64 build is also available as a download.
+
+### QA publish policy
+
+- Keep page **Draft** until all checklist items pass.
+- Run one full end-to-end session from browser embed (Main Menu -> Ending -> Restart).
+- Validate in at least one Chromium-based browser and one Firefox-based browser.
+- Re-open the page in private/incognito mode to avoid cache-based false positives.
 
 ### Minimum credits
 
@@ -132,7 +156,7 @@ Replace this block with a final contributor, asset, music, and font credit list 
 ## HTML description template
 
 Paste this block into the itch.io description editor after enabling HTML mode.
-Replace the GitHub URL if the repository is moved or published under a different location.
+Replace the GitHub URL only if the repository is moved or renamed.
 
 ```html
 <div>
@@ -268,7 +292,7 @@ Replace the GitHub URL if the repository is moved or published under a different
   </p>
 
   <p>
-    <a href="https://github.com/LAS1819/gameoff2026-gamejam" target="_blank">View the public GitHub repository and give feedback</a><br>
+    <a href="https://github.com/LAS1819/gameoff2026-gamejam/issues" target="_blank">Give feedback or report issues on GitHub</a><br>
     <a href="https://discord.gg/QPqk5g3hNf" target="_blank">Join our Discord community</a><br>
     <a href="https://t.me/zigartstudio" target="_blank">Join our Telegram channel</a><br>
     <a href="https://www.linkedin.com/company/zigart-studio/" target="_blank">Follow Zig-Art Studio on LinkedIn</a><br>
@@ -307,12 +331,14 @@ Avoid describing scene-specific revelations or the truth behind the mystery befo
 ## Release checklist
 
 - [ ] Cover image and screenshots uploaded
+- [ ] Thumbnail and banner checked on desktop and mobile preview
 - [ ] Title and subtitle reviewed
 - [ ] Public description reviewed for spoilers
 - [ ] WebGL build opens from the itch.io embed
 - [ ] No black letterboxing appears outside the 16:9 play area
 - [ ] Fullscreen button tested
 - [ ] Browser cache tested in private/incognito mode
+- [ ] External links verified (GitHub, itch.io, Discord, Telegram, LinkedIn, Facebook, YouTube, Unity Play)
 - [ ] Windows x64 ZIP downloads and launches
 - [ ] Version `0.1.7-proto` is visible
 - [ ] Controls are readable on the page
