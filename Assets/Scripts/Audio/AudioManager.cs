@@ -131,21 +131,13 @@ public class AudioManager : MonoBehaviour
     {
         TrySubscribeRuntimeEvents();
 
-        if (themeFatherClip != null)
-        {
-            if (musicManager != null)
-            {
-                musicManager.Configure(themeFatherClip);
-            }
-        }
-
         if (musicManager != null)
         {
             musicManager.EnsureTheme();
-            musicManager.ApplyReality(
-                RealityManager.Instance != null
-                    ? RealityManager.Instance.CurrentReality
-                    : RealityType.Normal);
+            var currentReality = RealityManager.Instance != null
+                ? RealityManager.Instance.CurrentReality
+                : RealityType.Normal;
+            musicManager.ApplyReality(currentReality);
         }
         rememberThemeUnlocked = false;
         UpdateAudioContext();
@@ -431,11 +423,12 @@ public class AudioManager : MonoBehaviour
             }
         }
 
-        musicManager.PlayTrack(
-            clip,
-            RealityManager.Instance != null
-                ? RealityManager.Instance.CurrentReality
-                : RealityType.Normal);
+        var currentReality = RealityManager.Instance != null
+            ? RealityManager.Instance.CurrentReality
+            : RealityType.Normal;
+
+        musicManager.PlayTrack(clip, currentReality);
+        musicManager.ApplyReality(currentReality);
     }
 
     private void UpdateAudioContext()

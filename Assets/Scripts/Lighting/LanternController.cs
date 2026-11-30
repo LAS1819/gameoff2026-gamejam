@@ -15,6 +15,8 @@ public class LanternController : MonoBehaviour
     private bool realityEventsSubscribed;
     private bool gameManagerEventsSubscribed;
     private bool forestDepthEventsSubscribed;
+    private bool hasWarnedMissingGlobalLight;
+    private bool hasWarnedMissingProfile;
 
     public bool IsLanternActive
     {
@@ -202,9 +204,14 @@ public class LanternController : MonoBehaviour
         ResolveGlobalLight();
         if (globalLight == null)
         {
-            Debug.LogWarning("[LanternController] Global Light 2D reference is missing.");
+            if (!hasWarnedMissingGlobalLight)
+            {
+                Debug.LogWarning("[LanternController] Global Light 2D reference is missing.");
+                hasWarnedMissingGlobalLight = true;
+            }
             return;
         }
+        hasWarnedMissingGlobalLight = false;
 
         var room = RoomManager.Instance != null
             ? RoomManager.Instance.CurrentRoom
@@ -214,9 +221,14 @@ public class LanternController : MonoBehaviour
         {
             globalLight.intensity = 1f;
             globalLight.color = Color.white;
-            Debug.LogWarning("[LanternController] No lighting profile found; using neutral fallback.");
+            if (!hasWarnedMissingProfile)
+            {
+                Debug.LogWarning("[LanternController] No lighting profile found; using neutral fallback.");
+                hasWarnedMissingProfile = true;
+            }
             return;
         }
+        hasWarnedMissingProfile = false;
 
         var reality = RealityManager.Instance != null
             ? RealityManager.Instance.CurrentReality

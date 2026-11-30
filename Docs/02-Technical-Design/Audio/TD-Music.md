@@ -62,6 +62,9 @@ transformación de percepción, no como una versión hostil del tema.
 Los cambios entre temas conservan una sola `AudioSource`. La fuente baja
 volumen, cambia clip y recupera el nivel objetivo durante `0.35 s`. El tema
 seleccionado se aplica de nuevo tras cambios de realidad o reinicios.
+La mezcla de realidad se resuelve desde el estado actual (`RealityManager`) al
+iniciar y terminar el cambio de clip para evitar desincronización de
+pitch/volumen durante transiciones de Room.
 
 ---
 
