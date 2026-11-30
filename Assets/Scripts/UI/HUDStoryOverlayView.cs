@@ -172,6 +172,7 @@ public class HUDStoryOverlayView
             overlay.RemoveFromClassList("visible");
             overlay.style.display = DisplayStyle.None;
         }
+        hud.MarkModalInputConsumed();
         hud.SetGameplayControlsVisible(true);
     }
 
@@ -416,6 +417,7 @@ public class HUDStoryOverlayView
         ExpandToRoot();
         overlay.style.display = DisplayStyle.Flex;
         overlay.AddToClassList("visible");
+        hud.MarkModalInputConsumed();
     }
 
     private void ExpandToRoot()

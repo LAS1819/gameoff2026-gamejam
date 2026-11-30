@@ -132,7 +132,7 @@ public class UIManager : MonoBehaviour
     public bool IsStoryOverlayVisible()
     {
         TryResolveHudController();
-        return hudController != null && hudController.IsStoryOverlayVisible();
+        return hudController != null && hudController.IsModalInputBlocked();
     }
 
     private void TryResolveHudController()

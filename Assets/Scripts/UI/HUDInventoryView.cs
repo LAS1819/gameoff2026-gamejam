@@ -154,6 +154,12 @@ public class HUDInventoryView
 
     private void OnSlotClicked(ClickEvent evt)
     {
+        if (UIManager.Instance != null && UIManager.Instance.IsStoryOverlayVisible())
+        {
+            evt.StopPropagation();
+            return;
+        }
+
         var slot = ResolveSlot(evt.target as VisualElement);
         var itemId = slot != null ? slot.userData as string : null;
         if (string.IsNullOrEmpty(itemId) || InventoryManager.Instance == null)
@@ -187,6 +193,11 @@ public class HUDInventoryView
 
     private void OnSlotContextClicked(ContextClickEvent evt)
     {
+        if (UIManager.Instance != null && UIManager.Instance.IsStoryOverlayVisible())
+        {
+            evt.StopPropagation();
+            return;
+        }
         InspectSlot(evt.target as VisualElement, evt);
     }
 
@@ -200,6 +211,12 @@ public class HUDInventoryView
 
     private void InspectSlot(VisualElement target, EventBase evt)
     {
+        if (UIManager.Instance != null && UIManager.Instance.IsStoryOverlayVisible())
+        {
+            evt.StopPropagation();
+            return;
+        }
+
         var slot = ResolveSlot(target);
         var itemId = slot != null ? slot.userData as string : null;
         if (string.IsNullOrEmpty(itemId) || InventoryManager.Instance == null)

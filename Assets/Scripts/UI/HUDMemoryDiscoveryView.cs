@@ -4,7 +4,7 @@ using UnityEngine.UIElements;
 
 public class HUDMemoryDiscoveryView
 {
-    private readonly MonoBehaviour owner;
+    private readonly HUDController hud;
     private readonly Sprite[] concepts;
     private VisualElement overlay;
     private VisualElement image;
@@ -13,7 +13,7 @@ public class HUDMemoryDiscoveryView
     private Button continueButton;
 
     public HUDMemoryDiscoveryView(
-        MonoBehaviour owner,
+        HUDController hud,
         VisualElement root,
         Sprite memory01,
         Sprite memory02,
@@ -22,10 +22,18 @@ public class HUDMemoryDiscoveryView
         Sprite memory05,
         float discoveryDuration)
     {
-        this.owner = owner;
+        this.hud = hud;
         concepts = new[] { memory01, memory02, memory03, memory04, memory05 };
         _ = discoveryDuration;
         Build(root);
+    }
+
+    public bool IsVisible
+    {
+        get
+        {
+            return overlay != null && overlay.ClassListContains("visible");
+        }
     }
 
     public void Update()
@@ -68,6 +76,7 @@ public class HUDMemoryDiscoveryView
         overlay.AddToClassList("visible");
         continueButton.focusable = true;
         continueButton.Focus();
+        hud.MarkModalInputConsumed();
     }
 
     public void Close()
@@ -83,6 +92,7 @@ public class HUDMemoryDiscoveryView
             overlay.style.display = DisplayStyle.None;
             overlay.RemoveFromClassList("visible");
         }
+        hud.MarkModalInputConsumed();
     }
 
     private Sprite ResolveConcept(string memoryId)

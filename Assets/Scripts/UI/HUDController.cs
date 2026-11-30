@@ -71,6 +71,7 @@ public class HUDController : MonoBehaviour
     private HUDInventoryView inventoryView;
     private HUDStoryOverlayView storyView;
     private HUDMemoryDiscoveryView memoryView;
+    private int modalInputBlockedUntilFrame = -1;
 
     private void OnEnable()
     {
@@ -273,7 +274,18 @@ public class HUDController : MonoBehaviour
 
     public bool IsStoryOverlayVisible()
     {
-        return storyView != null && storyView.IsVisible;
+        return (storyView != null && storyView.IsVisible)
+            || (memoryView != null && memoryView.IsVisible);
+    }
+
+    public bool IsModalInputBlocked()
+    {
+        return IsStoryOverlayVisible() || Time.frameCount <= modalInputBlockedUntilFrame;
+    }
+
+    public void MarkModalInputConsumed()
+    {
+        modalInputBlockedUntilFrame = Time.frameCount;
     }
 
     public void SetGameplayControlsVisible(bool visible)
@@ -434,6 +446,11 @@ public class HUDController : MonoBehaviour
 
     private void OnLanternButtonClicked(ClickEvent _)
     {
+        if (IsModalInputBlocked())
+        {
+            return;
+        }
+
         if (LanternController.Instance != null)
         {
             LanternController.Instance.TryToggleLantern();
@@ -509,6 +526,11 @@ public class HUDController : MonoBehaviour
 
     private void OnShiftButtonClicked(ClickEvent _)
     {
+        if (IsModalInputBlocked())
+        {
+            return;
+        }
+
         if (AudioManager.Instance != null)
         {
             AudioManager.Instance.PlaySFX(SFXCue.UiClick);
