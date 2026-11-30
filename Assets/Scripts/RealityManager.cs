@@ -106,6 +106,11 @@ public class RealityManager : MonoBehaviour
             return;
         }
 
+        if (gameManager.HasFlag(GameFlagNames.DenialManifestationRejected))
+        {
+            return;
+        }
+
         gameManager.SetFlag(GameFlagNames.DenialManifestationRejected, true);
         gameManager.SetFlag(GameFlagNames.DenialManifestationVisible, false);
         gameManager.SetFlag(GameFlagNames.ForestExitUnlocked, true);
@@ -171,7 +176,6 @@ public class RealityManager : MonoBehaviour
             renderer.enabled = true;
         }
 
-        controller.ResetForReplay();
         controller.PlayRejection();
     }
 
