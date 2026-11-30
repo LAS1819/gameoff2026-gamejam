@@ -356,6 +356,9 @@ ramas separadas sin deshacer ni reemplazar silenciosamente la entrega segura.
       - [x] *Code Panel:* mejorar descripción en Other Reality para indicar que necesita un código.
   - [ ] **Basement**
     - [ ] Gráficos: mejora de gráficos.
+      - [x] Background v2
+    - [ ] Interactables:
+      - [x] Box with Tubes, Cables and Syringes integrated in the catalog and the scene.
     - [ ] Textos: mejora de textos con descripciones finales.
     - [ ] Fixes
       - [ ] *Denial Manifestation*: cuando se consigue resolver el puzle del Basement y se ve cómo el Denial Manifestation desaparece, vuelve a aparecer el mismo evento de desaparición si se cambia de Realidad sin reiniciar el estado del puzle. Hay que evitar que, una vez el Denial Manifestation ha desaparecido, vuelva a aparecer.

@@ -163,5 +163,19 @@ public static partial class DefaultRoomCatalog
             linkedRoomId = GameManager.LibraryRoomId,
             resultFlag = GameFlagNames.BasementExitUnlocked
         });
+
+        basement.interactables.Add(new InteractableData
+        {
+            id = "box_with_tubes_cables_syringes",
+            displayName = "Box with Tubes, Cables and Syringes",
+            description = "A box with tubes, cables and syringes. It seems it hasn't been used in years.",
+            descriptionInOtherReality = "The box glows with a faint light. It contains memories of a painful past.",
+            interactionType = InteractionType.Examine,
+            visibleInNormalReality = true,
+            visibleInOtherReality = true,
+            //interactableInNormalReality = true,
+            //interactableInOtherReality = true,
+            requiresLantern = true
+        });
     }
 }
