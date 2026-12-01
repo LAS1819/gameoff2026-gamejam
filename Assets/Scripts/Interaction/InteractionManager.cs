@@ -71,7 +71,7 @@ public class InteractionManager : MonoBehaviour
             ShowFeedback(InteractionFeedbackText.Pick(
                 $"The {interactable.displayName} feels important. I should examine it more closely.",
                 $"There is more to the {interactable.displayName} than I can understand at a glance.",
-                $"I should take a closer look at the {interactable.displayName}."), 1.5f);
+                $"I should take a closer look at the {interactable.displayName}."));
             return true;
         }
 
@@ -80,7 +80,7 @@ public class InteractionManager : MonoBehaviour
             ShowFeedback(InteractionFeedbackText.Pick(
                 "I have already taken everything I need from here.",
                 "There is nothing left to collect.",
-                "I already have what mattered here."), 1.5f);
+                "I already have what mattered here."));
             return true;
         }
 
@@ -212,13 +212,13 @@ public class InteractionManager : MonoBehaviour
         }
     }
 
-    private static void ShowFeedback(string message, float duration)
+    private static void ShowFeedback(string message)
     {
         if (UIManager.Instance == null)
         {
             return;
         }
 
-        UIManager.Instance.ShowFeedback(message, duration);
+        UIManager.Instance.ShowFeedback(message);
     }
 }

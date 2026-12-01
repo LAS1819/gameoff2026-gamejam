@@ -377,7 +377,7 @@ ramas separadas sin deshacer ni reemplazar silenciosamente la entrega segura.
       - Border Trees v2 -> Añadido de detalles a los 5 sprites.
     - [x] Textos: mejora de textos con descripciones finales.
 
-**Versión:** `0.1.8-proto`
+**Versión:** `0.1.9-proto`
 
 ---
 

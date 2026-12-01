@@ -1,6 +1,6 @@
 # Technical design
 
-This folder contains the active technical reference for the `0.1.8-proto` JAM release and the implementation history behind it.
+This folder contains the active technical reference for the `0.1.9-proto` JAM release and the implementation history behind it.
 
 ## Start here
 
@@ -57,7 +57,7 @@ This folder contains the active technical reference for the `0.1.8-proto` JAM re
 - Unity Input System only
 - no null-propagation operators in runtime scripts
 - UI Toolkit through `PanelRenderer`
-- Lantern activation, global room/reality lighting and local Sprite Lights are implemented in `0.1.8-proto`
-- no persistent save or global clock is included in the `0.1.8-proto` scope
+- Lantern activation, global room/reality lighting and local Sprite Lights are implemented in `0.1.9-proto`
+- no persistent save or global clock is included in the `0.1.9-proto` scope
 
-Older sprint documents remain as historical records. Their version numbers describe the milestone at that time and should not override the current `0.1.8-proto` specification.
+Older sprint documents remain as historical records. Their version numbers describe the milestone at that time and should not override the current `0.1.9-proto` specification.

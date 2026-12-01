@@ -8,7 +8,7 @@
 
 **A psychological horror point-and-click prototype for Game Off 2026.**
 
-`0.1.8-proto` is the complete playable point-and-click horror JAM release created for Game Off 2026.
+`0.1.9-proto` is the complete playable point-and-click horror JAM release created for Game Off 2026.
 
 The player explores a liminal building created from personal memory, switching between the Normal reality and the Other Side, recovering memories, and following the truth behind a father's disappearance. The building has no fixed real-world identity and may feel at times like a hotel, a residence, a hospital or a place that has never existed. The current prototype includes the full route from the Lobby to the Forest, revelation letter, ending evaluation, and restart loop.
 
@@ -61,7 +61,7 @@ The ending depends on the number of optional Memories recovered:
 - 3-4 Memories: Neutral Ending
 - 5 Memories: True Ending
 
-## Release snapshot (`0.1.8-proto`)
+## Release snapshot (`0.1.9-proto`)
 
 - Complete playable route from Main Menu to Ending/Credits/Restart
 - Memory system with 3 ending outcomes (Bad, Neutral, True)
@@ -188,7 +188,7 @@ Room-specific references:
 
 This is a game jam prototype, not a final release.
 
-The current `0.1.8-proto` JAM release contains the complete loop, final overlay backgrounds, audio foundation, Settings, lighting systems, interaction feedback, expanded credits/dedication, and the Main Menu / Intro flow. Remaining work is delivery-oriented:
+The current `0.1.9-proto` JAM release contains the complete loop, final overlay backgrounds, centralized feedback timing, audio foundation, Settings, cursor, lighting systems, interaction feedback, expanded credits/dedication, and the Main Menu / Intro flow. Remaining work is delivery-oriented:
 
 - final release build validation
 - private itch.io page testing before public submission

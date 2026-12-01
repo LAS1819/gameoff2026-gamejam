@@ -1,6 +1,6 @@
 # Bedroom Room Design
 
-> **Estado `0.1.8-proto`:** Bedroom está implementada: luz, armario, monstruo,
+> **Estado `0.1.9-proto`:** Bedroom está implementada: luz, armario, monstruo,
 > llave, ordenador y salida funcionan. La Linterna se obtiene aquí y se activa
 > posteriormente en el Basement con `F` o desde el HUD.
 

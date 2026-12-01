@@ -1,6 +1,6 @@
 # Game Off 2026 - HABITACIÓN / BEDROOM
 
-> **Estado `0.1.8-proto`:** Bedroom usa el set de assets integrado en `Main`.
+> **Estado `0.1.9-proto`:** Bedroom usa el set de assets integrado en `Main`.
 > Este documento conserva dirección de arte; sus listas abiertas no implican
 > assets faltantes bloqueantes.
 

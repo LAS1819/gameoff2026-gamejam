@@ -111,7 +111,7 @@ Al clicar la puerta:
 
 ## 4. Settings
 
-En `0.1.8-proto`, `Settings` abre un modal retro de audio dentro del HUD.
+En `0.1.9-proto`, `Settings` abre un modal retro de audio con volumen persistente.
 
 Comportamiento final:
 

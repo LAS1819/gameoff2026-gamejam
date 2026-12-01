@@ -84,7 +84,7 @@ internal static class InteractionResolver
             var feedbackMessage = "I found the flashlight. It will be useful where the building loses its light.";
             if (uiManager != null)
             {
-                uiManager.ShowFeedback(feedbackMessage, 1.8f);
+                uiManager.ShowFeedback(feedbackMessage);
             }
 
             if (interactable.interactionType == InteractionType.Examine && !string.IsNullOrEmpty(interactable.resultFlag))
@@ -133,7 +133,7 @@ internal static class InteractionResolver
         var pickupMessage = $"I take the {interactable.displayName}.";
         if (hud != null)
         {
-            hud.ShowFeedback(pickupMessage, 1.8f);
+            hud.ShowFeedback(pickupMessage);
         }
 
         InteractionOutcomeProcessor.ApplyPickupOutcome(interactable, onConsumed);
@@ -235,8 +235,7 @@ internal static class InteractionResolver
             uiManager.ShowFeedback(
                 string.IsNullOrWhiteSpace(description)
                     ? $"Nothing more happens with the {interactable.displayName}."
-                    : description,
-                1.5f);
+                    : description);
         }
 
         return true;

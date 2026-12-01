@@ -1,7 +1,7 @@
 # GD-UI - UI del juego
 
-> **Estado `0.1.8-proto`:** inventario, SHIFT, feedback, Settings de audio,
-> carta, final, créditos, comunidad y Memorias están integrados en el HUD.
+> **Estado `0.1.9-proto`:** inventario, SHIFT, feedback centralizado, Settings,
+> carta, final, créditos, Memorias y metadatos del Main Menu están integrados.
 > La Linterna puede activarse con `F` o desde el HUD dentro del Basement.
 
 - **Versión** 0.1 - Diseño de UI

@@ -23,7 +23,7 @@ internal static class InteractionExamineTransitionProcessor
             var uiManager = UIManager.Instance;
             if (uiManager != null)
             {
-                uiManager.ShowFeedback("The path has no shape in this reality. The Other Side is where it answers.", 1.5f);
+                uiManager.ShowFeedback("The path has no shape in this reality. The Other Side is where it answers.");
             }
 
             return false;
@@ -42,7 +42,7 @@ internal static class InteractionExamineTransitionProcessor
         var ui = UIManager.Instance;
         if (ui != null)
         {
-            ui.ShowFeedback(descriptionText, 2f);
+            ui.ShowFeedback(descriptionText);
         }
 
         TryResolveBasementProgress();
@@ -108,7 +108,15 @@ internal static class InteractionExamineTransitionProcessor
 
         if (UIManager.Instance != null)
         {
+            var currentReality = RealityManager.Instance != null
+                ? RealityManager.Instance.CurrentReality
+                : RealityType.Normal;
+            var examinationDescription = interactable.GetDescriptionForReality(currentReality);
             UIManager.Instance.ShowMemoryDiscovery(memory);
+            if (!string.IsNullOrWhiteSpace(examinationDescription))
+            {
+                UIManager.Instance.ShowFeedback(examinationDescription);
+            }
         }
 
         return true;

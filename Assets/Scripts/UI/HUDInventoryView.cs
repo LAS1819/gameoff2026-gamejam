@@ -5,12 +5,12 @@ using UnityEngine.UIElements;
 
 public class HUDInventoryView
 {
-    private readonly Action<string, float> showFeedback;
+    private readonly Action<string> showFeedback;
     private readonly Dictionary<string, Sprite> itemIconsById = new(StringComparer.OrdinalIgnoreCase);
     private readonly List<VisualElement> slots = new();
     private VisualElement inventoryPanel;
 
-    public HUDInventoryView(MonoBehaviour owner, VisualElement root, Action<string, float> showFeedback)
+    public HUDInventoryView(MonoBehaviour owner, VisualElement root, Action<string> showFeedback)
     {
         this.showFeedback = showFeedback;
         inventoryPanel = root.Q<VisualElement>("inventory-panel");
@@ -181,13 +181,13 @@ public class HUDInventoryView
         if (InventoryManager.Instance.SelectedItemId == itemId)
         {
             InventoryManager.Instance.DeselectSelectedItem();
-            showFeedback($"{item.displayName} deselected.", 1.1f);
+            showFeedback($"{item.displayName} deselected.");
             Refresh();
             return;
         }
 
         InventoryManager.Instance.SelectItem(itemId);
-        showFeedback($"{item.displayName} selected.", 1.1f);
+        showFeedback($"{item.displayName} selected.");
         Refresh();
     }
 
@@ -262,7 +262,7 @@ public class HUDInventoryView
             description = $"I turn the {item.displayName} over, but find nothing new.";
         }
 
-        showFeedback(description, 2f);
+        showFeedback(description);
         Refresh();
         evt.StopPropagation();
     }

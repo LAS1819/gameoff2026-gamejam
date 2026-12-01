@@ -27,7 +27,7 @@ internal static class InteractionGuard
                 ShowFeedback(InteractionFeedbackText.Pick(
                     "I can barely make out the shape of it. I need the flashlight.",
                     "The dark is hiding too much. I should turn on the flashlight.",
-                    "I cannot understand this without a little light."), 1.8f);
+                    "I cannot understand this without a little light."));
                 return false;
             }
         }
@@ -69,7 +69,7 @@ internal static class InteractionGuard
             ShowFeedback(InteractionFeedbackText.Pick(
                 "Something is missing. I cannot do this yet.",
                 "I am close, but I still need another item.",
-                "I cannot solve this with my hands empty."), 1.5f);
+                "I cannot solve this with my hands empty."));
             return false;
         }
 
@@ -88,7 +88,7 @@ internal static class InteractionGuard
             ShowFeedback(InteractionFeedbackText.Pick(
                 $"The {requiredName} should be the right item. I need to select it first.",
                 $"I think this needs the {requiredName}.",
-                $"I should select the {requiredName} before trying again."), 1.5f);
+                $"I should select the {requiredName} before trying again."));
             return false;
         }
 
@@ -120,16 +120,16 @@ internal static class InteractionGuard
         ShowFeedback(InteractionFeedbackText.Pick(
             "The corridor is sealed from this side of reality.",
             "Something in this reality still blocks the way.",
-            "The path exists, but I cannot reach it from here."), 1.5f);
+            "The path exists, but I cannot reach it from here."));
     }
 
-    private static void ShowFeedback(string message, float duration)
+    private static void ShowFeedback(string message)
     {
         if (UIManager.Instance == null)
         {
             return;
         }
 
-        UIManager.Instance.ShowFeedback(message, duration);
+        UIManager.Instance.ShowFeedback(message);
     }
 }

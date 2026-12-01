@@ -1,6 +1,6 @@
 # Room Lobby — Technical Spec
 
-> **Estado `0.1.8-proto`:** implementado mediante `DefaultRoomCatalog.Lobby`.
+> **Estado `0.1.9-proto`:** implementado mediante `DefaultRoomCatalog.Lobby`.
 > Family Picture, Staff Key, Front Door, Hallway Entrance, Reception Bell,
 > Scattered Newspapers y Key Cabinet están integrados. No hay save persistente.
 

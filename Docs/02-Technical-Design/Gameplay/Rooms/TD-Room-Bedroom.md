@@ -1,6 +1,6 @@
 # Room Bedroom — Technical Spec
 
-> **Estado `0.1.8-proto`:** luz, armario, monstruo, Library Key, ordenador,
+> **Estado `0.1.9-proto`:** luz, armario, monstruo, Library Key, ordenador,
 > linterna, Sprite Light del techo y Floppy Disk están integrados.
 
 - Versión 0.4

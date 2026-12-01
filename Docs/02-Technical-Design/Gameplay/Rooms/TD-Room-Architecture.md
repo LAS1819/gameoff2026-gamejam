@@ -1,6 +1,6 @@
 # Room Architecture Pattern - MVP
 
-> **Estado `0.1.8-proto`:** la arquitectura data-driven está validada y contiene
+> **Estado `0.1.9-proto`:** la arquitectura data-driven está validada y contiene
 > Lobby, Hallway, Bedroom, Library, Basement y Forest. Sprint 4 no añade tipos de
 > room ni managers.
 

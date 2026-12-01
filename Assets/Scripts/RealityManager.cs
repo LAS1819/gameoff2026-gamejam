@@ -226,7 +226,7 @@ public class RealityManager : MonoBehaviour
                 UIManager.Instance.ShowFeedback(InteractionFeedbackText.Pick(
                     "Reality feels fixed in this room.",
                     "There is nothing for me to shift here.",
-                    "This place only has one face right now."), 1.25f);
+                    "This place only has one face right now."));
             }
 
             var roomId = "<unknown>";

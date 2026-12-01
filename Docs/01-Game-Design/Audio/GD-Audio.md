@@ -1,6 +1,6 @@
 # Audio Design
 
-> **Estado `0.1.8-proto`:** existe una pista musical principal, el mixer
+> **Estado `0.1.9-proto`:** existe una pista musical principal, el mixer
 > completo y SFX base implementados para UI, navegación, inventario y eventos.
 
 - **Versión del documento:** 0.5
@@ -98,14 +98,14 @@ La versión asociada a **El Otro Lado** no debe percibirse como más hostil o te
 
 Las ambientaciones podrán sugerir recuerdos, presencias o situaciones asociadas a la figura del padre sin mostrarlas explícitamente.
 
-### Objetivos
+**Objetivos:**
 
 - Generar sensación de lugar.
 - Mantener una tensión constante.
 - Sugerir presencias y acontecimientos fuera de pantalla.
 - Reforzar el cambio entre realidades.
 
-### Principios
+**Principios:**
 
 - Ambientes discretos.
 - Uso frecuente del silencio.
@@ -115,14 +115,14 @@ Las ambientaciones podrán sugerir recuerdos, presencias o situaciones asociadas
 
 ## Efectos de Sonido (SFX)
 
-### Objetivos
+**Objetivos:**
 
 - Proporcionar feedback claro al jugador.
 - Dar identidad propia al sistema SHIFT.
 - Destacar elementos interactivos.
 - Reforzar el terror psicológico.
 
-### Principios
+**Principios:**
 
 - Pocos sonidos, pero reconocibles.
 - Sonidos retro procesados y degradados.

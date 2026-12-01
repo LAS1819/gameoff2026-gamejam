@@ -1,6 +1,6 @@
 # Game Off 2026 - HABITACIÓN / LIBRARY
 
-> **Estado `0.1.8-proto`:** referencia visual de Library. Los props y
+> **Estado `0.1.9-proto`:** referencia visual de Library. Los props y
 > decoraciones marcados como pendientes son opcionales frente a la progresión
 > ya implementada.
 
@@ -228,7 +228,7 @@ Visualmente:
 
 ## 6. Estados visuales por realidad
 
-### Realidad Normal
+**Realidad Normal:**
 
 - orden visual claro;
 - libros con lomos legibles;
@@ -236,7 +236,7 @@ Visualmente:
 - el libro desgastado es destacable, pero no imposible de ignorar;
 - la habitación parece “vivida” y archivada, no perturbada.
 
-### El Otro Lado
+**El Otro Lado:**
 
 - la misma estructura mantiene su forma, pero se desordena por la percepción;
 - algunos títulos cambian o son ilegibles;

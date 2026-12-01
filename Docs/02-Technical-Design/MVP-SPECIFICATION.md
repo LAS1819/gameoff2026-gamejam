@@ -1,6 +1,6 @@
 # MVP Specification - Start here
 
-- Version: 0.1.8-proto
+- Version: 0.1.9-proto
 - Status: Complete playable JAM release
 - Sprint: 4 - final polish, validation, and delivery
 - Last updated: 2026-12-01

@@ -1,19 +1,17 @@
 # Game Off 2026 - GAME DESIGN DOCUMENT
 
 - Aventura gráfica de terror psicológico
-- Versión: 0.1.8-proto
-- Estado: Versión JAM final lista para validar builds
+- Versión: 0.1.9-proto
+- Estado: Versión JAM final con pulido de feedback, créditos, Settings y cursor
 - Creado: 03/11/2026
 - Actualizado: 01/12/2026
 
-> **Estado `0.1.8-proto`:** este documento combina el diseño vigente con ideas
+> **Estado `0.1.9-proto`:** este documento combina el diseño vigente con ideas
 > descartadas o aplazadas. El loop completo implementado se define en
 > [MVP-Overview.md](./MVP-Overview.md) y
 > [MVP-SPECIFICATION.md](../02-Technical-Design/MVP-SPECIFICATION.md).
 
 ---
-
-________________________________________
 
 ## 1. Visión general
 
@@ -42,8 +40,6 @@ allá.
 - Finalización: desenlace narrativo y reinicio opcional al Lobby.
 - Alcance: Proyecto diseñado para completarse en una game jam de un mes.
 
-________________________________________
-
 ## 2. Pilares jugables
 
 El diseño se sostiene sobre cuatro pilares fundamentales:
@@ -63,8 +59,6 @@ Las acciones realizadas en una realidad pueden afectar a la otra.
 ### 2.4 Terror Psicológico
 
 Generar tensión mediante la ambientación, los sonidos y los eventos inesperados.
-
-________________________________________
 
 ## 3. Sistema SHIFT
 
@@ -96,17 +90,13 @@ Representa una versión alterada del mundo.
   - El jugador conserva su posición.
   - Cada escenario (o casi todos) posee una versión en ambas realidades.
 
-________________________________________
-
 ## 4. Sistema Temporal
 
-**Fuera del alcance de `0.1.8-proto`.**
+**Fuera del alcance de `0.1.9-proto`.**
 
 La propuesta inicial de reloj global, espera y eventos por hora se conserva como
 idea histórica, pero no existe en la versión jugable. La progresión actual
 avanza únicamente mediante flags, objetos e interacciones de rooms.
-
-________________________________________
 
 ## 5. Sistema de inventario
 
@@ -122,8 +112,6 @@ ________________________________________
 - Reducir microgestión.
 - Facilitar el desarrollo.
 - Centrar la experiencia en los puzles.
-
-________________________________________
 
 ## 6. Sistema de interacción
 
@@ -145,8 +133,6 @@ La interacción utiliza clic directo sin menú contextual.
 | Usar | Interactuar con un objeto, mecanismo o elemento del escenario. |
 
 Las acciones específicas como Abrir, Cerrar, Empujar o Activar serán resueltas internamente por el sistema y no se mostrarán como opciones independientes.
-
-________________________________________
 
 ## 7. Tipos de elementos interactivos
 
@@ -185,8 +171,6 @@ Los cambios de estado podrán afectar:
 
 Los estados constituyen la base de la mayoría de puzles del juego.
 
-________________________________________
-
 ## 9. Uso de Objetos y Experimentación
 
 El jugador podrá utilizar los objetos del inventario sobre elementos del escenario.
@@ -204,8 +188,6 @@ El jugador podrá utilizar los objetos del inventario sobre elementos del escena
 - Las interacciones siempre se realizarán entre:
 - Objeto del Inventario  Elemento del Escenario
 
-________________________________________
-
 ## 10. Guardado y Progreso
 
 ### Reinicio de prototipo
@@ -219,8 +201,6 @@ El prototipo mantiene el progreso durante la sesión y ofrece reinicio completo 
 - Reiniciar restablece flags, inventario, profundidad del Forest y room activa.
 
 Un sistema de guardado persistente queda fuera del MVP. Puede evaluarse en una iteración posterior si el alcance final lo justifica.
-
-________________________________________
 
 ## 11. Eventos dinámicos y rejugabilidad
 
@@ -240,8 +220,6 @@ El juego contará con eventos opcionales capaces de modificar determinados acont
 
 - Aumentar la sensación de descubrimiento y favorecer múltiples finales sin incrementar significativamente el contenido necesario.
 
-________________________________________
-
 ## 12. Perspectiva y presentación
 
 El juego utilizará escenarios de pixel art con cámara fija.
@@ -252,8 +230,6 @@ El juego utilizará escenarios de pixel art con cámara fija.
 - Transiciones simples entre escenarios.
 
 El uso de cámara fija reduce el alcance de producción y aumenta el detalle visual de cada localización.
-
-________________________________________
 
 ## 13. Plataformas y accesibilidad
 
@@ -269,8 +245,6 @@ ________________________________________
 - Interfaz legible
 - Compatible con ratón y teclado
 - Sesiones de juego cortas
-
-________________________________________
 
 ## 14. Filosofía de diseño
 
@@ -290,5 +264,3 @@ El proyecto está diseñado específicamente para ser desarrollado por una sola 
 ### Alcance controlado
 
 - Alcance controlado y finalización del proyecto por encima de la cantidad de contenido.
-
-________________________________________

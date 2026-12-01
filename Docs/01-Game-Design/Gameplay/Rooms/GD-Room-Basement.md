@@ -1,6 +1,10 @@
 # GD Room - Basement Design
 
+<<<<<<< HEAD
+> **Estado `0.1.9-proto`:** caja, manivela, válvula, vapor, manifestación, luz
+=======
 > **Estado `0.1.8-proto`:** caja, manivela, válvula, vapor, manifestación, luz
+>>>>>>> main
 > global, linterna activa y salida al Forest están implementados.
 
 - Versión 0.4
@@ -113,7 +117,7 @@ Es la `Evidencia Principal` del `Basement`.
 
 Se encuentra entre cajas y objetos almacenados. En ella se localiza la `Manivela de la válvula`.
 
-En `0.1.8-proto` la caja entrega la manivela en `Other Side`, pero el jugador
+En `0.1.9-proto` la caja entrega la manivela en `Other Side`, pero el jugador
 debe disponer de la Linterna y mantenerla activa para resolver las interacciones
 clave del Basement.
 

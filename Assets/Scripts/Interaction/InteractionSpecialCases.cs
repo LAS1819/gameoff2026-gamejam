@@ -45,9 +45,9 @@ internal static class InteractionSpecialCases
     public static bool ResolveMainMenuExit()
     {
 #if UNITY_EDITOR
-        ShowFeedback("Exit is disabled inside the Unity Editor.", 1.8f);
+        ShowFeedback("Exit is disabled inside the Unity Editor.");
 #elif UNITY_WEBGL
-        ShowFeedback("Close the browser tab to exit the game.", 2f);
+        ShowFeedback("Close the browser tab to exit the game.");
 #else
         Application.Quit();
 #endif
@@ -84,7 +84,7 @@ internal static class InteractionSpecialCases
         ShowFeedback(InteractionFeedbackText.Pick(
             "No one has answered this bell in a long time.",
             "The ring fades. No footsteps answer it.",
-            "I wait for a reply, but the building gives me only silence."), 2f);
+            "I wait for a reply, but the building gives me only silence."));
         return true;
     }
 
@@ -107,7 +107,7 @@ internal static class InteractionSpecialCases
 
         if (RealityManager.Instance == null || RealityManager.Instance.CurrentReality != RealityType.OtherSide)
         {
-            ShowFeedback("The box keeps an ordinary shape here. Whatever I need is hidden from this reality.", 1.8f);
+            ShowFeedback("The box keeps an ordinary shape here. Whatever I need is hidden from this reality.");
             return true;
         }
 
@@ -122,7 +122,7 @@ internal static class InteractionSpecialCases
             ShowFeedback(InteractionFeedbackText.Pick(
                 "The box is empty. I already took what mattered.",
                 "Only dust remains where the handle used to be.",
-                "Nothing useful is hidden here anymore."), 1.8f);
+                "Nothing useful is hidden here anymore."));
             return true;
         }
 
@@ -137,7 +137,7 @@ internal static class InteractionSpecialCases
             gameManager.SetFlag(GameFlagNames.ValveHandleFound, true);
         }
 
-        ShowFeedback("Beneath the papers, I find a heavy Valve Handle. Someone preserved it for this moment.", 2f);
+        ShowFeedback("Beneath the papers, I find a heavy Valve Handle. Someone preserved it for this moment.");
         return true;
     }
 
@@ -150,12 +150,12 @@ internal static class InteractionSpecialCases
 
         if (RealityManager.Instance == null || RealityManager.Instance.CurrentReality != RealityType.Normal)
         {
-            ShowFeedback("The mechanism is warped here. This task belongs to the Normal reality.", 1.5f);
+            ShowFeedback("The mechanism is warped here. This task belongs to the Normal reality.");
             return true;
         }
 
         InteractionOutcomeProcessor.ApplyUseOutcome(interactable, onConsumed);
-        ShowFeedback("The Valve Handle locks into place. Pressure begins to escape.", 2f);
+        ShowFeedback("The Valve Handle locks into place. Pressure begins to escape.");
 
         if (GameManager.Instance != null)
         {
@@ -179,7 +179,7 @@ internal static class InteractionSpecialCases
 
         if (reality == RealityType.OtherSide)
         {
-            ShowFeedback("The steam burns across the threshold. I need the version of the path where it cannot stop me.", 2f);
+            ShowFeedback("The steam burns across the threshold. I need the version of the path where it cannot stop me.");
             return true;
         }
 
@@ -193,11 +193,11 @@ internal static class InteractionSpecialCases
             ShowFeedback(InteractionFeedbackText.Pick(
                 "The path is still being held closed.",
                 "Something unresolved keeps this route sealed.",
-                "The exit remembers a way forward, but I am not ready yet."), 1.8f);
+                "The exit remembers a way forward, but I am not ready yet."));
             return true;
         }
 
-        ShowFeedback("The path is clear now. Beyond the door, the forest waits beneath distant red and blue light.", 2f);
+        ShowFeedback("The path is clear now. Beyond the door, the forest waits beneath distant red and blue light.");
         gameManager.SetFlag(GameFlagNames.ForestExitUnlocked, true);
 
         return RoomManager.Instance != null
@@ -214,7 +214,7 @@ internal static class InteractionSpecialCases
 
         if (gameManager.ForestDepthLevel >= 6)
         {
-            ShowFeedback("The path ends. The table and the letter are waiting now.", 2f);
+            ShowFeedback("The path ends. The table and the letter are waiting now.");
             return true;
         }
 
@@ -238,7 +238,7 @@ internal static class InteractionSpecialCases
         var newDepth = gameManager.ForestDepthLevel;
         if (newDepth >= 6)
         {
-            ShowFeedback("The forest falls away. A table, a light, and a letter remain.", 2f);
+            ShowFeedback("The forest falls away. A table, a light, and a letter remain.");
         }
         else
         {
@@ -246,7 +246,7 @@ internal static class InteractionSpecialCases
                 "The lights draw closer.",
                 "The trees close the distance behind me.",
                 "The siren-colored glow feels nearer than before.",
-                "The path shifts, but the lights remain ahead."), 1f);
+                "The path shifts, but the lights remain ahead."));
         }
 
         return true;
@@ -320,7 +320,7 @@ internal static class InteractionSpecialCases
             GameManager.Instance.SetFlag(GameFlagNames.BasementDoorVisible, true);
         }
 
-        ShowFeedback("The numbers are accepted. The Basement remembers that I was allowed to enter.", 2f);
+        ShowFeedback("The numbers are accepted. The Basement remembers that I was allowed to enter.");
         return true;
     }
 
@@ -346,13 +346,13 @@ internal static class InteractionSpecialCases
         return InteractionLightCases.IsLightInteractable(interactable);
     }
 
-    private static void ShowFeedback(string message, float duration)
+    private static void ShowFeedback(string message)
     {
         if (UIManager.Instance == null)
         {
             return;
         }
 
-        UIManager.Instance.ShowFeedback(message, duration);
+        UIManager.Instance.ShowFeedback(message);
     }
 }

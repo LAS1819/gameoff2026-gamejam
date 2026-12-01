@@ -97,7 +97,7 @@ public class LanternController : MonoBehaviour
             ShowFeedback(InteractionFeedbackText.Pick(
                 "I still need a flashlight before I can face this dark.",
                 "The light tool is still missing. I should have found it before coming here.",
-                "Without a flashlight, I cannot choose to see more."), 1.8f);
+                "Without a flashlight, I cannot choose to see more."));
             PlayDeniedCue();
             return false;
         }
@@ -108,7 +108,7 @@ public class LanternController : MonoBehaviour
         if (currentRoom == null
             || !currentRoom.id.Equals(GameManager.BasementRoomId, StringComparison.OrdinalIgnoreCase))
         {
-            ShowFeedback("The flashlight cannot reveal anything useful here. The Basement is where I will need it.", 1.8f);
+            ShowFeedback("The flashlight cannot reveal anything useful here. The Basement is where I will need it.");
             PlayDeniedCue();
             return false;
         }
@@ -351,11 +351,11 @@ public class LanternController : MonoBehaviour
         }
     }
 
-    private static void ShowFeedback(string message, float duration)
+    private static void ShowFeedback(string message)
     {
         if (UIManager.Instance != null)
         {
-            UIManager.Instance.ShowFeedback(message, duration);
+            UIManager.Instance.ShowFeedback(message);
         }
     }
 

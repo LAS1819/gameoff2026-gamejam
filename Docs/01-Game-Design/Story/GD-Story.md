@@ -1,6 +1,6 @@
 # Story Design
 
-> **Estado `0.1.8-proto`:** existe una ruta completa y tres finales jugables.
+> **Estado `0.1.9-proto`:** existe una ruta completa y tres finales jugables.
 > La dirección narrativa está integrada; el copy público debe conservar los
 > rangos `0-2 / 3-4 / 5` y evitar revelar la verdad central antes de jugar.
 

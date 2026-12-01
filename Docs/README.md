@@ -4,7 +4,7 @@ The documentation is organized by purpose. Public-facing status always takes pri
 
 ## Current project state
 
-- Prototype version: `0.1.8-proto`
+- Prototype version: `0.1.9-proto`
 - Unity: `6000.6.9f1`
 - Status: complete playable JAM release; critical post-release fixes only
 - Current sprint: Sprint 4, final polish, validation, and delivery
@@ -83,7 +83,7 @@ Use `03-Production/` for:
 
 ## Document status policy
 
-- Current documents describe the behavior of `0.1.8-proto`.
+- Current documents describe the behavior of `0.1.9-proto`.
 - Sprint documents are implementation records. Their old version numbers belong to the milestone in which the work was delivered.
 - Deferred items are explicit; they must not be mistaken for unfinished blockers.
 - New design should update the existing relevant document before creating another one.
@@ -104,7 +104,7 @@ Split only when one of these conditions appears:
 2. Navigation becomes slower than adding value (hard to find sections quickly).
 3. Repeated edits frequently touch unrelated sections and generate merge conflicts.
 
-Current recommendation for `0.1.8-proto`: keep these documents unified and
+Current recommendation for `0.1.9-proto`: keep these documents unified and
 prefer targeted cleanup/editing over aggressive splitting right before delivery.
 
 When Sprint 4 closes, first split candidate is `TD-Inventory.md` into:

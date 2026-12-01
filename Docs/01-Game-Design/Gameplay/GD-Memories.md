@@ -1,7 +1,8 @@
 # Memories Design
 
-> **Estado `0.1.8-proto`:** las cinco Memorias, su catálogo, flags, overlays y
-> sprites están implementados como parte del release final.
+> **Estado `0.1.9-proto`:** las cinco Memorias, su catálogo, flags, overlays y
+> sprites están implementados. Al descubrirlas se muestra el texto examinable
+> asociado sobre el overlay, con la política central de duración.
 
 - **Versión del documento**: 0.4
 - **Creado**: 2026-11-19
