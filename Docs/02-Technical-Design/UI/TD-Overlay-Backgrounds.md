@@ -135,20 +135,20 @@ limitados a esquinas y bandas de borde.
 
 ---
 
-## 4. Familia Light / Document
+## 4. Familia Light / Document (Story Letter Background)
 
 Usada por:
 
 - Introducción;
 - Carta Revelación.
 
-### Concepto
+**Concepto:**
 
 El papel debe sentirse como una carta envejecida o expediente clínico, no como
 un panel moderno de madera. La superficie debe conservar una zona central muy
 limpia para lectura.
 
-### Paleta
+**Paleta:**
 
 - papel: `#E7D3A2`;
 - papel claro: `#F1DFC0`;
@@ -157,7 +157,7 @@ limpia para lectura.
 - tinta: `#34231A`;
 - detalle oscuro: `#514941`.
 
-### Composición
+**Composición:**
 
 - esquinas ligeramente recortadas o irregulares;
 - borde exterior oscuro tenue;
@@ -167,7 +167,7 @@ limpia para lectura.
 - sin sellos grandes ni ilustraciones;
 - sin texto ni botones incluidos en el PNG.
 
-### Asset nuevo
+**Asset nuevo:**
 
 Mantener el asset actual hasta validar el custom. Sustitución recomendada:
 
@@ -188,18 +188,18 @@ tras la validación visual.
 
 ---
 
-## 5. Familia Memory / Archive
+## 5. Familia Memory / Archive (memory-panel-background)
 
 Usada por:
 
 - descubrimiento de las cinco Memorias.
 
-### Concepto
+**Concepto:**
 
 Panel ceniza con sensación de archivo, testimonio recuperado o fotografía
 antigua. Debe diferenciarse claramente de la carta y del ending.
 
-### Paleta
+**Paleta:**
 
 - fondo ceniza: `#BFC6C2`;
 - superficie archivística: `#D6D2C1`;
@@ -208,7 +208,7 @@ antigua. Debe diferenciarse claramente de la carta y del ending.
 - detalle metálico: `#C8C2A2`;
 - texto oscuro: `#24262C`.
 
-### Composición
+**Composición:**
 
 - marco exterior oscuro de 2-3 px;
 - esquinas recortadas;
@@ -224,7 +224,7 @@ El concepto de cada Memoria sigue siendo independiente:
 320 x 112 px
 ```
 
-### Asset nuevo
+**Asset nuevo:**
 
 ```text
 Assets/Visuals/UI/Memory/
@@ -233,7 +233,7 @@ Assets/Visuals/UI/Memory/
 
 ---
 
-## 6. Familia Dark / Ending
+## 6. Familia Dark / Ending (story-overlay-panel-ending-background)
 
 Usada por:
 
@@ -241,12 +241,12 @@ Usada por:
 - Créditos;
 - Dedicatoria.
 
-### Concepto
+**Concepto:**
 
 El panel oscuro representa cierre y conclusión. Puede reutilizar el lenguaje
 material de madera de la carta, pero con más peso, contraste y jerarquía.
 
-### Paleta
+**Paleta:**
 
 - madera oscura: `#3C2B22`;
 - sombra profunda: `#241A16`;
@@ -255,7 +255,7 @@ material de madera de la carta, pero con más peso, contraste y jerarquía.
 - texto crema: `#F1E5C9`;
 - detalle: `#514941`.
 
-### Composición
+**Composición:**
 
 - marco grueso;
 - esquinas escalonadas o remachadas;
@@ -264,7 +264,7 @@ material de madera de la carta, pero con más peso, contraste y jerarquía.
 - ornamento pequeño arriba y abajo;
 - sin ilustración grande.
 
-### Variantes por contenido
+**Variantes por contenido:**
 
 No crear un cuarto asset para créditos. La dedicatoria reutiliza el mismo frame
 oscuro y solo cambia el contenido de texto mediante
@@ -279,7 +279,7 @@ Credits + Dedication
     └── ajustes tipográficos por CSS existente
 ```
 
-### Asset nuevo
+**Asset nuevo:**
 
 ```text
 Assets/Visuals/UI/Story/
