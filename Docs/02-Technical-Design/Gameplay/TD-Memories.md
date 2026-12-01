@@ -2,8 +2,8 @@
 
 - **Versión:** 1.0
 - **Creado:** 2026-11-22
-- **Última actualización:** 2026-11-23
-- **Estado:** implementado en `0.1.1-proto`; pendiente validación manual final
+- **Última actualización:** 2026-11-30
+- **Estado:** implementado en `0.1.7-proto`; validación de build pendiente
 
 ## 1. Objetivo
 

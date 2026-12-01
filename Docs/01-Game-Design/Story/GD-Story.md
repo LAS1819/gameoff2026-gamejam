@@ -1,12 +1,12 @@
 # Story Design
 
-> **Estado `0.1.1-proto`:** existe una ruta y tres finales jugables. El copy es
-> provisional hasta la revisión narrativa de Sprint 4 y debe conservar los
-> rangos `0-2 / 3-4 / 5`.
+> **Estado `0.1.7-proto`:** existe una ruta completa y tres finales jugables.
+> La dirección narrativa está integrada; el copy público debe conservar los
+> rangos `0-2 / 3-4 / 5` y evitar revelar la verdad central antes de jugar.
 
-- **Versión del documento*** 0.6
+- **Versión del documento** 0.7
 - **Creado:** 2026-11-07
-- **Última actualización:** 2026-11-23
+- **Última actualización:** 2026-11-29
 
 ---
 
@@ -51,6 +51,38 @@ La mecánica SHIFT representa tanto un cambio entre realidades como un cambio en
 > El protagonista no busca a su padre porque lo eche de menos.
 >
 > Lo busca porque nunca fue capaz de despedirse de él.
+
+---
+
+## Hook narrativo público
+
+La descripción pública debe presentar Silent Feel como una búsqueda emocional,
+no como una explicación literal del misterio.
+
+Hook recomendado:
+
+> **A silent building. Two overlapping realities. Five memories someone tried to erase.**
+
+Mensajes seguros para portada, itch.io y redes:
+
+- El jugador explora una estructura liminal marcada por la pérdida y la memoria.
+- SHIFT revela contradicciones entre dos interpretaciones del mismo lugar.
+- Las Memorias ayudan a reconstruir una despedida incompleta.
+- Los objetos, habitaciones y símbolos cambian de significado entre realidades.
+- Tres rangos de final permiten responder a cuánto ha aceptado el protagonista.
+
+Límites para evitar spoilers innecesarios:
+
+- No revelar al público que el padre ya murió antes del juego.
+- No revelar que el protagonista también murió.
+- No explicar que el edificio representa un tránsito entre estados de existencia.
+- No nombrar en la portada el accidente, causa, lugar o circunstancia exacta del fallecimiento.
+- No desvelar el resultado completo de cada final más allá de su nombre y rango.
+- Mantener el conflicto central en la negación, el duelo y la búsqueda de una despedida.
+
+El juego puede mencionar "desaparición", "memorias", "realidades" y "fallecimiento"
+solo con el tono de misterio previsto. La revelación completa debe llegar a través
+del recorrido, la carta y el Ending Overlay.
 
 ---
 

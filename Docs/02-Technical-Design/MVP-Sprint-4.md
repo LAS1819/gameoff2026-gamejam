@@ -16,8 +16,8 @@ infraestructuras nuevas. Una petición entra en el sprint solo si corrige un
 bloqueo, mejora la claridad, elimina un riesgo de entrega o completa contenido
 ya diseñado.
 
-Las ideas visuales y de presentación son invitadas al sprint, pero el sistema
-base se congela antes de añadir cualquier extensión experimental.
+Las ideas visuales y de presentación se admiten únicamente si no alteran el
+loop ya validado ni retrasan las builds de entrega.
 
 ## Punto de partida
 
@@ -256,7 +256,7 @@ en vez de arriesgar el loop jugable.
 - [x] Revisar el texto final de créditos, dedicatoria especial y nombres de QA
   - [x] Testers: Karq y Barbsky.
   - [x] Dedicatoria: "Para mi padre. Nos volveremos a encontrar más allá del Horizonte"
-    - Inglés: "For my father. We will meet again beyond the Horizon"
+    - Inglés: "For my father, we will meet again beyond the Horizon."
 - [x] No mezclar idiomas en el runtime; mantener inglés.
 - [ ] Congelar el scope: no iniciar nuevos puzles, rooms, guardado, combate,
       movimiento libre ni sistemas de iluminación fuera del alcance aprobado.
@@ -273,26 +273,26 @@ en vez de arriesgar el loop jugable.
 
 #### 6.3 Construir y archivar
 
-- [ ] Generar WebGL Release desde `Web - Desktop - Release`.
-- [ ] Generar Windows x64 Release desde `Windows`.
-- [ ] Mantener `Main.unity` como única escena incluida en las builds.
+- [x] Generar WebGL Release desde `Web - Desktop - Release`.
+- [x] Generar Windows x64 Release desde `Windows`.
+- [x] Mantener `Main.unity` como única escena incluida en las builds.
 - [ ] Validar WebGL a `640 x 360` y dentro de un embed 16:9.
 - [ ] Validar Windows a `1920 x 1080`, modo ventana, ratio 16:9 y
       redimensionado desactivado.
 - [ ] Probar ambas builds desde una copia limpia, no solo desde el Editor.
-- [ ] Comprimir el contenido de cada build y conservar nombres versionados:
-      `SilentFeel-0.1.7-proto-WebGL.zip` y
-      `SilentFeel-0.1.7-proto-Windows-x64.zip`.
+- [x] Comprimir el contenido de cada build y conservar nombres versionados:
+      `SilentFeel-web-0.1.7-proto.zip` y
+      `SilentFeel-win-0.1.7-proto.zip`.
 - [ ] Registrar fuera del repositorio las builds probadas y sus ZIP finales,
       hashes/fecha si el flujo de publicación lo permite.
 
 #### 6.4 Crear el checkpoint
 
-- [ ] Tras superar el Gate, mergear `develop` -> `main`.
-- [ ] Crear el tag humano `v0.1.7-proto` sobre el commit aprobado.
-- [ ] Crear el GitHub Release asociado a `v0.1.7-proto` solo después de verificar el merge y el nombre de versión.
-- [ ] Verificar que el repositorio público contiene fuente, README, changelog, licencia y enlaces vigentes.
-- [ ] Actualizar README con versión, controles, plataformas, créditos y tecnología utilizada (Unity, C#, VS Code, Sonic Pi, Aseprite, Excel).
+- [x] Tras superar el Gate, mergear `develop` -> `main`.
+- [x] Crear el tag humano `v0.1.7-proto` sobre el commit aprobado.
+- [x] Crear el GitHub Release asociado a `v0.1.7-proto` solo después de verificar el merge y el nombre de versión.
+- [x] Verificar que el repositorio público contiene fuente, README, changelog, licencia y enlaces vigentes.
+- [x] Actualizar README con versión, controles, plataformas, créditos y tecnología utilizada (Unity, C#, VS Code, Sonic Pi, Aseprite, Microsoft 365).
 - [ ] Verificar que todos los enlaces apuntan al repositorio, build guide y checklist de itch.io correctos.
 
 #### 6.5 Publicar en itch.io
@@ -300,10 +300,10 @@ en vez de arriesgar el loop jugable.
 - [ ] Crear portada/cover y capturas sin spoilers.
 - [ ] Actualizar descripción, controles, aviso de contenido, metadatos y tags.
 - [ ] Configurar versión visible `0.1.7-proto`.
-- [ ] Subir WebGL y Windows como archivos separados.
+- [x] Subir WebGL y Windows como archivos separados.
 - [ ] Mantener la entrega privada mientras se realiza QA desde itch.io.
 - [ ] Probar embed, caché privada/incógnito, descarga ZIP y flujo completo.
-- [ ] Añadir enlaces públicos a GitHub, créditos y licencia.
+- [x] Añadir enlaces públicos a GitHub, créditos y licencia.
 - [ ] Publicar la página solo después de superar el Gate completo.
 
 **Gate obligatorio:** la build candidata inicia y completa el loop en Editor,
@@ -320,83 +320,66 @@ ramas separadas sin deshacer ni reemplazar silenciosamente la entrega segura.
 
 ---
 
-### Bloque 7 - Barrido visual de Lobby (continuación)
+### Bloque 7 - Mejoras Finales
 
-- **Rama recomendada:** `art/s4-lobby-polish`
-- [ ] Mejorar fondo y composición sin mover los hotspots.
-- [ ] Revisar Staff Key, Front Door y Hallway Entrance.
-- [ ] Revisar Memory 01 en Realidad Normal.
-- [ ] Revisar menu e intro sobre el nuevo fondo.
-- [ ] Validar entrada a Hallway y retorno por reinicio.
+- **Rama:** `feat/s4-final-polish`
+  - [x] **General**
+    - [x] UI Textos Feedback: hacer que los textos se rendericen sobre los elementos visuales. En estos momentos, aparecen detrás de los Modales de UI.
+    - [x] SFX Monstruos: crear y añadir SFX que represente los Monstruos (Bedroom y Basement) y tengan loop continuo.
+    - [x] UI Modal Backgrounds: crear y añadir backgrounds para los modales de UI (ahora están con gráficos provisionales).
+    - [x] UI Modal Exclusivity: asegurar que los modales de UI bloqueen cualquier interacción con otros elementos de la Room. Desconectar colisionadores mientras el modal está activo.
+    - [x] **Música**:
+      - [x] Tema 1: añadir primer tema para Lobby, Hallway, Bedroom
+      - [x] Tema 2: añadir segundo tema para rooms Library, Basement
+      - [x] Tema 3: añadir tercer tema para Main Menu y para Ending
+  - [x] **Main Room**
+    - [x] Gráficos: mejora de gráficos.
+    - [x] Textos: mejora de textos con descripciones finales.
+    - [x] Interactables:
+      - [x] Botón Settings: controles retro de General, Music, SFX y Ambience con persistencia.
+  - [x] **Lobby**
+    - [x] Gráficos: mejora de gráficos.
+    - [x] Interactables: Reception Bell, Scattered Newspapers y Key Cabinet integrados en el catálogo y la escena.
+    - [x] Textos: mejora de textos con descripciones finales.
+  - [x] **Hallway**
+    - [x] Gráficos: mejora de gráficos.
+    - [x] Interactables: Ashtray integrado en el catálogo y la escena.
+    - [x] Textos: mejora de textos con descripciones finales.
+  - [x] **Bedroom**
+    - [x] Gráficos: mejora de gráficos.
+    - [x] Interactables: Bed y Super Hero Poster
+    - [x] Textos: mejora de textos con descripciones finales.
+      - [x] *Computer Screen*: muestra correctamente el código del Basement una vez insertado el floppy disk.
+    - [x] Fixes
+      - [x] *Wardrobe Rendering*: el Wardrobe está renderizado de forma correcta, pero cuando se interactúa en él, y se abren las puertas, el Renderizado no cuadra con los demás Interactables y se superponen de forma incorrecta. Se debe resolver aumentando la capa de renderizado en el momento que se abren las puertas.
+  - [x] **Library**
+    - [x] Gráficos: mejora de gráficos.
+      - [x] Background v2
+      - [x] Shelf Interactive
+      - [x] Shelf Right
+    - [x] Interactables:
+      - [x] *Code Panel*: se añade como Interactable independiente (antes estaba embebido en el Background).
+    - [x] Textos: mejora de textos con descripciones finales.
+      - [x] *Code Panel:* mejorar descripción en Other Reality para indicar que necesita un código.
+  - [x] **Basement**
+    - [x] Gráficos: mejora de gráficos.
+      - [x] Background v2
+    - [x] Interactables:
+      - [x] Box with Tubes, Cables and Syringes integrated in the catalog and the scene.
+    - [x] Textos: mejora de textos con descripciones finales.
+    - [x] Fixes
+      - [x] *Denial Manifestation*: cuando se consigue resolver el puzle del Basement y se ve cómo el Denial Manifestation desaparece, vuelve a aparecer el mismo evento de desaparición si se cambia de Realidad sin reiniciar el estado del puzle. Hay que evitar que, una vez el Denial Manifestation ha desaparecido, vuelva a aparecer.
+  - [x] **Forest**
+    - [x] Gráficos: mejora de gráficos.
+      - Background Sky v2 -> 5 sprites con detalles de Luna/Eclipse/Anochecer
+      - Outer Forest v2 -> Añadido de detalles a los 5 sprites.
+      - Central Path v2 -> Añadido de detalles a los 5 sprites.
+      - Border Trees v2 -> Añadido de detalles a los 5 sprites.
+    - [x] Textos: mejora de textos con descripciones finales.
 
-**Gate:** una captura Normal y una captura final deben ser legibles en un vistazo.
+**Versión:** `0.1.8-proto`
 
-### Bloque 8 - Barrido visual de Hallway
-
-- **Rama recomendada:** `art/s4-hallway-polish`
-- [ ] Mejorar fondos Normal / Other Side.
-- [ ] Revisar obstáculo, SHIFT y puertas de Bedroom / Library.
-- [ ] Revisar hitboxes después de cualquier ajuste visual.
-- [ ] Revisar Memory 02 en Other Side.
-- [ ] Validar acceso de ida y regreso a Lobby, Bedroom y Library.
-
-**Gate:** SHIFT cambia la percepción sin confundir el camino ni ocultar hotspots.
-
-### Bloque 9 - Barrido visual de Bedroom
-
-- **Rama recomendada:** `art/s4-bedroom-polish`
-- [ ] Mejorar ordenador, torre, monitor y Floppy Disk.
-- [ ] Revisar lámpara, interruptor, armario y monstruo.
-- [ ] Revisar ventana y salida a Hallway.
-- [ ] Revisar Memory 03 en Other Side.
-- [ ] Validar la progresión completa y el retorno a Hallway.
-
-**Gate:** luz, armario, llave y ordenador siguen claros en ambas realidades.
-
-### Bloque 10 - Barrido visual de Library
-
-- **Rama recomendada:** `art/s4-library-polish`
-- [ ] Mejorar estantería principal, estantería secreta y Worn Book.
-- [ ] Revisar Floppy Disk, panel de código y Basement Door.
-- [ ] Revisar salida a Hallway.
-- [ ] Revisar Memory 04 en Other Side.
-- [ ] Validar Worn Book -> Disk -> código -> acceso a Basement.
-
-**Gate:** el secreto y el panel son visibles sin instrucciones externas.
-
-### Bloque 11 - Barrido visual de Basement
-
-- **Rama recomendada:** `art/s4-basement-polish`
-- [ ] Mejorar caja de efectos, válvula, manivela y tuberías.
-- [ ] Revisar vapor, manifestación y estado Normal / Other Side.
-- [ ] Revisar Memory 05 en Other Side.
-- [ ] Revisar salida a Library y salida desbloqueada al Forest.
-- [ ] Validar evidencia -> reparación -> vapor -> manifestación -> Forest.
-
-**Gate:** todo el puzzle sigue resoluble sin recurrir a nombres internos o logs.
-
-### Bloque 12 - Barrido visual de Forest
-
-- **Rama recomendada:** `art/s4-forest-polish`
-- [ ] Mejorar fondo y las cuatro capas por profundidad.
-- [ ] Revisar la sala final, mesa, luz y carta.
-- [ ] Revisar Story Overlay, tres finales y dedicatoria.
-- [ ] Revisar el restart limpio al Lobby.
-- [ ] Validar rangos `0-2`, `3-4` y `5`.
-
-**Gate:** profundidad, carta y finales son legibles sin solapamientos.
-
-### Bloque 13 - Lote experimental
-
-- **Rama recomendada:** `feat/s4-forest-light-progress`
-- [ ] No iniciar hasta cerrar el Linterna/Global Light del Bloque 5.
-- [ ] Exponer una prueba aislada de luces 2D progresivas en Forest.
-- [ ] Mantener la linterna ausente en Forest; no añadir una regla nueva por allí.
-- [ ] No obligar luz 2D para resolver puzzle, carta o finales existentes.
-- [ ] Mantener fallback visual sin Light 2D.
-
-**Gate:** prueba aislada estable en WebGL y Windows. Si supera el corte del
-29/11, crear una rama nueva por extensión: `feat/s4-forest-light-progress`.
+---
 
 ## Prioridades
 
@@ -495,7 +478,7 @@ ramas separadas sin deshacer ni reemplazar silenciosamente la entrega segura.
 | Basement | Caja, manivela, presión, vapor y manifestación sincronizados |
 | Forest | Profundidad 1-6, sala final, carta y salida narrativa |
 | Finales | Se alcanzan 0-2, 3-4 y 5 Memorias |
-| Restart | Vuelve al Lobby con estado limpio |
+| Restart | Vuelve al Main Menu con estado limpio |
 | WebGL | Inicia y completa el loop desde itch.io |
 | Windows | ZIP limpio inicia, juega y reinicia |
 

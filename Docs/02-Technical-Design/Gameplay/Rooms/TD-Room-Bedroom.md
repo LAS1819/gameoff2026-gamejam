@@ -117,22 +117,22 @@ resultFlag: FlashlightUnlocked
 consumeAfterUse: true
 ```
 
-#### Propósito
+**Propósito:**
 
 - introducir la linterna como herramienta permanente;
 - evitar que se comporte como un objeto de inventario clásico;
 - dejarla disponible en la UI como recurso activo.
 
-#### Reglas técnicas
+**Reglas técnicas:**
 
 - La linterna no debe entrar en el inventario convencional.
-- Debe existir como herramienta permanente (“tool slot” / HUD button). 
+- Debe existir como herramienta permanente (“tool slot” / HUD button).
 - Idealmente:
   - `FlashlightUnlocked = true`
   - `FlashlightActive` = toggle del jugador
   - `FlashlightBattery` = opcional, pero no necesario en MVP
 
-#### Recomendación MVP
+**Recomendación MVP:**
 
 - Mantener solo “recogida + activación”, sin batería compleja.
 - La linterna es un recurso constante, no un ítem de recolección más.
@@ -150,13 +150,13 @@ visibleInOtherReality: true
 resultFlag: WardrobeOpened
 ```
 
-#### Propósito
+**Propósito:**
 
 - servir como punto central de tensión de la Room;
 - activar la lógica de amenaza cuando el jugador explora el Otro Lado;
 - ser la entrada de la llave de la librería.
 
-#### Reglas técnicas
+**Reglas técnicas:**
 
 - El armario es visible en ambas realidades.
 - En la Realidad Normal, abrirlo no tiene consecuencias especiales. Solo funciona como observación o como preparación del espacio.
@@ -165,7 +165,7 @@ resultFlag: WardrobeOpened
   - si `BedroomLightOn == true`: no aparece el monstruo y la llave puede ser obtenida;
   - si el monstruo ya apareció y luego se enciende la luz en la Realidad Normal, el monstruo desaparece al volver al Otro Lado.
 
-#### Resultado clave
+**Resultado clave:**
 
 Esta es la mecánica principal de la Room: la amenaza no se activa “por estar en Otro Lado”, sino por abrir el armario en esa realidad con la luz apagada.
 
@@ -185,13 +185,13 @@ resultFlag: LibraryKeyFound
 consumeAfterUse: true
 ```
 
-#### Propósito
+**Propósito:**
 
 - esconder la llave de la librería en el Otro Lado;
 - convertir el armario en el punto de riesgo y recompensa de la Room;
 - dar una razón clara para volver a la habitación y resolver la amenaza.
 
-#### Reglas técnicas
+**Reglas técnicas:**
 
 - En la Realidad Normal no debería verse.
 - En el Otro Lado sólo debe aparecer si el armario ha sido abierto y la luz de la habitación está encendida.
@@ -211,7 +211,7 @@ visibleInNormalReality: true
 visibleInOtherReality: true (pero inaccesible)
 ```
 
-#### Propósito
+**Propósito:**
 
 - salir de la habitación y volver al corredor principal;
 - mantener la continuidad del recorrido;
@@ -229,12 +229,12 @@ visibleInNormalReality: true
 visibleInOtherReality: false
 ```
 
-#### Propósito
+**Propósito:**
 
 - servir como elemento de lectura narrativa;
 - reforzar la sensación de que el Otro Lado ya no es un “mundo disponible” sino una réplica distorsionada del espacio.
 
-#### Reglas técnicas
+**Reglas técnicas:**
 
 - Puede mantenerse como interactable de observación.
 - En el Otro Lado, la ventana debe estar tapiada o bloqueada.
@@ -253,12 +253,12 @@ visibleInOtherReality: true
 resultFlag: MonsterVisible
 ```
 
-#### Propósito
+**Propósito:**
 
 - representar la amenaza específica que bloquea la interacción cuando se abre el armario en el Otro Lado sin luz.
 - actuar como bloqueo visual y de progresión, no como enemigo con IA compleja.
 
-#### Reglas técnicas
+**Reglas técnicas:**
 
 - El monstruo no aparece por defecto en el Otro Lado.
 - Sólo se activa cuando el jugador abre el armario en esa realidad y la luz está apagada.
@@ -322,6 +322,33 @@ If disk removed
 - Mantener el ordenado como un `Interactable` de dos partes, no como un sistema completo de ordenador.
 - No hacer UI compleja ni minijuego real. Un texto simple sobre la pantalla o un panel de feedback es suficiente.
 - El importante es la lógica de “encender -> insertar -> recibir código”, no la simulación de PC realista.
+
+---
+
+### 3.9 Cama / Bed
+
+- **Narrativa:** la cama representa un lugar de descanso, pero también de seguridad. El protagonista la usó para refugiarse de sus pesares. El lugar donde comenzó a crearse su propia realidad. La realidad del Otro Lado.
+
+- **Id:** "bed"
+- **Nombre:** "Bed"
+- **Descripción:** La cama del protagonista, un lugar de descanso y seguridad.
+- **Tipo Interacción:** `Examine`
+  - **Texto en Mundo Normal:** "La cama parece cómoda y segura, un refugio del mundo exterior."
+  - **Texto en Otro Lado:** "La cama está húmeda y fría. Húmedo por tristeza, y frío por soledad."
+- **Existe:** en ambos mundos
+
+---
+
+### 3.10 Poster 1
+
+- **Narrativa:** un póster en la pared que refleja los intereses o recuerdos del protagonista. Se asemeja a un Súper Héroe que el protagonista admiraba en su infancia, y que disfrutó junto con su padre.
+- **Id:** "poster_1"
+- **Nombre:** "Super Hero Poster"
+- **Descripción:**
+  - **Mundo Normal:** "Un póster que decora la habitación, muestra a un Súper Héroe con el pelo amarillo."
+  - **Otro Lado:** "El póster parece descolorido y triste."
+- **Tipo Interacción:** `Examine`
+- **Existe:** en ambos mundos
 
 ---
 
@@ -558,7 +585,7 @@ Bedroom
 ├── UI
 │   ├── FlashlightButton
 │   └── ComputerFeedbackText
-``` 
+```
 
 Esta estructura deja la room muy clara: visual + interactable principal + bloqueo + herramienta permanente.
 

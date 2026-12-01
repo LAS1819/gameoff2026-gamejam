@@ -15,6 +15,8 @@ public class LanternController : MonoBehaviour
     private bool realityEventsSubscribed;
     private bool gameManagerEventsSubscribed;
     private bool forestDepthEventsSubscribed;
+    private bool hasWarnedMissingGlobalLight;
+    private bool hasWarnedMissingProfile;
 
     public bool IsLanternActive
     {
@@ -92,7 +94,10 @@ public class LanternController : MonoBehaviour
 
         if (!gameManager.HasFlag(GameFlagNames.HasFlashlight))
         {
-            ShowFeedback("I need to find the flashlight first.", 1.8f);
+            ShowFeedback(InteractionFeedbackText.Pick(
+                "I still need a flashlight before I can face this dark.",
+                "The light tool is still missing. I should have found it before coming here.",
+                "Without a flashlight, I cannot choose to see more."), 1.8f);
             PlayDeniedCue();
             return false;
         }
@@ -103,7 +108,7 @@ public class LanternController : MonoBehaviour
         if (currentRoom == null
             || !currentRoom.id.Equals(GameManager.BasementRoomId, StringComparison.OrdinalIgnoreCase))
         {
-            ShowFeedback("The flashlight is only useful in the Basement.", 1.8f);
+            ShowFeedback("The flashlight cannot reveal anything useful here. The Basement is where I will need it.", 1.8f);
             PlayDeniedCue();
             return false;
         }
@@ -199,21 +204,38 @@ public class LanternController : MonoBehaviour
         ResolveGlobalLight();
         if (globalLight == null)
         {
-            Debug.LogWarning("[LanternController] Global Light 2D reference is missing.");
+            if (!hasWarnedMissingGlobalLight)
+            {
+                Debug.LogWarning("[LanternController] Global Light 2D reference is missing.");
+                hasWarnedMissingGlobalLight = true;
+            }
             return;
         }
+        hasWarnedMissingGlobalLight = false;
 
         var room = RoomManager.Instance != null
             ? RoomManager.Instance.CurrentRoom
             : null;
+        if (room == null)
+        {
+            globalLight.intensity = 1f;
+            globalLight.color = Color.white;
+            return;
+        }
+
         var profile = room != null ? room.lightingProfile : null;
         if (profile == null)
         {
             globalLight.intensity = 1f;
             globalLight.color = Color.white;
-            Debug.LogWarning("[LanternController] No lighting profile found; using neutral fallback.");
+            if (!hasWarnedMissingProfile)
+            {
+                Debug.LogWarning("[LanternController] No lighting profile found; using neutral fallback.");
+                hasWarnedMissingProfile = true;
+            }
             return;
         }
+        hasWarnedMissingProfile = false;
 
         var reality = RealityManager.Instance != null
             ? RealityManager.Instance.CurrentReality

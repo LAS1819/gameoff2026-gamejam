@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Audio;
 
@@ -12,8 +13,12 @@ public class MusicManager : MonoBehaviour
     [SerializeField, Range(0.8f, 1.2f)] private float normalPitch = 1f;
     [SerializeField, Range(0.8f, 1.2f)] private float otherSidePitch = 1.08f;
     [SerializeField, Range(0f, 1f)] private float otherSideVolume = 0.90f;
+    [SerializeField, Range(0f, 2f)] private float trackFadeDuration = 0.35f;
 
     private AudioSource musicSource;
+    private Coroutine trackRoutine;
+    private RealityType currentReality = RealityType.Normal;
+    private float categoryVolume = 1f;
 
     private void Awake()
     {
@@ -30,6 +35,32 @@ public class MusicManager : MonoBehaviour
         themeFatherClip = clip;
         EnsureSource();
         ApplyClip();
+    }
+
+    public void PlayTrack(AudioClip clip, RealityType reality)
+    {
+        if (clip == null)
+        {
+            return;
+        }
+
+        currentReality = ResolveReality(reality);
+        EnsureSource();
+        if (musicSource.clip == clip)
+        {
+            if (!musicSource.isPlaying)
+            {
+                musicSource.Play();
+            }
+            ApplyReality(currentReality);
+            return;
+        }
+
+        if (trackRoutine != null)
+        {
+            StopCoroutine(trackRoutine);
+        }
+        trackRoutine = StartCoroutine(SwitchTrackRoutine(clip));
     }
 
     public void EnsureTheme()
@@ -55,24 +86,38 @@ public class MusicManager : MonoBehaviour
         {
             musicSource.Play();
         }
+        ApplyReality(currentReality);
     }
 
     public void ApplyReality(RealityType reality)
     {
         EnsureSource();
 
-        if (musicSource == null || themeFatherClip == null)
+        if (musicSource == null || musicSource.clip == null)
         {
             return;
         }
 
-        var isOtherSide = reality == RealityType.OtherSide;
+        currentReality = ResolveReality(reality);
+        var isOtherSide = currentReality == RealityType.OtherSide;
         musicSource.pitch = isOtherSide ? otherSidePitch : normalPitch;
-        musicSource.volume = isOtherSide ? otherSideVolume : normalVolume;
+        var targetVolume = isOtherSide ? otherSideVolume : normalVolume;
+        musicSource.volume = targetVolume * categoryVolume;
+    }
+
+    public void SetCategoryVolume(float volume)
+    {
+        categoryVolume = Mathf.Clamp01(volume);
+        ApplyReality(currentReality);
     }
 
     public void Stop()
     {
+        if (trackRoutine != null)
+        {
+            StopCoroutine(trackRoutine);
+            trackRoutine = null;
+        }
         if (musicSource != null)
         {
             musicSource.Stop();
@@ -153,7 +198,54 @@ public class MusicManager : MonoBehaviour
         ResolveOutputGroup();
         musicSource.loop = loop;
         musicSource.outputAudioMixerGroup = musicOutputGroup;
-        musicSource.volume = normalVolume;
+        musicSource.volume = normalVolume * categoryVolume;
+    }
+
+    private IEnumerator SwitchTrackRoutine(AudioClip clip)
+    {
+        var startVolume = musicSource.volume;
+
+        if (musicSource.isPlaying && trackFadeDuration > 0f)
+        {
+            var elapsed = 0f;
+            while (elapsed < trackFadeDuration)
+            {
+                elapsed += Time.deltaTime;
+                musicSource.volume = Mathf.Lerp(startVolume, 0f, elapsed / trackFadeDuration);
+                yield return null;
+            }
+        }
+
+        musicSource.Stop();
+        musicSource.clip = clip;
+        musicSource.pitch = currentReality == RealityType.OtherSide ? otherSidePitch : normalPitch;
+        musicSource.loop = loop;
+        musicSource.Play();
+
+        if (trackFadeDuration > 0f)
+        {
+            var elapsed = 0f;
+            while (elapsed < trackFadeDuration)
+            {
+                elapsed += Time.deltaTime;
+                var frameTargetVolume = currentReality == RealityType.OtherSide ? otherSideVolume : normalVolume;
+                musicSource.volume = Mathf.Lerp(0f, frameTargetVolume * categoryVolume, elapsed / trackFadeDuration);
+                yield return null;
+            }
+        }
+
+        ApplyReality(currentReality);
+        trackRoutine = null;
+    }
+
+    private static RealityType ResolveReality(RealityType fallbackReality)
+    {
+        if (RealityManager.Instance == null)
+        {
+            return fallbackReality;
+        }
+
+        return RealityManager.Instance.CurrentReality;
     }
 
 }

@@ -1,8 +1,40 @@
-# Game Off 2026 - Psychological Horror Prototype
+# Silent Feel
 
-`0.1.7-proto` is a complete playable point-and-click horror prototype created for Game Off 2026.
+[![Latest release](https://img.shields.io/github/v/release/LAS1819/gameoff2026-gamejam?include_prereleases&label=release)](https://github.com/LAS1819/gameoff2026-gamejam/releases)
+[![Unity](https://img.shields.io/badge/Unity-6000.6.9f1-000000?logo=unity&logoColor=white)](https://unity.com/releases/editor/whats-new/6000.6.9)
+[![Platforms](https://img.shields.io/badge/platforms-WebGL%20%7C%20Windows-blue)](#play)
+[![Status](https://img.shields.io/badge/status-playable%20prototype-yellow)](#current-scope)
+[![License](https://img.shields.io/badge/license-not%20declared-lightgrey)](#license)
+
+**A psychological horror point-and-click prototype for Game Off 2026.**
+
+`0.1.8-proto` is the complete playable point-and-click horror JAM release created for Game Off 2026.
 
 The player explores a liminal building by switching between the Normal reality and the Other Side, recovering memories, and following the truth behind a father's disappearance. The current prototype includes the full route from the Lobby to the Forest, revelation letter, ending evaluation, and restart loop.
+
+## Table of contents
+
+- [Play](#play)
+- [Playable loop](#playable-loop)
+- [Prototype highlights](#prototype-highlights)
+- [Controls](#controls)
+- [Content notice](#content-notice)
+- [Technology](#technology)
+- [Unity setup](#unity-setup)
+- [Repository structure](#repository-structure)
+- [Documentation](#documentation)
+- [Current scope](#current-scope)
+- [Community and feedback](#community-and-feedback)
+- [Credits](#credits)
+- [Contributing and feedback](#contributing-and-feedback)
+- [License](#license)
+
+## Play
+
+- [Latest GitHub release](https://github.com/LAS1819/gameoff2026-gamejam/releases)
+- [Silent Feel on itch.io](https://zig-art-studio.itch.io/alumbra-project)
+
+The current release candidate targets desktop browsers through WebGL and includes a Windows x64 build for download.
 
 ## Playable loop
 
@@ -24,6 +56,15 @@ The ending depends on the number of optional Memories recovered:
 - 0-2 Memories: Bad Ending
 - 3-4 Memories: Neutral Ending
 - 5 Memories: True Ending
+
+## Release snapshot (`0.1.8-proto`)
+
+- Complete playable route from Main Menu to Ending/Credits/Restart
+- Memory system with 3 ending outcomes (Bad, Neutral, True)
+- Reality switching (Normal / Other Side) in supported Rooms
+- Forest depth progression with final reveal sequence
+- Updated runtime audio routing (music, ambience, world loops)
+- Finalized public-facing copy and delivery checklists for release
 
 ## Prototype highlights
 
@@ -53,8 +94,40 @@ The ending depends on the number of optional Memories recovered:
 | Left click | Interact, use an item, collect, or transition |
 | Right click | Examine |
 | SHIFT / HUD button | Switch reality in supported rooms |
+| F / HUD lantern button | Turn the flashlight on or off in the Basement |
 | Escape / Enter / Space | Advance or close the current story overlay |
 | Restart game | Reset runtime progress and return to the Main Menu |
+
+## Content notice
+
+Psychological horror, themes of disappearance and death, dark environments,
+tense visual effects, and some disturbing imagery.
+
+## Technology
+
+- Unity `6000.6.9f1` and Universal Render Pipeline (URP)
+- C#
+- Visual Studio Code
+- Unity Input System
+- UI Toolkit
+- Aseprite
+- Sonic Pi
+- Audacity
+- Microsoft 365
+- Git and GitHub
+
+## Community and feedback
+
+Silent Feel is a public Game Off 2026 prototype. Feedback, ideas, QA reports, and community support help shape Zig-Art Studio's next work:
+
+- [Give feedback or report an issue on GitHub](https://github.com/LAS1819/gameoff2026-gamejam/issues)
+- [Zig-Art Studio on itch.io](https://zig-art-studio.itch.io/)
+- [Join the Discord](https://discord.gg/QPqk5g3hNf)
+- [Join the Telegram channel](https://t.me/zigartstudio)
+- [Follow Zig-Art Studio on LinkedIn](https://www.linkedin.com/company/zigart-studio/)
+- [Follow Zig-Art Studio on Facebook](https://www.facebook.com/ZigArtStudio)
+- [Follow Zig-Art Studio on YouTube](https://www.youtube.com/@Zig-ArtStudio)
+- [Browse Unity Play](https://play.unity.com/en/user/5e702a17-797d-44a8-9c66-d775818df0b7)
 
 ## Unity setup
 
@@ -65,10 +138,11 @@ The ending depends on the number of optional Memories recovered:
 
 ### Open the project
 
-1. Open this repository root with Unity Hub.
-2. Use Unity `6000.6.9f1`.
-3. Open `Assets/Scenes/Main.unity`.
-4. Enter Play Mode.
+1. Clone the repository.
+2. Open the repository root with Unity Hub.
+3. Use Unity `6000.6.9f1`.
+4. Open `Assets/Scenes/Main.unity`.
+5. Enter Play Mode.
 
 The prototype is contained in a single gameplay scene for the current vertical slice.
 
@@ -105,7 +179,7 @@ Room-specific references:
 
 This is a game jam prototype, not a final release.
 
-The current `0.1.7-proto` release candidate contains the complete loop, audio foundation, lighting systems, visual foundations, interaction feedback, credits/dedication, and the Main Menu / Intro flow. Remaining work is delivery-oriented:
+The current `0.1.8-proto` JAM release contains the complete loop, final overlay backgrounds, audio foundation, Settings, lighting systems, interaction feedback, expanded credits/dedication, and the Main Menu / Intro flow. Remaining work is delivery-oriented:
 
 - final release build validation
 - private itch.io page testing before public submission
@@ -126,6 +200,27 @@ Runtime scripts currently follow the project Unity C# guidelines:
 
 This repository is public for the Game Off 2026 jam. It may contain work-in-progress assets, prototype copy, design notes, and historical sprint documents. Those artifacts are intentional and help document the development of the vertical slice.
 
+## Credits
+
+- **Development:** Zig-Art Studio - Luxus Zigard (Solo Developer)
+- **QA Testers:** Karq and Barbsky
+- **Created for:** Game Off 2026
+- **Engine:** Unity `6000.6.9f1`
+
+**Special Dedication:**
+
+> For my father,
+> we will meet again beyond the Horizon.
+
+## Contributing and feedback
+
+- Use [GitHub Issues](https://github.com/LAS1819/gameoff2026-gamejam/issues) for bugs, feedback, and questions.
+- Keep reports reproducible: include platform, build version, steps, expected result, and actual result.
+- For implementation suggestions, start with an issue so scope and compatibility can be discussed before a pull request.
+- Community channels and direct studio links are listed in [Community and feedback](#community-and-feedback).
+
 ## License
 
-No project-wide source or asset license has been declared yet. Third-party packages and assets retain their original licenses.
+No project-wide code or asset license has been declared yet. All rights remain reserved unless explicitly stated otherwise.
+
+Third-party packages, fonts, audio, and assets retain their original licenses and attribution requirements. Please do not assume that the repository content can be redistributed, modified, or reused commercially without permission.

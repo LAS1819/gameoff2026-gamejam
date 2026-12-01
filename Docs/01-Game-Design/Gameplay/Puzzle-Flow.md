@@ -1,8 +1,8 @@
 # Game Off 2026 - PUZZLE FLOW
 
-- Versión 0.4 - Ruta implementada en `0.1.1-proto`
+- Versión 0.5 - Ruta implementada en `0.1.7-proto`
 - Creado: 03/11/2026
-- Actualizado: 23/11/2026
+- Actualizado: 30/11/2026
 
 ---
 
@@ -23,7 +23,7 @@ graph TD
     Basement --> Forest
     Forest --> Letter
     Letter --> Ending
-    Ending --> Lobby
+    Ending --> MainMenu
 ```
 
 Bedroom y Library son ramas conectadas desde Hallway. Sus objetos permiten
@@ -36,7 +36,7 @@ avanzar de forma cruzada hasta la Library y el Basement.
 - SHIFT / botón HUD: cambiar de realidad.
 - F / icono de Linterna: encender o apagar la Linterna en el Basement.
 - Enter / Space / Escape / Continue: avanzar la carta o su presentación.
-- Restart: restablecer estado y volver al Lobby.
+- Restart: restablecer estado y volver al Main Menu.
 
 ## 3. Inventario principal
 
@@ -141,7 +141,7 @@ Cada flag puede activarse una sola vez. El contador solo aparece al final.
 | 5 | True Ending - Reunion |
 
 Después del resumen, Restart restablece flags, inventario, Forest y room activa,
-cerrando los overlays antes de volver al Lobby.
+cerrando los overlays antes de volver al Main Menu.
 
 ## 7. Validación Sprint 4
 

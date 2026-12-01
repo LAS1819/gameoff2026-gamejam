@@ -154,6 +154,39 @@ public class HUDStoryOverlayView
             "Special Dedication\n"
             + "For my father,\n"
             + "we will meet again beyond the Horizon.";
+        close.text = "Community";
+        close.style.display = DisplayStyle.Flex;
+        close.SetEnabled(true);
+        close.focusable = true;
+        restart.text = "Restart game";
+        restart.style.display = DisplayStyle.None;
+        restart.SetEnabled(false);
+        restart.focusable = false;
+        ApplyLayout(mode);
+        close.Focus();
+    }
+
+    private void ShowEndingCommunity()
+    {
+        endingPage = 2;
+        panel.AddToClassList("story-overlay-panel-ending-credits");
+        eyebrow.text = "PROJECT & COMMUNITY";
+        title.text = "Zig-Art Studio";
+        title.style.fontSize = 16f;
+        title.style.whiteSpace = WhiteSpace.Normal;
+        body.text =
+            "Technology\n"
+            + "Unity 6000.6.9f1 / C# / UI Toolkit\n"
+            + "Aseprite / Sonic Pi / Audacity\n"
+            + "Visual Studio Code / Microsoft 365\n\n"
+            + "Community\n"
+            + "GitHub / itch.io / Discord / Telegram\n"
+            + "LinkedIn / Facebook / YouTube / Unity Play";
+        memoryCount.text = string.Empty;
+        credits.text =
+            "Public repository\n"
+            + "LAS1819/gameoff2026-gamejam\n\n"
+            + "Thank you for playing.";
         close.style.display = DisplayStyle.None;
         close.SetEnabled(false);
         close.focusable = false;
@@ -172,6 +205,7 @@ public class HUDStoryOverlayView
             overlay.RemoveFromClassList("visible");
             overlay.style.display = DisplayStyle.None;
         }
+        hud.MarkModalInputConsumed();
         hud.SetGameplayControlsVisible(true);
     }
 
@@ -302,6 +336,10 @@ public class HUDStoryOverlayView
             {
                 Close();
             }
+            else if (endingPage == 1)
+            {
+                Close();
+            }
             else
             {
                 if (AudioManager.Instance != null)
@@ -350,6 +388,10 @@ public class HUDStoryOverlayView
             if (endingPage == 0)
             {
                 ShowEndingCredits();
+            }
+            else if (endingPage == 1)
+            {
+                ShowEndingCommunity();
             }
             else
             {
@@ -416,6 +458,7 @@ public class HUDStoryOverlayView
         ExpandToRoot();
         overlay.style.display = DisplayStyle.Flex;
         overlay.AddToClassList("visible");
+        hud.MarkModalInputConsumed();
     }
 
     private void ExpandToRoot()

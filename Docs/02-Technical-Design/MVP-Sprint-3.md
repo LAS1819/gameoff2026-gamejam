@@ -95,7 +95,7 @@ All release blockers are closed:
 - [x] final letter appears correctly
 - [x] Letter and Ending overlays are readable and clickable
 - [x] ending depends on recovered Memories
-- [x] restart returns to a clean Lobby
+- [x] restart returns to a clean Main Menu
 - [x] Memory 01 discovery works in Lobby Normal Reality
 - [x] Memory overlay artwork is assigned for all five Memories
 - [x] left-click and right-click Memory behavior is separated

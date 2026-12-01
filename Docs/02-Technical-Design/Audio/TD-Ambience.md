@@ -1,8 +1,8 @@
 # TD-Ambience - Ambientes y mezclas por Room
 
-- **Versión:** 1.0
+- **Versión:** 2.0
 - **Creado:** 2026-11-25
-- **Estado:** Planificado; sin clips integrados
+- **Estado:** Sirena onírica integrada en Forest 1-5
 
 ---
 
@@ -21,19 +21,21 @@ El ambiente debe:
 
 ## 2. Estrategia MVP
 
-Usar solo cuatro bases:
+La primera base ambiental integrada es:
 
 | Clip | Uso |
 | --- | --- |
-| `amb_main_building_normal.ogg` | base de Lobby/Hallway/Bedroom/Library |
-| `amb_main_building_otherside.ogg` | base de realidad alternativa |
-| `amb_basement_pipes.ogg` | Basement |
-| `amb_forest_wind.ogg` | Forest |
+| `ambience-oniric-ambulance-siren-v1.mp3` | Forest, niveles 1-5 |
 
-Horizon/Main Menu puede reutilizar `amb_main_building_normal` con menor volumen.
+El clip se detiene al entrar en Forest 6 y al salir de la Room. La música final
+continúa sola durante la tabla, carta y despedida.
 
-No crear un clip distinto por habitación hasta que existan diferencias visuales
-y narrativas que lo justifiquen.
+El resto de bases ambientales sigue como expansión futura:
+
+- `amb_main_building_normal.ogg`;
+- `amb_main_building_otherside.ogg`;
+- `amb_basement_pipes.ogg`;
+- `amb_forest_wind.ogg`.
 
 ---
 
@@ -92,13 +94,14 @@ Formato:
 
 ## 7. Integración
 
-`AmbientManager` debe reaccionar solo a:
+`AmbientManager` reacciona a:
 
 - `RoomChanged`;
-- `RealityChanged`;
+- `ForestDepthChanged`;
 - reset/restart;
 - Ending o cierre opcional.
 
-La Room determina el clip base y la realidad determina volumen/pitch o mezcla.
+En esta versión, la Room Forest y `ForestDepthLevel` determinan el clip. No se
+modifica por SHIFT.
 
 No crear AudioSources en cada escena. Usar una fuente reutilizable.

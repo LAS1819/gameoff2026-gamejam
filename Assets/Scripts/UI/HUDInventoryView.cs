@@ -154,6 +154,12 @@ public class HUDInventoryView
 
     private void OnSlotClicked(ClickEvent evt)
     {
+        if (UIManager.Instance != null && UIManager.Instance.IsStoryOverlayVisible())
+        {
+            evt.StopPropagation();
+            return;
+        }
+
         var slot = ResolveSlot(evt.target as VisualElement);
         var itemId = slot != null ? slot.userData as string : null;
         if (string.IsNullOrEmpty(itemId) || InventoryManager.Instance == null)
@@ -187,6 +193,11 @@ public class HUDInventoryView
 
     private void OnSlotContextClicked(ContextClickEvent evt)
     {
+        if (UIManager.Instance != null && UIManager.Instance.IsStoryOverlayVisible())
+        {
+            evt.StopPropagation();
+            return;
+        }
         InspectSlot(evt.target as VisualElement, evt);
     }
 
@@ -200,6 +211,12 @@ public class HUDInventoryView
 
     private void InspectSlot(VisualElement target, EventBase evt)
     {
+        if (UIManager.Instance != null && UIManager.Instance.IsStoryOverlayVisible())
+        {
+            evt.StopPropagation();
+            return;
+        }
+
         var slot = ResolveSlot(target);
         var itemId = slot != null ? slot.userData as string : null;
         if (string.IsNullOrEmpty(itemId) || InventoryManager.Instance == null)
@@ -226,9 +243,9 @@ public class HUDInventoryView
             {
                 id = "floppy_disk",
                 displayName = "Floppy Disk",
-                description = "A small disk hidden inside the book.",
-                descriptionInNormalReality = "A small, faded floppy disk has been tucked inside the back pages.",
-                descriptionInOtherReality = "The disk looks like it was placed there to be found later.",
+                description = "A floppy disk hidden between the Worn Book's final pages.",
+                descriptionInNormalReality = "The disk was tucked into the back pages carefully, where an ordinary reader would not look.",
+                descriptionInOtherReality = "A message is waiting on the disk. Someone placed it here to survive a memory I was avoiding.",
                 isKeyItem = true
             };
 
@@ -236,13 +253,13 @@ public class HUDInventoryView
             {
                 InventoryManager.Instance.AddItem(disk);
                 GameManager.Instance.SetFlag(GameFlagNames.FloppyDiskRecovered, true);
-                description = "You inspect the Worn Book and discover a hidden floppy disk.";
+                description = "Between the final pages, I find a floppy disk. The book was hiding more than an ordinary story.";
             }
         }
 
         if (string.IsNullOrWhiteSpace(description))
         {
-            description = $"You inspect {item.displayName}.";
+            description = $"I turn the {item.displayName} over, but find nothing new.";
         }
 
         showFeedback(description, 2f);

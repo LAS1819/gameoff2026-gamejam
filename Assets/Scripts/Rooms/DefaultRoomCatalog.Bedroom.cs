@@ -27,8 +27,8 @@ public static partial class DefaultRoomCatalog
         {
             id = "memory_03_closed_window",
             displayName = "Closed Window",
-            description = "The window is sealed from the outside.",
-            descriptionInOtherReality = "Beyond the bricks, I remember the patient shadow of my father waiting on the other side.",
+            description = "The window has been sealed from the outside.",
+            descriptionInOtherReality = "Beyond the bricks, I remember my father waiting patiently for me to open the door.",
             memoryId = GameFlagNames.Memory_03,
             interactionType = InteractionType.Examine,
             visibleInNormalReality = false,
@@ -40,7 +40,7 @@ public static partial class DefaultRoomCatalog
         {
             id = "nightstand",
             displayName = "Nightstand",
-            description = "A small nightstand with old objects on top. One of them is a flashlight.",
+            description = "A small nightstand holds a few belongings, including a practical flashlight.",
             itemId = "flashlight_tool",
             interactionType = InteractionType.Pickup,
             resultFlag = GameFlagNames.HasFlashlight,
@@ -53,7 +53,7 @@ public static partial class DefaultRoomCatalog
         {
             id = "ceiling_light",
             displayName = "Ceiling Light",
-            description = "A worn ceiling light hanging over the room.",
+            description = "A worn ceiling light hangs above the bed, almost bright enough to make the room honest.",
             interactionType = InteractionType.Use,
             visibleInNormalReality = true,
             visibleInOtherReality = true,
@@ -64,7 +64,7 @@ public static partial class DefaultRoomCatalog
         {
             id = "switch",
             displayName = "Light Switch",
-            description = "The switch that controls the room light.",
+            description = "The light switch remains in reach. It feels safer to leave it on.",
             interactionType = InteractionType.Use,
             visibleInNormalReality = true,
             visibleInOtherReality = true,
@@ -75,7 +75,7 @@ public static partial class DefaultRoomCatalog
         {
             id = "wardrobe",
             displayName = "Wardrobe",
-            description = "An old wardrobe. Something is hiding inside.",
+            description = "An old wardrobe. Its closed doors have been keeping something out of sight.",
             interactionType = InteractionType.Use,
             visibleInNormalReality = true,
             visibleInOtherReality = true,
@@ -86,7 +86,7 @@ public static partial class DefaultRoomCatalog
         {
             id = "wardrobe_monster",
             displayName = "Monster",
-            description = "A looming shape blocks the wardrobe from the darkness.",
+            description = "A shape made of refusal and shadow blocks the wardrobe.",
             interactionType = InteractionType.Examine,
             visibleInNormalReality = false,
             visibleInOtherReality = true
@@ -96,9 +96,9 @@ public static partial class DefaultRoomCatalog
         {
             id = "window",
             displayName = "Window",
-            description = "The window looks out into a sealed, impossible darkness.",
-            descriptionInNormalReality = "The window looks out into a sealed, impossible darkness. The outside is still and empty, but it feels wrong to look at it too long.",
-            descriptionInOtherReality = "The glass does not reflect the room anymore. Beyond it, the darkness is not empty: it is waiting.",
+            description = "The window looks out into a sealed and impossible darkness.",
+            descriptionInNormalReality = "Nothing moves outside. The silence feels familiar, though it should not.",
+            descriptionInOtherReality = "The glass no longer reflects the room. Something in the darkness is trying to remember me.",
             interactionType = InteractionType.Examine,
             visibleInNormalReality = true,
             visibleInOtherReality = true
@@ -108,7 +108,7 @@ public static partial class DefaultRoomCatalog
         {
             id = "bedroom_computer_tower",
             displayName = "Computer Tower",
-            description = "An old computer tower sits beneath the desk. It feels like it should still be alive.",
+            description = "An old tower waits beneath the desk. Its last task may still be unfinished.",
             interactionType = InteractionType.Use,
             visibleInNormalReality = true,
             visibleInOtherReality = true
@@ -118,9 +118,9 @@ public static partial class DefaultRoomCatalog
         {
             id = "bedroom_computer_monitor",
             displayName = "Computer Monitor",
-            description = "The monitor is dark, but it still looks faintly watchful.",
-            descriptionInNormalReality = "The monitor is dark, waiting to be powered on.",
-            descriptionInOtherReality = "The monitor feels like it's watching you, even when powered off.",
+            description = "The dark monitor retains the quiet presence of something recently used.",
+            descriptionInNormalReality = "The monitor is dark, but the machine still seems to be waiting.",
+            descriptionInOtherReality = "Even powered off, the screen seems to hold an answer I avoided reading.",
             interactionType = InteractionType.Use,
             visibleInNormalReality = true,
             visibleInOtherReality = true
@@ -130,7 +130,7 @@ public static partial class DefaultRoomCatalog
         {
             id = "flashlight_tool",
             displayName = "Flashlight",
-            description = "A practical flashlight. It feels like it should always be ready.",
+            description = "A practical flashlight, worn from use. The Basement may not forgive me if I forget it.",
             interactionType = InteractionType.Use,
             visibleInNormalReality = true,
             visibleInOtherReality = false,
@@ -143,7 +143,7 @@ public static partial class DefaultRoomCatalog
             id = "library_key",
             itemId = "library_key",
             displayName = "Library Key",
-            description = "A small key hidden in the wardrobe. It opens the library door.",
+            description = "A small key hidden where the wardrobe used to keep things safe.",
             interactionType = InteractionType.Pickup,
             visibleInNormalReality = false,
             visibleInOtherReality = true,
@@ -155,13 +155,37 @@ public static partial class DefaultRoomCatalog
         {
             id = "hallway_exit",
             displayName = "Hallway Exit",
-            description = "Leave the bedroom and return to the hallway.",
-            descriptionInNormalReality = "The bedroom door leads back to the hallway. Beyond it, the corridor is quiet and familiar.",
-            descriptionInOtherReality = "The same doorway feels wrong. The hallway beyond is not the same place it was a moment ago.",
+            description = "Leave the bedroom and return to the Hallway.",
+            descriptionInNormalReality = "The door leads back to the quiet corridor. Part of me expects someone to be waiting there.",
+            descriptionInOtherReality = "The same door opens onto a hallway that remembers a different version of this room.",
             interactionType = InteractionType.Transition,
             visibleInNormalReality = true,
             visibleInOtherReality = true,
             linkedRoomId = GameManager.HallwayRoomId
+        });
+
+        bedroom.interactables.Add(new InteractableData
+        {
+            id = "poster_1",
+            displayName = "Yellow-Haired Hero Poster",
+            description = "A childhood hero poster has survived where more important things did not.",
+            descriptionInNormalReality = "The yellow-haired hero still promises that someone stronger will arrive in time.",
+            descriptionInOtherReality = "The bright figure has faded into a memory of the child who once believed rescue was certain.",
+            interactionType = InteractionType.Examine,
+            visibleInNormalReality = true,
+            visibleInOtherReality = true
+        });
+
+        bedroom.interactables.Add(new InteractableData
+        {
+            id = "bed",
+            displayName = "Bed",
+            description = "A neatly made bed that has not offered real rest for a long time.",
+            descriptionInNormalReality = "The sheets are carefully arranged, as if someone still expects the room to be used.",
+            descriptionInOtherReality = "The bed feels cold with an absence that sleep cannot repair.",
+            interactionType = InteractionType.Examine,
+            visibleInNormalReality = true,
+            visibleInOtherReality = true
         });
     }
 }

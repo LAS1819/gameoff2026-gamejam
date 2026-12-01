@@ -71,6 +71,8 @@ public class HUDController : MonoBehaviour
     private HUDInventoryView inventoryView;
     private HUDStoryOverlayView storyView;
     private HUDMemoryDiscoveryView memoryView;
+    private HUDSettingsView settingsView;
+    private int modalInputBlockedUntilFrame = -1;
 
     private void OnEnable()
     {
@@ -116,6 +118,10 @@ public class HUDController : MonoBehaviour
         if (memoryView != null)
         {
             memoryView.Update();
+        }
+        if (settingsView != null)
+        {
+            settingsView.Update();
         }
         UpdateInteractableHover();
     }
@@ -215,7 +221,7 @@ public class HUDController : MonoBehaviour
             feedbackText.RemoveFromClassList("visible");
             return;
         }
-
+        feedbackText.BringToFront();
         feedbackText.AddToClassList("visible");
         if (feedbackRoutine != null)
         {
@@ -255,6 +261,22 @@ public class HUDController : MonoBehaviour
         }
     }
 
+    public void ShowSettings()
+    {
+        if (settingsView != null)
+        {
+            settingsView.Show();
+        }
+    }
+
+    public void HideSettings()
+    {
+        if (settingsView != null)
+        {
+            settingsView.Hide();
+        }
+    }
+
     public void ShowEndingOverlay(string title, string farewell, int memoryCount)
     {
         if (storyView != null)
@@ -273,7 +295,19 @@ public class HUDController : MonoBehaviour
 
     public bool IsStoryOverlayVisible()
     {
-        return storyView != null && storyView.IsVisible;
+        return (storyView != null && storyView.IsVisible)
+            || (memoryView != null && memoryView.IsVisible)
+            || (settingsView != null && settingsView.IsVisible);
+    }
+
+    public bool IsModalInputBlocked()
+    {
+        return IsStoryOverlayVisible() || Time.frameCount <= modalInputBlockedUntilFrame;
+    }
+
+    public void MarkModalInputConsumed()
+    {
+        modalInputBlockedUntilFrame = Time.frameCount;
     }
 
     public void SetGameplayControlsVisible(bool visible)
@@ -381,6 +415,7 @@ public class HUDController : MonoBehaviour
             memory05Concept,
             memoryDiscoveryDuration);
         storyView = new HUDStoryOverlayView(this, hudRoot);
+        settingsView = new HUDSettingsView(this, hudRoot);
 
         BindShiftButton(root);
         inventoryView.Bind();
@@ -434,6 +469,11 @@ public class HUDController : MonoBehaviour
 
     private void OnLanternButtonClicked(ClickEvent _)
     {
+        if (IsModalInputBlocked())
+        {
+            return;
+        }
+
         if (LanternController.Instance != null)
         {
             LanternController.Instance.TryToggleLantern();
@@ -499,12 +539,21 @@ public class HUDController : MonoBehaviour
         if (RealityManager.Instance != null)
         {
             var label = RealityManager.Instance.CurrentReality == RealityType.OtherSide ? "Other Side" : "Normal";
-            ShowFeedback($"Reality: {label}.", 1.25f);
+            ShowFeedback(
+                label == "Other Side"
+                    ? "The room shifts. The truth feels closer than it should."
+                    : "The familiar room returns, but it no longer feels convincing.",
+                1.25f);
         }
     }
 
     private void OnShiftButtonClicked(ClickEvent _)
     {
+        if (IsModalInputBlocked())
+        {
+            return;
+        }
+
         if (AudioManager.Instance != null)
         {
             AudioManager.Instance.PlaySFX(SFXCue.UiClick);

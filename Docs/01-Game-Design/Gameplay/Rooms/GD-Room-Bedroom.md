@@ -1,8 +1,8 @@
 # Bedroom Room Design
 
-> **Estado `0.1.1-proto`:** Bedroom está implementada: luz, armario, monstruo,
-> llave, ordenador y salida funcionan. La linterna solo aparece como indicador
-> de posesión; no tiene uso activo ni batería en esta versión.
+> **Estado `0.1.7-proto`:** Bedroom está implementada: luz, armario, monstruo,
+> llave, ordenador y salida funcionan. La Linterna se obtiene aquí y se activa
+> posteriormente en el Basement con `F` o desde el HUD.
 
 - Versión 0.1 - Diseño de Sala
 - Creado: 10/11/2026

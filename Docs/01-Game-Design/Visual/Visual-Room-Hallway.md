@@ -1,6 +1,6 @@
 # Game Off 2026 - PASILLO PRINCIPAL
 
-> **Estado `0.1.1-proto`:** los fondos y la puerta/bloqueo del Hallway están
+> **Estado `0.1.7-proto`:** los fondos y la puerta/bloqueo del Hallway están
 > integrados. Cualquier mejora visual entra solo si no altera interacción o
 > legibilidad.
 

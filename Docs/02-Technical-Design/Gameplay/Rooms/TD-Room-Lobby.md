@@ -1,12 +1,12 @@
 # Room Lobby — Technical Spec
 
-> **Estado `0.1.1-proto`:** implementado mediante `DefaultRoomCatalog.Lobby`.
-> Family Picture, Staff Key, Front Door, Hallway Entrance y reinicio están
-> integrados. No hay save persistente.
+> **Estado `0.1.7-proto`:** implementado mediante `DefaultRoomCatalog.Lobby`.
+> Family Picture, Staff Key, Front Door, Hallway Entrance, Reception Bell,
+> Scattered Newspapers y Key Cabinet están integrados. No hay save persistente.
 
-- Versión 0.1
+- Versión 0.2
 - Creado: 10/11/2026
-- Actualizado: 10/11/2026
+- Actualizado: 29/11/2026
 
 ---
 
@@ -35,6 +35,9 @@ RoomData
   - staff_key
   - front_door
   - hallway_entrance
+  - reception_bell
+  - scattered_newspapers
+  - key_cabinet
 ```
 
 ### Estado inicial
@@ -137,10 +140,13 @@ visibleInOtherReality: true
 - **Visible In Normal Reality:** `true` <- En esta Room sólo existe la Realidad Normal
 - **Visible In Other Reality:** `false`
 - **Textos:**
-  - Primer Uso: "Pulso el timbre. El sonido resuena por todo el vestíbulo."
-  - Segundo Uso: "Nadie acude..."
-  - Tercer Uso: "Hace tiempo que nadie responde al timbre."
-  - Cuarto Uso: "Todavía sigo esperando."
+  - Mundo Normal: "Hace tiempo que nadie responde al timbre."
+
+**Implementación:**
+
+- `ReceptionBell` usa `InteractableData.id = "reception_bell"`.
+- `InteractionType.Use` reutiliza la resolución existente y muestra el texto exacto sin cambiar flags ni consumir items.
+- Solo debe existir en Realidad Normal.
 
 ---
 
@@ -149,14 +155,17 @@ visibleInOtherReality: true
 - **Narrativa:** periódicos esparcidos por el vestíbulo que contienen información relevante sobre la historia.
 
 - **Id:** `scattered_newspapers`
-- **Interaction Type:** `Use`
-- **Visible In Normal Reality:** `true`
+- **Interaction Type:** `Examine`
+- **Visible In Normal Reality:** `true` <- En esta Room sólo existe la Realidad Normal
 - **Visible In Other Reality:** `false`
 - **Textos:**
-  - Primer Uso: "Se puede leer: '...continúa la búsqueda...'."
-  - Segundo Uso: "Se puede leer: '...familiares piden colaboración...'."
-  - Tercer Uso: "Se puede leer: '...los equipos de emergencia...'."
-  - Cuarto Uso: "Se puede leer: '...sin nuevas pistas...'."
+  - Mundo Normal: "Se puede leer: '...continúa la búsqueda...'."
+
+**Implementación:**
+
+- `ScatteredNewspapers` usa `InteractableData.id = "scattered_newspapers"`.
+- `InteractionType.Examine` reutiliza la resolución genérica de descripción.
+- Solo debe existir en Realidad Normal.
 
 ---
 
@@ -178,10 +187,13 @@ visibleInOtherReality: true
 - **Visible In Normal Reality:** `true`
 - **Visible In Other Reality:** `false`
 - **Textos:**
-  - Primer Examine: "Decenas de llaves colgaban aquí."
-  - Segundo Examine: "Ahora no queda ninguna."
-  - Tercer Examine: "Como si todos hubiesen abandonado el edificio a la vez."
-  - Cuarto Examine: "Sólo se puede leer una etiqueta. Pone 'Staff'."
+  - Mundo Normal: "Decenas de llaves colgaban aquí."
+
+**Implementación:**
+
+- `KeyCabinet` usa `InteractableData.id = "key_cabinet"`.
+- `InteractionType.Examine` reutiliza la resolución genérica de descripción.
+- Solo debe existir en Realidad Normal.
 
 ---
 
