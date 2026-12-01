@@ -53,10 +53,10 @@ Los PNG contienen decoracion de marco y superficie. No contienen:
 
 | Ventana | Componente actual | Clase/familia | Asset actual | Estado |
 | --- | --- | --- | --- | --- |
-| Introducción 1/2 y 2/2 | `HUDStoryOverlayView` | `story-overlay-panel-letter` | `sprite-ui-story-letter-background-v1.png` | Reemplazar arte |
-| Descubrimiento de Memoria | `HUDMemoryDiscoveryView` | `memory-discovery-panel` | `sprite-ui-memory-panel-background-v1.png` | Reemplazar arte |
-| Carta Revelación | `HUDStoryOverlayView` | `story-overlay-panel-letter` | `sprite-ui-story-letter-background-v1.png` | Reemplazar arte |
-| Resumen Final | `HUDStoryOverlayView` | ending oscuro base | `sprite-ui-story-ending-background-v1.png` | Reemplazar arte |
+| Introducción 1/2 y 2/2 | `HUDStoryOverlayView` | `story-overlay-panel-letter` | `sprite-ui-story-letter-background-v2.png` | Implementado |
+| Descubrimiento de Memoria | `HUDMemoryDiscoveryView` | `memory-discovery-panel` | `sprite-ui-memory-panel-background-v2.png` | Implementado |
+| Carta Revelación | `HUDStoryOverlayView` | `story-overlay-panel-letter` | `sprite-ui-story-letter-background-v2.png` | Implementado |
+| Resumen Final | `HUDStoryOverlayView` | ending oscuro base | `sprite-ui-story-ending-background-v2.png` | Implementado |
 | Créditos y Dedicatoria | `HUDStoryOverlayView` | `story-overlay-panel-ending-credits` | mismo ending oscuro | Reusar framing |
 
 Jerarquías actuales:
@@ -176,15 +176,8 @@ Assets/Visuals/UI/Story/
 └── sprite-ui-story-letter-background-v2.png
 ```
 
-Alternativa sin renombrado:
-
-```text
-sustituir el PNG de sprite-ui-story-letter-background-v1.png
-después de conservar una copia de respaldo
-```
-
-Recomendación para Game Jam: usar `v2` y cambiar la URL de USS una sola vez
-tras la validación visual.
+El arte activo usa `v2`. Las copias `v1` se conservan únicamente como respaldo
+durante la integración y no deben cargarse desde USS.
 
 ---
 
