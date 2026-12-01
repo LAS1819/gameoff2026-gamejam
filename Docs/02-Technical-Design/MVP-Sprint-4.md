@@ -326,7 +326,7 @@ ramas separadas sin deshacer ni reemplazar silenciosamente la entrega segura.
   - [ ] **General**
     - [x] UI Textos Feedback: hacer que los textos se rendericen sobre los elementos visuales. En estos momentos, aparecen detrás de los Modales de UI.
     - [x] SFX Monstruos: crear y añadir SFX que represente los Monstruos (Bedroom y Basement) y tengan loop continuo.
-    - [DESCARTADO] UI Modal Backgrounds: crear y añadir backgrounds para los modales de UI (ahora están con gráficos provisionales).
+    - [ ] UI Modal Backgrounds: crear y añadir backgrounds para los modales de UI (ahora están con gráficos provisionales).
     - [x] UI Modal Exclusivity: asegurar que los modales de UI bloqueen cualquier interacción con otros elementos de la Room. Desconectar colisionadores mientras el modal está activo.
     - [ ] **Música**:
       - [x] Tema 1: añadir primer tema para Lobby, Hallway, Bedroom

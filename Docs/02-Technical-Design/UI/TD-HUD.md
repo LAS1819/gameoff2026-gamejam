@@ -1,8 +1,8 @@
 # TD-HUD - HUD mínimo runtime (Sprint 2)
 
-- **Versión:** 3.6
+- **Versión:** 3.7
 - **Creado:** 2026-11-06
-- **Actualizado:** 2026-11-24
+- **Actualizado:** 2026-12-01
 - **Autor:** @LAS1819
 - **Estado:** Integrado en el HUD del prototipo; Sprint 4 amplía fuentes e inventario
 
@@ -32,7 +32,7 @@ El Bloque 1 se diseña sin cambiar el sistema base del HUD:
 - [TD-Inventory.md](TD-Inventory.md): reemplazo visual de los tres slots.
 - [TD-Item-Sprites.md](TD-Item-Sprites.md): iconos prioritarios por item.
 - [TD-Cursor.md](TD-Cursor.md): cursor personalizado y fallback del sistema.
-- [TD-Overlay-Backgrounds.md](TD-Overlay-Backgrounds.md): fondos de Memorias, Carta y Final.
+- [TD-Overlay-Backgrounds.md](TD-Overlay-Backgrounds.md): familias de fondos para Memorias, carta/intros y final/créditos.
 
 La implementación debe preservar el layout, los eventos y los estados existentes.
 
@@ -202,8 +202,8 @@ Los requisitos visuales completos están separados en
 [TD-Overlay-Backgrounds.md](TD-Overlay-Backgrounds.md):
 
 - Memorias: panel azul ceniza con detalles de archivo;
-- Carta: textura de papel sin texto pintado;
-- Resumen Final: marco oscuro con ornamento dorado.
+- Introducción y Carta: frame claro de papel/documento sin texto pintado;
+- Resumen Final, Créditos y Dedicatoria: mismo frame oscuro con ornamento dorado.
 
 Los PNG sirven como fondo. Los textos permanecen en UI Toolkit para permitir
 wrap, redimensionado y localización.
