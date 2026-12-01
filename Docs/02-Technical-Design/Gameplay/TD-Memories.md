@@ -3,7 +3,7 @@
 - **Versión:** 1.0
 - **Creado:** 2026-11-22
 - **Última actualización:** 2026-12-01
-- **Estado:** implementado en `0.1.8-proto`; release JAM final
+- **Estado:** implementado en `0.1.9-proto`; release JAM final
 
 ## 1. Objetivo
 
@@ -147,6 +147,8 @@ Si no se añade una clase propia, los datos pueden resolverse mediante un métod
 6. Si no estaba activa:
    - se activa la `Flag` correspondiente;
    - se muestra el overlay de descubrimiento;
+   - se muestra encima del overlay el texto de descripción examinada
+     correspondiente a la realidad activa;
    - se muestra por encima el texto `descriptionInNormalReality` o
      `descriptionInOtherReality` correspondiente al interactuable;
    - se refrescan el estado y los `interactuables`.

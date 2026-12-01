@@ -10,7 +10,7 @@ Definir cómo el prototipo usa `UnityEngine.PlayerPrefs` para conservar opciones
 que deben sobrevivir al cierre del juego, sin mezclar preferencias de usuario
 con el estado de progresión o las partidas.
 
-En `0.1.8-proto` se usa únicamente para:
+En `0.1.9-proto` se usa únicamente para:
 
 - volumen General;
 - volumen de Music;

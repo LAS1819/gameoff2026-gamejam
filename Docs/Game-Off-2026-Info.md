@@ -78,7 +78,7 @@ El proyecto encaja con el tema y ya dispone de un vertical slice completo:
 
 SHIFT = cambio entre dos realidades.
 
-Estado de entrega `0.1.7-proto`:
+Estado de entrega `0.1.9-proto`:
 
 1. Sistema SHIFT funcionando.
 2. Lobby, Hallway, Bedroom y Library jugables.

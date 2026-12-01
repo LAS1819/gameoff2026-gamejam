@@ -2,6 +2,35 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.9-proto] - 2026-12-01 - Reading-time, credits and cursor polish
+
+**Added:**
+
+- Added a centralized feedback-duration policy for temporary narrative text.
+- Added Memory examination copy above the Memory overlay so the interactable description remains readable.
+- Added game version and `Zig-Art Studio (c) 2026` labels to the Main Menu.
+- Added the custom cursor as the project-wide default cursor in Player Settings and build profiles.
+
+**Changed:**
+
+- Updated feedback timing to a 4.5-second base, plus 1 second per estimated additional text line, capped at 10 seconds.
+- Removed controller-specific numeric feedback durations so all interactables use the same centralized reading policy.
+- Updated the Main Menu version label to read dynamically from `Application.version`.
+- Updated cursor implementation guidance for Editor and WebGL/itch.io builds.
+
+**Fixed:**
+
+- Fixed Memory discovery losing or hiding the associated examination description.
+- Fixed 9-slice HUD stylesheet warnings by removing invalid `-unity-slice-scale` declarations.
+- Reduced runtime-specific cursor and feedback inconsistencies.
+
+**Release:**
+
+- Version 0.1.9-proto is the final post-JAM polish checkpoint.
+- Further changes should be limited to fatal or build-blocking issues.
+
+---
+
 ## [0.1.8-proto] - 2026-12-01 - Block 7 final polish and JAM release
 
 **Added:**

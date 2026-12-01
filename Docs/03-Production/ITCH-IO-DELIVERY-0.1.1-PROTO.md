@@ -1,9 +1,9 @@
-# itch.io Release Guide - `0.1.8-proto`
+# itch.io Release Guide - `0.1.9-proto`
 
 > Guía de entrega activa para Sprint 4. Probar primero en draft privado y
 > verificar copy, créditos finales, metadatos y enlaces antes de publicar.
 
-This guide prepares the itch.io page for the `0.1.8-proto` JAM release build.
+This guide prepares the itch.io page for the `0.1.9-proto` JAM release build.
 It is the public-facing source of truth for page copy, controls, credits, and
 release checklist before submission.
 
@@ -11,7 +11,7 @@ release checklist before submission.
 
 - **Title:** Silent Feel
 - **Subtitle:** A psychological point-and-click horror prototype
-- **Version:** `0.1.8-proto`
+- **Version:** `0.1.9-proto`
 - **Developer:** Zig-Art Studio
 - **Jam:** Game Off 2026
 - **Theme:** SHIFT
@@ -27,12 +27,12 @@ release checklist before submission.
 ## Files
 
 1. Upload the WebGL build as **HTML / Play in browser**.
-2. Compress the build contents, not the outer `0.1.8-proto` folder.
+2. Compress the build contents, not the outer `0.1.9-proto` folder.
 3. Make sure `index.html` is at the root of the ZIP.
 4. Upload the Windows build as a separate downloadable ZIP.
 5. Suggested filenames:
-   - `SilentFeel-0.1.8-proto-WebGL.zip`
-   - `SilentFeel-0.1.8-proto-Windows-x64.zip`
+   - `SilentFeel-0.1.9-proto-WebGL.zip`
+   - `SilentFeel-0.1.9-proto-Windows-x64.zip`
 
 ## Metadata quality gate
 
@@ -40,7 +40,7 @@ Before publishing, verify:
 
 - cover, screenshots, and trailer (if present) use current visual identity;
 - title/subtitle are consistent with `Silent Feel` branding;
-- version is exactly `0.1.8-proto`;
+- version is exactly `0.1.9-proto`;
 - no draft text (`TODO`, placeholders, or internal notes) remains visible;
 - all outbound links are active and point to official Zig-Art Studio channels.
 
@@ -68,7 +68,7 @@ The embed must remain 16:9. The game uses a 640x360 internal render resolution, 
 >
 > Explore the rooms of an abandoned sanatorium, investigate objects, solve practical puzzles, and switch between the Normal reality and the Other Side using SHIFT. Things hidden in one reality may become reachable in the other, revealing new routes and fragments of a disturbing personal history.
 >
-> Version `0.1.8-proto` starts at the Main Menu and contains the complete playable route through the Lobby, Hallway, Bedroom, Library, Basement, Forest, Revelation Letter, and ending.
+> Version `0.1.9-proto` starts at the Main Menu and contains the complete playable route through the Lobby, Hallway, Bedroom, Library, Basement, Forest, Revelation Letter, and ending.
 >
 > Recover optional Memories to change the outcome. Finding 0-2 Memories leads to the Bad Ending, 3-4 to the Neutral Ending, and all 5 to the True Ending.
 
@@ -184,7 +184,7 @@ Replace the GitHub URL only if the repository is moved or renamed.
   </p>
 
   <p>
-    <strong>Version 0.1.8-proto</strong> starts at the Main Menu and includes:
+    <strong>Version 0.1.9-proto</strong> starts at the Main Menu and includes:
   </p>
   <p>
     <strong>Lobby → Hallway → Bedroom / Library → Basement → Forest</strong><br>
@@ -340,7 +340,7 @@ Avoid describing scene-specific revelations or the truth behind the mystery befo
 - [ ] Browser cache tested in private/incognito mode
 - [ ] External links verified (GitHub, itch.io, Discord, Telegram, LinkedIn, Facebook, YouTube, Unity Play)
 - [ ] Windows x64 ZIP downloads and launches
-- [ ] Version `0.1.8-proto` is visible
+- [ ] Version `0.1.9-proto` is visible
 - [ ] Controls are readable on the page
 - [ ] Content notice is visible
 - [ ] Genres and tags are configured

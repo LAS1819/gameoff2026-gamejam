@@ -1,9 +1,9 @@
 # MVP Specification - Start here
 
-- Version: 0.1.7-proto
-- Status: Complete playable prototype for test builds
+- Version: 0.1.9-proto
+- Status: Complete playable JAM release
 - Sprint: 4 - final polish, validation, and delivery
-- Last updated: 2026-11-28
+- Last updated: 2026-12-01
 - Primary scene: `Assets/Scenes/Main.unity`
 
 ## Prototype objective

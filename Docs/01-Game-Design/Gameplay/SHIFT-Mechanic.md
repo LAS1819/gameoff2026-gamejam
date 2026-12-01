@@ -1,6 +1,6 @@
 # Game Off 2026 - SHIFT MECHANIC
 
-> **Estado `0.1.7-proto`:** SHIFT está implementado con Input System, botón HUD
+> **Estado `0.1.9-proto`:** SHIFT está implementado con Input System, botón HUD
 > y gating en Hallway, Bedroom, Library y Basement. Lobby y Forest no permiten
 > el cambio. No existe coste temporal asociado.
 

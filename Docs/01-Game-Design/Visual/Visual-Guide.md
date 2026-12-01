@@ -1,6 +1,6 @@
 # Game Off 2026 - GUÍA VISUAL
 
-> **Estado `0.1.7-proto`:** guía estética vigente. Los elementos no producidos o
+> **Estado `0.1.9-proto`:** guía estética vigente. Los elementos no producidos o
 > descritos como futuros son opcionales y no deben ampliar el alcance de Sprint 4.
 
 - Versión 0.2 - Dirección Artística y Escala

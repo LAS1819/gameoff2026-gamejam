@@ -111,7 +111,7 @@ Al clicar la puerta:
 
 ## 4. Settings
 
-En `0.1.7-proto`, `Settings` no introduce un sistema global nuevo.
+En `0.1.9-proto`, `Settings` abre un modal retro de audio con volumen persistente.
 
 Comportamiento MVP:
 

@@ -1,6 +1,6 @@
 # TD-HUD - HUD mínimo runtime (Sprint 2)
 
-- **Versión:** 3.8
+- **Versión:** 3.9
 - **Creado:** 2026-11-06
 - **Actualizado:** 2026-12-01
 - **Autor:** @LAS1819
@@ -8,7 +8,7 @@
 
 ## Objetivo
 
-Mantener el HUD mínimo, estable y usable de `0.1.8-proto` sin crear una
+Mantener el HUD mínimo, estable y usable de `0.1.9-proto` sin crear una
 segunda arquitectura de UI.
 
 Incluye:

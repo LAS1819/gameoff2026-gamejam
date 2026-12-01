@@ -1,6 +1,6 @@
 # Game Off 2026 - PUZZLE FLOW
 
-- Versión 0.5 - Ruta implementada en `0.1.7-proto`
+- Versión 0.5 - Ruta implementada en `0.1.9-proto`
 - Creado: 03/11/2026
 - Actualizado: 30/11/2026
 

@@ -1,10 +1,10 @@
 # TD-Cursor - Cursor personalizado runtime
 
-- **Versión:** 1.0
+- **Versión:** 1.1
 - **Creado:** 2026-11-24
-- **Actualizado:** 2026-11-24
+- **Actualizado:** 2026-12-01
 - **Autor:** @LAS1819
-- **Estado:** Implementado para el MVP; sin estados contextuales
+- **Estado:** Implementado para el MVP y configurado en Player Settings
 
 ---
 
@@ -22,6 +22,10 @@ interacción. El mismo sprite se usa sobre rooms, UI y interactables.
 
 Unity 6.6 acepta cursores personalizados en runtime con la API moderna
 `UnityEngine.Cursor.SetCursor(...)`.
+
+Además, el cursor se configura como `Default Cursor` en Player Settings. Esta
+configuración proporciona el fallback global utilizado por builds WebGL,
+Windows y Editor cuando el HUD aún no ha aplicado su propio cursor.
 
 No se usa:
 
@@ -142,6 +146,14 @@ Ejemplo de configuración serializada:
 ```text
 customCursorTexture = sprite-ui-cursor-default-v1.png
 customCursorHotspot = (2,1)
+```
+
+Configuración global equivalente en `ProjectSettings.asset`:
+
+```text
+defaultCursor = sprite-ui-cursor-default-v1.png
+cursorHotspot = (2,1)
+bundleVersion = 0.1.9-proto
 ```
 
 ---

@@ -1,6 +1,6 @@
 # GD Room - Library Design
 
-> **Estado `0.1.7-proto`:** estantería, Worn Book, Floppy Disk, panel y acceso
+> **Estado `0.1.9-proto`:** estantería, Worn Book, Floppy Disk, panel y acceso
 > al Basement están integrados. Elementos extra quedan como dirección visual.
 
 - Versión 0.1

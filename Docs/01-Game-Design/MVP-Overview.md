@@ -1,8 +1,8 @@
-# Game Off 2026 - Prototype 0.1.7
+# Game Off 2026 - JAM Release 0.1.9
 
-- Version: 0.1.7-proto
-- Updated: 2026-11-30
-- Status: complete playable vertical slice
+- Version: 0.1.9-proto
+- Updated: 2026-12-01
+- Status: complete playable JAM release
 - Current sprint: 4 - final polish, QA, and delivery
 
 ## Objective

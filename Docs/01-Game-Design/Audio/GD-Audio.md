@@ -1,6 +1,6 @@
 # Audio Design
 
-> **Estado `0.1.7-proto`:** existe una pista musical principal, el mixer
+> **Estado `0.1.9-proto`:** existe una pista musical principal, el mixer
 > completo y SFX base implementados para UI, navegación, inventario y eventos.
 
 - **Versión del documento:** 0.5

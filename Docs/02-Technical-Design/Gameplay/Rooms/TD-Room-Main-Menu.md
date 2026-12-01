@@ -209,7 +209,7 @@ studio-copyright-label
 
 No escribir el número de versión dentro del `SpriteRenderer` del título ni
 duplicarlo en el sprite de fondo. `Application.version` toma el valor definido
-en `Player Settings > Version/bundleVersion`, actualmente `0.1.8-proto`.
+en `Player Settings > Version/bundleVersion`, actualmente `0.1.9-proto`.
 
 Comportamiento esperado:
 
@@ -228,7 +228,7 @@ Main Menu 640 x 360
 
 top:
   título gráfico
-  v0.1.8-proto
+  v0.1.9-proto
 
 center:
   START
