@@ -1,7 +1,8 @@
 # GD Room - Forest Design
 
-> **Estado `0.1.7-proto`:** Forest, profundidades 1-6, carta, tres finales y
-> restart están implementados. Es la ruta terminal; no vuelve al Basement.
+> **Estado `0.1.8-proto`:** Forest, profundidades 1-6, carta, tres finales,
+> créditos/dedicatoria y proyecto/comunidad están implementados. Es la ruta
+> terminal; no vuelve al Basement.
 
 - **Versión 0.1**
 - **Creado:** 19/11/2026

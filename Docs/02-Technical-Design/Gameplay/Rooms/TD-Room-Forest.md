@@ -1,8 +1,7 @@
 # Room Forest - Technical Spec
 
-> **Estado `0.1.7-proto`:** profundidad 1-6, sala final, carta, finales, luces
-> progresivas y
-> restart están implementados. Credits separado sigue siendo opcional.
+> **Estado `0.1.8-proto`:** profundidad 1-6, sala final, carta, finales,
+> créditos/dedicatoria y proyecto/comunidad están implementados.
 
 - Version 0.7
 - Created: 20/11/2026

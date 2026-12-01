@@ -1,6 +1,6 @@
 # TD - Interactables
 
-> **Estado `0.1.7-proto`:** contrato implementado. Clic izquierdo resuelve
+> **Estado `0.1.8-proto`:** contrato implementado. Clic izquierdo resuelve
 > acciones; clic derecho solo examina. La progresión usa flags y validación de
 > item / realidad antes de aplicar resultados.
 

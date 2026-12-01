@@ -83,7 +83,7 @@ Use `03-Production/` for:
 
 ## Document status policy
 
-- Current documents describe the behavior of `0.1.7-proto`.
+- Current documents describe the behavior of `0.1.8-proto`.
 - Sprint documents are implementation records. Their old version numbers belong to the milestone in which the work was delivered.
 - Deferred items are explicit; they must not be mistaken for unfinished blockers.
 - New design should update the existing relevant document before creating another one.
@@ -104,7 +104,7 @@ Split only when one of these conditions appears:
 2. Navigation becomes slower than adding value (hard to find sections quickly).
 3. Repeated edits frequently touch unrelated sections and generate merge conflicts.
 
-Current recommendation for `0.1.7-proto`: keep these documents unified and
+Current recommendation for `0.1.8-proto`: keep these documents unified and
 prefer targeted cleanup/editing over aggressive splitting right before delivery.
 
 When Sprint 4 closes, first split candidate is `TD-Inventory.md` into:

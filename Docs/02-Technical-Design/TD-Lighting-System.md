@@ -2,7 +2,7 @@
 
 - Version: 1.1
 - Created: 2026-11-27
-- Status: Implemented for `0.1.7-proto`; cursor-follow light deferred
+- Status: Implemented for `0.1.8-proto`; cursor-follow light deferred
 - Scope: `Main.unity`, room catalog, HUD, Forest depth and Basement interactables
 
 ---

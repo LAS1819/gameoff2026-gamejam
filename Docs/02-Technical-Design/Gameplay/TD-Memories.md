@@ -2,8 +2,8 @@
 
 - **Versión:** 1.0
 - **Creado:** 2026-11-22
-- **Última actualización:** 2026-11-30
-- **Estado:** implementado en `0.1.7-proto`; validación de build pendiente
+- **Última actualización:** 2026-12-01
+- **Estado:** implementado en `0.1.8-proto`; release JAM final
 
 ## 1. Objetivo
 

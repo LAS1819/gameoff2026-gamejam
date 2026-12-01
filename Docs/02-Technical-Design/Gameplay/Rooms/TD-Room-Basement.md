@@ -1,6 +1,6 @@
 # Room Basement — Technical Spec
 
-> **Estado `0.1.7-proto`:** el flujo, el puzzle base y la linterna activa están
+> **Estado `0.1.8-proto`:** el flujo, el puzzle base y la linterna activa están
 > implementados. La especificación completa está
 > en [TD-Lighting-System.md](../../TD-Lighting-System.md).
 

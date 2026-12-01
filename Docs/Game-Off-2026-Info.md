@@ -78,7 +78,7 @@ El proyecto encaja con el tema y ya dispone de un vertical slice completo:
 
 SHIFT = cambio entre dos realidades.
 
-Estado de entrega `0.1.7-proto`:
+Estado de entrega `0.1.8-proto`:
 
 1. Sistema SHIFT funcionando.
 2. Lobby, Hallway, Bedroom y Library jugables.
@@ -87,7 +87,8 @@ Estado de entrega `0.1.7-proto`:
 5. Carta, finales y reinicio funcional.
 6. Loop completo con Restart al Main Menu.
 7. Cinco Memories opcionales integradas en la progresión.
-8. Candidata preparada para validación de builds WebGL y Windows.
+8. Settings de audio, finales ampliados y documentación pública integrados.
+9. Versión final JAM lista salvo fallos críticos detectados en builds WebGL y Windows.
 
 Sprint final activo:
 

@@ -1,6 +1,6 @@
 # Game Off 2026 - HABITACIÓN / LIBRARY
 
-> **Estado `0.1.7-proto`:** referencia visual de Library. Los props y
+> **Estado `0.1.8-proto`:** referencia visual de Library. Los props y
 > decoraciones marcados como pendientes son opcionales frente a la progresión
 > ya implementada.
 

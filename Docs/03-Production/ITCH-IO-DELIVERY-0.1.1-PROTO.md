@@ -82,6 +82,7 @@ Left Click  - Interact, use an item, collect, or change rooms
 Right Click - Examine
 SHIFT / HUD - Switch reality in supported rooms
 F / Lantern - Turn the flashlight on or off in the Basement
+Settings    - General, Music, SFX and Ambience volume controls
 Escape      - Close or advance narrative interfaces
 Enter       - Close or advance narrative interfaces
 Space       - Close or advance narrative interfaces
@@ -97,6 +98,8 @@ Restart     - Reset progress and return to the Main Menu
 - A complete revelation, ending evaluation, and restart loop
 - Three endings based on the number of Memories recovered
 - Runtime HUD, inventory, story overlays, and Memory presentation
+- Persistent audio Settings for General, Music, SFX and Ambience
+- Expanded Credits, Dedication and Project/Community ending pages
 
 ### Technology
 
@@ -129,7 +132,7 @@ before the final build and itch.io submission.
 ### QA publish policy
 
 - Keep page **Draft** until all checklist items pass.
-- Run one full end-to-end session from browser embed (Main Menu -> Ending -> Restart).
+- Run one full end-to-end session from browser embed (Main Menu -> Ending -> Credits/Dedication -> Project/Community -> Restart).
 - Validate in at least one Chromium-based browser and one Firefox-based browser.
 - Re-open the page in private/incognito mode to avoid cache-based false positives.
 
@@ -188,7 +191,8 @@ Replace the GitHub URL only if the repository is moved or renamed.
   </p>
   <p>
     <strong>Lobby → Hallway → Bedroom / Library → Basement → Forest</strong><br>
-    <strong>Revelation Letter → Ending → Restart</strong>
+    <strong>Revelation Letter → Ending → Credits/Dedication</strong><br>
+    <strong>Project/Community → Restart</strong>
   </p>
 
   <hr>
@@ -211,6 +215,10 @@ Replace the GitHub URL only if the repository is moved or renamed.
       <tr>
         <td><strong>F / Lantern Button</strong></td>
         <td>Turn the flashlight on or off in the Basement</td>
+      </tr>
+      <tr>
+        <td><strong>Main Menu Settings</strong></td>
+        <td>Adjust General, Music, SFX and Ambience volume</td>
       </tr>
       <tr>
         <td><strong>Escape / Enter / Space</strong></td>
@@ -244,6 +252,8 @@ Replace the GitHub URL only if the repository is moved or renamed.
     <li>Connected rooms, inventory objects, flags, and puzzle progression</li>
     <li>Five optional Memories with meaningful ending consequences</li>
     <li>A complete revelation, ending evaluation, and clean restart loop</li>
+    <li>Retro Main Menu Settings with persistent audio volume controls</li>
+    <li>Credits, dedication, project and community presentation pages</li>
     <li>Lantern-gated exploration through the dark Basement</li>
     <li>Global and local 2D lighting, retro cursor, and a centralized HUD</li>
   </ul>
@@ -348,7 +358,7 @@ Avoid describing scene-specific revelations or the truth behind the mystery befo
 - [ ] Zig-Art Studio community and Unity Play links are present
 - [ ] QA Testers Karq and Barbsky are credited
 - [ ] Special dedication to the father is present
-- [ ] Lobby through Ending and Restart flow works from itch.io
+- [ ] Lobby through Ending, Credits, Community and Restart flow works from itch.io
 
 ## Related guides
 

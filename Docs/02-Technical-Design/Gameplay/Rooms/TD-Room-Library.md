@@ -1,6 +1,6 @@
 # Room Library — Technical Spec
 
-> **Estado `0.1.7-proto`:** Worn Book, Floppy Disk, estantería secreta, Code
+> **Estado `0.1.8-proto`:** Worn Book, Floppy Disk, estantería secreta, Code
 > Panel y Basement están integrados. Este documento ya no describe placeholders.
 
 - Versión 0.4
