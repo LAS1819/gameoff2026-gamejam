@@ -10,7 +10,9 @@
 
 `0.1.8-proto` is the complete playable point-and-click horror JAM release created for Game Off 2026.
 
-The player explores a liminal building by switching between the Normal reality and the Other Side, recovering memories, and following the truth behind a father's disappearance. The current prototype includes the full route from the Lobby to the Forest, revelation letter, ending evaluation, and restart loop.
+The player explores a liminal building created from personal memory, switching between the Normal reality and the Other Side, recovering memories, and following the truth behind a father's disappearance. The building has no fixed real-world identity and may feel at times like a hotel, a residence, a hospital or a place that has never existed. The current prototype includes the full route from the Lobby to the Forest, revelation letter, ending evaluation, and restart loop.
+
+The protagonist begins a final journey through memory and liminal reality for one last chance to face the truth, find his father and complete the farewell that remained unfinished.
 
 ## Table of contents
 

@@ -23,6 +23,11 @@ El jugador deberá alternar entre ambas realidades utilizando la habilidad SHIFT
 
 La experiencia está diseñada específicamente para la Game Off 2026 y gira en torno a la interpretación del tema "SHIFT" como un cambio entre diferentes planos de existencia.
 
+El protagonista ya ha muerto al comenzar la historia. Su viaje no es una búsqueda
+de supervivencia, sino una última oportunidad de atravesar sus recuerdos,
+aceptar la verdad y reencontrarse con su padre antes de continuar hacia el más
+allá.
+
 ### Características principales
 
 - Género: Aventura gráfica point & click de terror psicológico.

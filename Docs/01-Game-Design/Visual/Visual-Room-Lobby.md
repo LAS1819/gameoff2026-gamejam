@@ -43,7 +43,7 @@ El jugador debe comprender inmediatamente:
 
 ### Encuadre
 
-La cámara muestra el vestíbulo principal del antiguo sanatorio desde una posición ligeramente elevada y frontal.
+La cámara muestra el vestíbulo principal del edificio liminal desde una posición ligeramente elevada y frontal. Su diseño puede recordar a recepción hotelera, residencial o hospitalaria sin identificarlo como ninguna de ellas.
 
 Distribución aproximada:
 
@@ -69,13 +69,13 @@ La puerta interior debe destacar visualmente porque constituye el objetivo princ
 
 ## 3. Historia ambiental
 
-El vestíbulo debe sugerir que el sanatorio lleva muchos años abandonado.
+El vestíbulo debe sugerir que el edificio lleva mucho tiempo fuera de toda realidad convencional.
 
 Elementos recomendados:
 
 - Mostrador de recepción deteriorado.
 - Archivadores antiguos.
-- Carteles médicos desgastados.
+- Carteles y señales ambiguas, sin especificar su función original.
 - Baldosas rotas.
 - Banco de espera.
 - Reloj de pared detenido.
@@ -95,7 +95,7 @@ Colores dominantes:
 
 - Marrón oscuro.
 - Gris envejecido.
-- Verde hospital apagado.
+- Verde apagado, grisáceo o ceniza.
 - Amarillo sucio.
 
 Sensación:
@@ -166,7 +166,7 @@ Tipo:
 Propósito:
 
 - Proporcionar información ambiental.
-- Introducir la narrativa del sanatorio.
+- Introducir la narrativa del edificio liminal.
 
 ---
 
@@ -265,4 +265,4 @@ El Vestíbulo sigue siendo una zona relativamente segura.
 
 ## Concepto Visual
 
-Vestíbulo de un antiguo sanatorio abandonado, pixel art HD, cámara fija frontal, recepción deteriorada, puerta interior bloqueada al fondo, banco de espera, fotografías antiguas, iluminación tenue, tonos marrones, verdes apagados y grises envejecidos, atmósfera melancólica y misteriosa, aventura gráfica de terror psicológico de los años 90 reinterpretada con presentación moderna, composición clara para objetos interactivos, resolución base 640x360.
+Vestíbulo de un edificio liminal abandonado, pixel art HD, cámara fija frontal, recepción deteriorada, puerta interior bloqueada al fondo, banco de espera, fotografías antiguas, iluminación tenue, tonos marrones, verdes apagados y grises envejecidos, mezcla ambigua de hotel, residencia y hospital sin identificar ninguna función concreta, atmósfera melancólica y misteriosa, aventura gráfica de terror psicológico de los años 90 reinterpretada con presentación moderna, composición clara para objetos interactivos, resolución base 640x360.

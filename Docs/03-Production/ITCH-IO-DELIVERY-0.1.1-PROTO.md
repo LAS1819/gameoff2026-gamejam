@@ -60,13 +60,13 @@ The embed must remain 16:9. The game uses a 640x360 internal render resolution, 
 
 ### Short description
 
-> **Silent Feel** is a psychological horror point-and-click adventure created for Game Off 2026. Explore a liminal building, switch between two realities, uncover hidden memories, and discover what happened to your father.
+> **Silent Feel** is a psychological horror point-and-click adventure created for Game Off 2026. A lost protagonist explores a liminal building, switches between two realities and searches for one final chance to find his father and say goodbye.
 
 ### Full description
 
 > A silent building. Two overlapping realities. Five memories someone tried to erase.
 >
-> Explore the rooms of an abandoned sanatorium, investigate objects, solve practical puzzles, and switch between the Normal reality and the Other Side using SHIFT. Things hidden in one reality may become reachable in the other, revealing new routes and fragments of a disturbing personal history.
+> Explore a liminal building that resists a clear identity, investigate objects, solve practical puzzles, and switch between the Normal reality and the Other Side using SHIFT. The structure feels familiar but impossible, combining traces of places the protagonist remembers. Hidden things become reachable in the Other Side, revealing fragments of a disturbing personal history.
 >
 > Version `0.1.8-proto` starts at the Main Menu and contains the complete playable route through the Lobby, Hallway, Bedroom, Library, Basement, Forest, Revelation Letter, and ending.
 >
@@ -176,8 +176,9 @@ Replace the GitHub URL only if the repository is moved or renamed.
 
   <h2>🌫️ The Story</h2>
   <p>
-    Explore an abandoned sanatorium and investigate rooms where objects, memories and
-    realities do not agree. Switch between the <strong>Normal reality</strong> and the
+    Explore a liminal building that refuses to reveal whether it is a hotel, a residence,
+    a hospital or something created by memory. Investigate rooms where objects,
+    memories and realities do not agree. Switch between the <strong>Normal reality</strong> and the
     <strong>Other Side</strong> using <strong>SHIFT</strong> to uncover hidden routes and
     fragments of a disturbing personal history.
   </p>

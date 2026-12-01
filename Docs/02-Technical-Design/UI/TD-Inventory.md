@@ -602,7 +602,9 @@ Los slots representan pequeños compartimentos físicos integrados en la placa p
 - objetos importantes retenidos temporalmente por el protagonista;
 - pruebas relacionadas con la verdad que intenta reconstruirse durante la aventura.
 
-Visualmente deben parecer una extensión natural de la placa del sanatorio.
+Visualmente deben parecer una extensión natural de la placa construida por el
+edificio liminal. Su identidad exacta no debe sugerir un tipo específico de
+hospital, hotel o residencia.
 
 ### Geometría compartida
 
@@ -765,7 +767,7 @@ La luz de una linterna iluminando una evidencia encontrada.
 - **marrones apagados;**
 - **grises;**
 - **amarillos envejecidos;**
-- **decadencia hospitalaria.**
+- **decadencia arquitectónica del edificio liminal.**
 **Reglas de producción**
 **Mantener**
 
@@ -806,7 +808,7 @@ SELECTED
 
 La filosofía es muy simple:
 
-El panel completo es una placa del sanatorio.
+El panel completo es una placa construida por la memoria del edificio liminal.
 
 Los slots son compartimentos de expediente.
 

@@ -13,7 +13,7 @@
 
 ## 1. Qué representa esta Room
 
-El Lobby es la primera habitación del jugador y funciona como punto de entrada al sanatorio. Es una zona de transición entre el mundo exterior y la historia del juego: el edificio ya no está vivo, pero aún conserva la estructura de un lugar que alguna vez fue hospitalario y funcional.
+El Lobby es la primera habitación del jugador y funciona como punto de entrada al edificio liminal. Puede evocar un vestíbulo de hotel, un acceso de residencia, una recepción hospitalaria o una combinación de lugares que el protagonista conoce. No existe una identidad real fija: el entorno pertenece a su memoria y a su estado de tránsito hacia el más allá.
 
 Desde la perspectiva narrativa, esta Room representa la última frontera antes de que la verdad entre en la cabeza del protagonista. Es el espacio donde la ausencia todavía puede parecer soportable, donde la mentira puede sostenerse sin ser cuestionada. Todo parece normal, pero la sensación de abandono y el recuerdo del padre ya están presentes como un peso silencioso.
 
@@ -28,7 +28,7 @@ No es un espacio hostil todavía, sino un punto de calma antes de que el edifici
 
 ## 2. Qué ocurre en esta Room
 
-El jugador llega al vestíbulo del sanatorio y toma conciencia de que no está solo ni en un sitio completamente normal. El entorno sugiere rutina rota: mostrador de recepción, muebles viejos, documentos, señales hospitalarias y una sensación general de decadencia.
+El jugador llega al vestíbulo liminal y toma conciencia de que no está solo ni en un sitio completamente normal. El entorno sugiere rutina rota: mostrador de recepción, muebles viejos, documentos, señales ambiguas y una sensación general de decadencia.
 
 La primera gran intención del espacio es clara:
 
@@ -64,7 +64,7 @@ El Lobby funciona como la antesala de la negación. El personaje llega buscando 
 ### Recepción / mostrador
 
 - Es el elemento más representativo del espacio.
-- Sugiere un lugar de control, autoridad y vida hospitalaria.
+- Sugiere un lugar de control y recepción cuya función exacta nunca queda confirmada.
 - Aunque no tiene una función mecánica compleja, ayuda a construir la historia ambiental.
 
 ### Llave del Personal (Staff Key)
@@ -101,7 +101,7 @@ Aunque no siempre se convierten en objetos del inventario, el Lobby ofrece seña
 
 - fotografías antiguas;
 - documentos y registros;
-- marcas del uso cotidiano del sanatorio;
+- marcas del uso cotidiano del edificio liminal;
 - huellas de un lugar que alguna vez estuvo activo.
 
 Estas pistas no resuelven un puzle concreto, pero preparan la historia y aumentan la sensación de misterio.
@@ -120,4 +120,4 @@ Estas pistas no resuelven un puzle concreto, pero preparan la historia y aumenta
 
 ## 7. Resumen corto
 
-El Lobby es la puerta de entrada a la historia del sanatorio: un espacio de transición entre la normalidad y la inquietud. Aquí se establece la primera misión clara, se introduce el primer objeto útil y se prepara el paso hacia una zona más hostile y más consciente de la distorsión del edificio.
+El Lobby es la puerta de entrada a la historia del edificio liminal: un espacio de transición entre la normalidad y la inquietud. Aquí se establece la primera misión clara, se introduce el primer objeto útil y se prepara el paso hacia una zona más hostil y más consciente de la distorsión del edificio.

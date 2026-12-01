@@ -70,7 +70,7 @@ La composición debe ser clara: el pasillo debe sentirse estrecho y opresivo, co
 
 ## 3. Historia ambiental
 
-El pasillo principal del sanatorio debe sugerir un lugar que fue vital en su funcionamiento, pero que el paso del tiempo y lo ocurrido lo han convertido en un lugar inestable.
+El pasillo principal del edificio liminal debe sugerir un lugar que fue vital en su funcionamiento, pero que el paso del tiempo y lo ocurrido lo han convertido en un lugar inestable. No debe asignársele una función real inequívoca.
 
 Elementos recomendados:
 
