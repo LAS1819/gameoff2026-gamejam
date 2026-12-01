@@ -1,14 +1,14 @@
 # TD-HUD - HUD mínimo runtime (Sprint 2)
 
-- **Versión:** 3.7
+- **Versión:** 3.8
 - **Creado:** 2026-11-06
 - **Actualizado:** 2026-12-01
 - **Autor:** @LAS1819
-- **Estado:** Integrado en el HUD del prototipo; Sprint 4 amplía fuentes e inventario
+- **Estado:** Integrada; feedback con duración central y dismiss mediante clic
 
 ## Objetivo
 
-Mantener el HUD mínimo, estable y usable de `0.1.7-proto` sin crear una
+Mantener el HUD mínimo, estable y usable de `0.1.8-proto` sin crear una
 segunda arquitectura de UI.
 
 Incluye:
@@ -113,10 +113,65 @@ quedan limitados al viewport y tienen fallback por teclado y pointer.
 ### Feedback
 
 - `UIManager.ShowFeedback(...)` delega en `HUDController`.
-- Mensajes temporales con auto-hide.
+- Mensajes temporales con auto-hide centralizado.
 - El texto de feedback usa un fondo semitransparente oscuro para mantener
   contraste sobre fondos claros.
 - `InteractionManager` envía feedback en pickup/use/examine y errores de gating.
+
+#### Duración centralizada
+
+Los mensajes deben tener una duración calculada por longitud, no multiplicar
+valores manuales como `1.4f`, `1.8f`, `2.2f` o `2.6f` en los sistemas.
+
+Regla recomendada:
+
+```text
+duración base = 4.5 s
+líneas estimadas = ceil(cada línea / 68 caracteres)
+duración = duración base + ((líneas estimadas - 1) * 1.0 s)
+límite máximo = 10.0 s
+```
+
+Ejemplos orientativos:
+
+| Tipo de mensaje | Duración objetivo |
+| --- | --- |
+| 1 línea, 1-68 caracteres | 4.5 s |
+| 2 líneas, 69-136 caracteres | 5.5 s |
+| 3 líneas, 137-204 caracteres | 6.5 s |
+| 4 líneas o más | 7.5-10.0 s |
+
+Implementación aplicada:
+
+1. `FeedbackDurationPolicy.Resolve(string message)` resuelve centralmente
+   usando la longitud real y los saltos de línea.
+2. `HUDController.ShowFeedback(...)` usa la política para todos los mensajes.
+3. `UIManager.HideFeedback()`/`HUDController.HideFeedback()` ocultan inmediatamente.
+4. Ningún caller de gameplay pasa una duración numérica.
+5. Mantener el reinicio de la coroutine al mostrar otro mensaje para que el
+   último reemplazo no herede el temporizador del anterior.
+
+La longitud se cuenta después de `Trim()` y no se puede usar `Random` o
+escape secuencias como criterio de lectura. El límite máximo evita que cualquier
+texto de catálogo pueda bloquear información por demasiado tiempo.
+
+Casos excepcionales que sí pueden usar override:
+
+- código del ordenador que debe permanecer hasta confirmar que el jugador pudo
+  leerlo;
+- revelaciones narrativas críticas;
+- mensajes que se eliminan manualmente.
+
+No crear una tabla de duración por Room ni por interacción. La política central
+debe cubrir toda la UI y solo permitir overrides breves y documentados.
+
+#### Validación requerida
+
+- probar mensajes cortos, medianos y largos en `640 x 360`;
+- comprobar que dos mensajes consecutivos reinician correctamente el temporizador;
+- comprobar que un overlay/modal oculta el feedback sin dejar una coroutine activa;
+- comprobar que un mensaje largo no sigue visible después de navegar de Room;
+- no mostrar texto fuera del frame ni aumentar el feedback más allá de `10.0 s`.
 
 ### Memorias
 

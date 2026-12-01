@@ -33,7 +33,7 @@ public class BedroomComputerController : MonoBehaviour
             ? "The tower clicks awake. The monitor hums as if it remembers what it was left to say."
             : "The tower powers down. The monitor keeps a faint memory of light before going dark.";
 
-        ShowFeedback(message, 1.4f);
+        ShowFeedback(message);
     }
 
     public bool TryInsertFloppyDisk()
@@ -46,7 +46,7 @@ public class BedroomComputerController : MonoBehaviour
 
         if (!IsPowered)
         {
-            ShowFeedback("The disk needs the machine awake before I can insert it.", 1.6f);
+            ShowFeedback("The disk needs the machine awake before I can insert it.");
             if (!string.IsNullOrEmpty(inventory.SelectedItemId))
             {
                 inventory.DeselectSelectedItem();
@@ -57,13 +57,13 @@ public class BedroomComputerController : MonoBehaviour
 
         if (!inventory.HasItem(FloppyDiskItemId))
         {
-            ShowFeedback("The drive is empty, but I still do not have the disk it needs.", 1.6f);
+            ShowFeedback("The drive is empty, but I still do not have the disk it needs.");
             return false;
         }
 
         if (!string.Equals(inventory.SelectedItemId, FloppyDiskItemId, StringComparison.OrdinalIgnoreCase))
         {
-            ShowFeedback("I need to select the floppy disk before the drive can read it.", 1.6f);
+            ShowFeedback("I need to select the floppy disk before the drive can read it.");
             return false;
         }
 
@@ -71,7 +71,7 @@ public class BedroomComputerController : MonoBehaviour
         SetDiskInserted(true);
         AwardBasementCode();
 
-        ShowFeedback("The disk settles into the drive. The screen wakes and a Basement code appears.", 2.2f);
+        ShowFeedback("The disk settles into the drive. The screen wakes and a Basement code appears.");
         return true;
     }
 
@@ -79,20 +79,20 @@ public class BedroomComputerController : MonoBehaviour
     {
         if (!IsPowered)
         {
-            ShowFeedback("The monitor is dark. The tower needs power first.", 1.6f);
+            ShowFeedback("The monitor is dark. The tower needs power first.");
             return true;
         }
 
         if (!HasFloppyInserted)
         {
-            ShowFeedback("The screen waits for the disk as patiently as an unfinished message.", 1.6f);
+            ShowFeedback("The screen waits for the disk as patiently as an unfinished message.");
             return true;
         }
 
         var codeText = "Basement access code: 1958";
         AwardBasementCode();
 
-        ShowFeedback($"The monitor holds a message for me: {codeText}.", 2.6f);
+        ShowFeedback($"The monitor holds a message for me: {codeText}.");
         return true;
     }
 
@@ -159,12 +159,12 @@ public class BedroomComputerController : MonoBehaviour
         }
     }
 
-    private static void ShowFeedback(string message, float duration)
+    private static void ShowFeedback(string message)
     {
         var uiManager = UIManager.Instance;
         if (uiManager != null)
         {
-            uiManager.ShowFeedback(message, duration);
+            uiManager.ShowFeedback(message);
         }
     }
 }

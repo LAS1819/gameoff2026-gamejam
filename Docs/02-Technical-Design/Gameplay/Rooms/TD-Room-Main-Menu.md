@@ -1,8 +1,8 @@
 # Room Main Menu — Technical Spec
 
-- **Versión:** 1.0
+- **Versión:** 1.1
 - **Creado:** 2026-11-25
-- **Estado:** Integrado en el flujo de RoomData
+- **Estado:** Integrado en el flujo de RoomData; documentación preparada para versión/copyright
 
 ---
 
@@ -191,6 +191,90 @@ Implementación mínima:
 
 - los controles de gameplay se mantienen ocultos;
 - el feedback se conserva visible en Main Menu para Settings y Exit.
+
+### Versión y copyright
+
+El Main Menu debe mostrar dos elementos UI Toolkit separados del Sprite de
+título:
+
+```text
+game-version-label
+  text = Application.version
+  posición: cerca de la esquina inferior derecha del título
+
+studio-copyright-label
+  text = "Zig-Art Studio © 2026"
+  posición: margen inferior izquierdo o centrado
+```
+
+No escribir el número de versión dentro del `SpriteRenderer` del título ni
+duplicarlo en el sprite de fondo. `Application.version` toma el valor definido
+en `Player Settings > Version/bundleVersion`, actualmente `0.1.8-proto`.
+
+Comportamiento esperado:
+
+- ambas etiquetas aparecen únicamente en `main_menu`;
+- ambas se ocultan al entrar en Lobby;
+- se vuelven a mostrar al volver al Main Menu por Restart;
+- el copyright usa tamaño pequeño y contraste alto;
+- la versión usa texto más visible cerca del grafiti/título;
+- no se superponen a los botones Start, Settings ni Exit;
+- no forman parte de los interactables ni del collider del título.
+
+Layout recomendado:
+
+```text
+Main Menu 640 x 360
+
+top:
+  título gráfico
+  v0.1.8-proto
+
+center:
+  START
+  SETTINGS
+  EXIT
+
+bottom:
+  Zig-Art Studio (c) 2026
+```
+
+Implementación recomendada:
+
+1. añadir dos Labels a `HUD.uxml`;
+2. resolverlos y cachearlos en `HUDController.HandlePanelReloaded`;
+3. usar `Application.version` para `game-version-label`;
+4. mostrar/ocultar ambas etiquetas desde `SetGameplayControlsVisible`,
+   usando `isMainMenu`;
+5. mantener el texto fuera del 9-slice del título y sin modificar el sprite.
+
+Estilo recomendado:
+
+```uss
+.game-version-label {
+    position: absolute;
+    top: 112px;
+    left: 50%;
+    translate: -50% 0;
+    color: rgba(238, 216, 169, 0.90);
+    font-size: 12px;
+    -unity-text-align: middle-center;
+}
+
+.studio-copyright-label {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    translate: -50% 0;
+    color: rgba(238, 216, 169, 0.72);
+    font-size: 10px;
+    -unity-text-align: middle-center;
+}
+```
+
+La posición exacta puede ajustarse visualmente por encima o debajo del título,
+pero debe evitarse añadir texto dentro del PNG de arte. La implementación será
+de baja complejidad y no requiere crear objetos de escena nuevos.
 
 ---
 

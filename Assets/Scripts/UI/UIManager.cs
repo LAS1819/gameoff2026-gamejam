@@ -30,12 +30,12 @@ public class UIManager : MonoBehaviour
     /// <summary>
     /// Display temporary feedback text through HUDController.
     /// </summary>
-    public void ShowFeedback(string message, float duration = 2f)
+    public void ShowFeedback(string message)
     {
         TryResolveHudController();
         if (hudController != null)
         {
-            hudController.ShowFeedback(message, duration);
+            hudController.ShowFeedback(message);
         }
         else
         {
@@ -48,7 +48,11 @@ public class UIManager : MonoBehaviour
     /// </summary>
     public void HideFeedback()
     {
-        ShowFeedback(string.Empty, 0f);
+        TryResolveHudController();
+        if (hudController != null)
+        {
+            hudController.HideFeedback();
+        }
     }
 
     /// <summary>

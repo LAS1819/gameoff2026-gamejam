@@ -43,7 +43,6 @@ public class HUDController : MonoBehaviour
     [SerializeField] private Vector2 customCursorHotspot = Vector2.zero;
 
     [Header("Timings")]
-    [SerializeField] private float feedbackDuration = 2f;
     [SerializeField] private float roomTransitionDuration = 0.35f;
     [SerializeField] private float realityPulseDuration = 0.25f;
     [SerializeField] private float memoryDiscoveryDuration = 10f;
@@ -194,6 +193,7 @@ public class HUDController : MonoBehaviour
         {
             panelRenderer.UnregisterUIReloadCallback(reloadCallback);
         }
+        feedbackText?.UnregisterCallback<ClickEvent>(OnFeedbackClicked);
         if (shiftButton != null && shiftClickBound)
         {
             shiftButton.UnregisterCallback<ClickEvent>(OnShiftButtonClicked);
@@ -207,7 +207,7 @@ public class HUDController : MonoBehaviour
         UnsubscribeRuntimeEvents();
     }
 
-    public void ShowFeedback(string message, float duration = -1f)
+    public void ShowFeedback(string message)
     {
         if (feedbackText == null)
         {
@@ -218,7 +218,7 @@ public class HUDController : MonoBehaviour
         feedbackText.text = safeMessage;
         if (string.IsNullOrEmpty(safeMessage))
         {
-            feedbackText.RemoveFromClassList("visible");
+            HideFeedbackNow();
             return;
         }
         feedbackText.BringToFront();
@@ -227,7 +227,13 @@ public class HUDController : MonoBehaviour
         {
             StopCoroutine(feedbackRoutine);
         }
-        feedbackRoutine = StartCoroutine(HideFeedbackAfterDelay(duration > 0f ? duration : feedbackDuration));
+        var resolvedDuration = FeedbackDurationPolicy.Resolve(safeMessage);
+        if (resolvedDuration == 0f)
+        {
+            HideFeedbackNow();
+            return;
+        }
+        feedbackRoutine = StartCoroutine(HideFeedbackAfterDelay(resolvedDuration));
     }
 
     public void ShowStoryOverlay(string title, string body, string hint = "Continue", StoryOverlayMode mode = StoryOverlayMode.Letter)
@@ -397,7 +403,7 @@ public class HUDController : MonoBehaviour
         inventoryView = new HUDInventoryView(
             this,
             root,
-            ShowFeedback);
+            message => ShowFeedback(message));
         inventoryView.SetItemIcons(
             staffKeyItemIcon,
             libraryKeyItemIcon,
@@ -432,7 +438,9 @@ public class HUDController : MonoBehaviour
 
         if (feedbackText != null)
         {
-            feedbackText.pickingMode = PickingMode.Ignore;
+            feedbackText.pickingMode = PickingMode.Position;
+            feedbackText.UnregisterCallback<ClickEvent>(OnFeedbackClicked);
+            feedbackText.RegisterCallback<ClickEvent>(OnFeedbackClicked);
         }
         if (transitionOverlay != null)
         {
@@ -542,8 +550,7 @@ public class HUDController : MonoBehaviour
             ShowFeedback(
                 label == "Other Side"
                     ? "The room shifts. The truth feels closer than it should."
-                    : "The familiar room returns, but it no longer feels convincing.",
-                1.25f);
+                    : "The familiar room returns, but it no longer feels convincing.");
         }
     }
 
@@ -615,7 +622,31 @@ public class HUDController : MonoBehaviour
     private IEnumerator HideFeedbackAfterDelay(float delay)
     {
         yield return new WaitForSeconds(delay);
-        feedbackText.RemoveFromClassList("visible");
+        HideFeedbackNow();
+    }
+
+    public void HideFeedback()
+    {
+        HideFeedbackNow();
+    }
+
+    private void HideFeedbackNow()
+    {
+        if (feedbackRoutine != null)
+        {
+            StopCoroutine(feedbackRoutine);
+            feedbackRoutine = null;
+        }
+        if (feedbackText != null)
+        {
+            feedbackText.RemoveFromClassList("visible");
+        }
+    }
+
+    private void OnFeedbackClicked(ClickEvent evt)
+    {
+        evt.StopPropagation();
+        HideFeedbackNow();
     }
 
     private static IEnumerator PlayOverlayRoutine(VisualElement element, float duration)

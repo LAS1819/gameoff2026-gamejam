@@ -20,11 +20,11 @@ internal static class InteractionShelfCases
         {
             if (shelfActivated)
             {
-                ShowFeedback("The shelf no longer holds a secret in this reality.", 1.5f);
+                ShowFeedback("The shelf no longer holds a secret in this reality.");
                 return true;
             }
 
-            ShowFeedback("Here the shelf looks ordinary, almost convincing.", 1.5f);
+            ShowFeedback("Here the shelf looks ordinary, almost convincing.");
             return true;
         }
 
@@ -45,7 +45,7 @@ internal static class InteractionShelfCases
                 ShowFeedback(InteractionFeedbackText.Pick(
                     "That item does not belong in this gap.",
                     "The shelf rejects that shape.",
-                    "This is waiting for something else."), 1.5f);
+                    "This is waiting for something else."));
                 return true;
             }
 
@@ -60,17 +60,17 @@ internal static class InteractionShelfCases
                     gameManager.SetFlag(GameFlagNames.LibrarySecretRevealed, false);
                 }
 
-                ShowFeedback("You take the Worn Book back from the shelf.", 1.8f);
+                ShowFeedback("You take the Worn Book back from the shelf.");
                 return true;
             }
 
-            ShowFeedback("The Worn Book is already where the room expects it.", 1.5f);
+            ShowFeedback("The Worn Book is already where the room expects it.");
             return true;
         }
 
         if (!inventory.HasItem(WornBookItemId))
         {
-            ShowFeedback("The gap is the size of something I have not found yet.", 1.6f);
+            ShowFeedback("The gap is the size of something I have not found yet.");
             return true;
         }
 
@@ -81,7 +81,7 @@ internal static class InteractionShelfCases
                 inventory.DeselectSelectedItem();
             }
 
-            ShowFeedback("I need to select the Worn Book before placing it here.", 1.6f);
+            ShowFeedback("I need to select the Worn Book before placing it here.");
             return true;
         }
 
@@ -94,7 +94,7 @@ internal static class InteractionShelfCases
             gameManager.SetFlag(GameFlagNames.BasementDoorVisible, true);
         }
 
-        ShowFeedback("The Worn Book fits the gap. The shelf moves aside as the room gives up its secret.", 1.8f);
+        ShowFeedback("The Worn Book fits the gap. The shelf moves aside as the room gives up its secret.");
         return true;
     }
 
@@ -109,7 +109,7 @@ internal static class InteractionShelfCases
         var itemAdded = inventory.AddItem(InteractionItemFactory.CreateWornBook());
         if (!itemAdded)
         {
-            ShowFeedback("The Worn Book is already in my inventory.", 1.5f);
+            ShowFeedback("The Worn Book is already in my inventory.");
             return false;
         }
 
@@ -123,7 +123,7 @@ internal static class InteractionShelfCases
         if (uiManager != null)
         {
             uiManager.RefreshInventoryUI();
-            uiManager.ShowFeedback("I take the Worn Book. Something inside it shifts against the pages.", 1.8f);
+            uiManager.ShowFeedback("I take the Worn Book. Something inside it shifts against the pages.");
         }
 
         InteractionOutcomeProcessor.MarkConsumedIfNeeded(interactable, onConsumed);
@@ -146,12 +146,12 @@ internal static class InteractionShelfCases
         return !inventory.SelectedItemId.Equals(WornBookItemId, StringComparison.OrdinalIgnoreCase);
     }
 
-    private static void ShowFeedback(string message, float duration)
+    private static void ShowFeedback(string message)
     {
         var ui = UIManager.Instance;
         if (ui != null)
         {
-            ui.ShowFeedback(message, duration);
+            ui.ShowFeedback(message);
         }
     }
 }
