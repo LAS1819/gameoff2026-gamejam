@@ -2,6 +2,44 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.8-proto] - 2026-12-01 - Block 7 final polish and JAM release
+
+**Added:**
+
+- Added retro audio Settings controls for General, Music, SFX and Ambience volumes.
+- Added persistent volume preferences through `PlayerPrefs`, with a reset-to-default action.
+- Added custom 9-slice overlay backgrounds for Memories, Story Letter/Intro and Ending/Credits.
+- Added a third Ending overlay page for project technology, community channels and the public repository.
+- Added Lobby interactions for the Reception Bell, Scattered Newspapers and Key Cabinet.
+- Added narrative dialogue variants for repeated feedback and room interactions.
+- Added documentation for PlayerPrefs storage, reset behavior and build/QA considerations.
+
+**Changed:**
+
+- Updated the Main Menu to use a reusable Settings modal instead of unavailable-prototype feedback.
+- Updated all Story, Memory and Ending overlays to use the final custom visual frames.
+- Updated the Ending flow to: Ending summary, team Credits and dedication, Project/Community page, then Restart.
+- Updated public README and itch.io copy for the complete 0.1.8-proto release candidate.
+- Updated music reality mixing so Library and ambient state changes remain synchronized.
+- Reduced repeated startup and runtime warnings while preserving meaningful diagnostics.
+
+**Fixed:**
+
+- Fixed gameplay interaction click-through behind Story, Memory and Settings modals.
+- Fixed music pitch and volume state desynchronization between reality and Room transitions.
+- Fixed Denial Manifestation disappearance replay behavior after repeated Basement reality changes.
+- Fixed Wardrobe open/closed Sprite Renderer sorting and related interactable click behavior.
+- Fixed nested interactable data binding and visibility edge cases across Lobby, Bedroom and Library.
+
+**Release:**
+
+- Version 0.1.8-proto is the final JAM release candidate.
+- The release preserves the complete Main Menu to Ending and Restart loop.
+- This branch also includes final overlay artwork, retro Settings, expanded credits and public release documentation.
+- Further changes should be limited to critical bug fixes discovered during WebGL or Windows build validation.
+
+---
+
 ## [0.1.7-proto] - 2026-11-28 - Release checkpoint and final interaction fixes
 
 **Added:**

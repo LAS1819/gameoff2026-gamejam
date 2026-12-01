@@ -4,9 +4,9 @@ The documentation is organized by purpose. Public-facing status always takes pri
 
 ## Current project state
 
-- Prototype version: `0.1.7-proto`
+- Prototype version: `0.1.8-proto`
 - Unity: `6000.6.9f1`
-- Status: complete playable prototype; release 0.1.7 with post-release polish in progress
+- Status: complete playable JAM release; critical post-release fixes only
 - Current sprint: Sprint 4, final polish, validation, and delivery
 
 ## Structure
