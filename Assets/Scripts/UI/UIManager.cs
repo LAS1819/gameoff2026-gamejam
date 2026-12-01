@@ -107,6 +107,24 @@ public class UIManager : MonoBehaviour
         }
     }
 
+    public void ShowSettings()
+    {
+        TryResolveHudController();
+        if (hudController != null)
+        {
+            hudController.ShowSettings();
+        }
+    }
+
+    public void HideSettings()
+    {
+        TryResolveHudController();
+        if (hudController != null)
+        {
+            hudController.HideSettings();
+        }
+    }
+
     public void ShowEndingOverlay(string title, string farewell, int memoryCount)
     {
         TryResolveHudController();
@@ -132,7 +150,7 @@ public class UIManager : MonoBehaviour
     public bool IsStoryOverlayVisible()
     {
         TryResolveHudController();
-        return hudController != null && hudController.IsStoryOverlayVisible();
+        return hudController != null && hudController.IsModalInputBlocked();
     }
 
     private void TryResolveHudController()

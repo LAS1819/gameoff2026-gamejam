@@ -32,7 +32,7 @@ public static partial class DefaultRoomCatalog
         {
             id = "main_menu_settings",
             displayName = "Settings",
-            description = "Settings are not available in this prototype.",
+            description = "Adjust General, Music, SFX and Ambience volume.",
             interactionType = InteractionType.Use,
             visibleInNormalReality = true,
             visibleInOtherReality = true

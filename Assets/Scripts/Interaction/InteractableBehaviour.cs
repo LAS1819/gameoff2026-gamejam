@@ -68,6 +68,12 @@ public class InteractableBehaviour : MonoBehaviour
 
     private void Update()
     {
+        if (UIManager.Instance != null && UIManager.Instance.IsStoryOverlayVisible())
+        {
+            ResetMainMenuButtonHover();
+            return;
+        }
+
         if (!IsMouseOverThisObject())
         {
             ResetMainMenuButtonHover();

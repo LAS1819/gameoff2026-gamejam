@@ -1,6 +1,6 @@
 # Room Architecture Pattern - MVP
 
-> **Estado `0.1.1-proto`:** la arquitectura data-driven está validada y contiene
+> **Estado `0.1.7-proto`:** la arquitectura data-driven está validada y contiene
 > Lobby, Hallway, Bedroom, Library, Basement y Forest. Sprint 4 no añade tipos de
 > room ni managers.
 
@@ -65,7 +65,18 @@ public static class DefaultRoomCatalog
         var lobby = BuildLobby();
         var hallway = BuildHallway();
         var bedroom = BuildBedroom();
-        return new List<RoomData> { lobby, hallway, bedroom };
+        var library = BuildLibrary();
+        var basement = BuildBasement();
+        var forest = BuildForest();
+        return new List<RoomData>
+        {
+            lobby,
+            hallway,
+            bedroom,
+            library,
+            basement,
+            forest
+        };
     }
 }
 ```

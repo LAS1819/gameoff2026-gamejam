@@ -1,37 +1,40 @@
 # TD-Music - Música principal y transiciones
 
-- **Versión:** 1.0
+- **Versión:** 2.0
 - **Creado:** 2026-11-25
-- **Estado:** Tema principal integrado; variaciones pendientes
+- **Estado:** Tres temas integrados por progresión de Room
 
 ---
 
 ## 1. Estado actual
 
-Existe el clip:
+Existen los clips:
 
 ```text
 Assets/Audio/Music/father-theme-progressive-v1.mp3
+Assets/Audio/Music/silent-feel-remember-v1.mp3
+Assets/Audio/Music/Silent-Fill-Ending-Theme.mp3
 ```
 
 `MusicManager`:
 
-- lo reproduce en loop;
+- los reproduce en loop con una sola fuente;
 - usa el grupo `Music`;
 - aplica pitch/volume distintos en Normal y Other Side;
 - evita reiniciarlo si ya está reproduciendo;
 - escucha cambios de realidad.
+- cambia el clip con fade corto.
 
 ---
 
 ## 2. Reglas
 
-- mantener una sola pista base en el MVP;
-- no cargar temas completamente nuevos por Room;
-- cambiar mezcla y pitch antes que componer piezas alternativas;
-- no cortar la música al cambiar de room;
+- `father-theme-progressive-v1.mp3`: Lobby, Hallway y Bedroom antes de entrar en Library;
+- `silent-feel-remember-v1.mp3`: desde la primera entrada en Library hasta Forest 1-5;
+- `Silent-Fill-Ending-Theme.mp3`: Main Menu y Forest 6;
+- cambiar con una única fuente y fade corto;
 - no duplicar fuentes al reiniciar;
-- detener y reiniciar solo en Ending/Restart si se valida el flujo.
+- mantener el cambio de realidad como transformación sutil de pitch/volumen.
 
 ---
 
@@ -54,16 +57,14 @@ transformación de percepción, no como una versión hostil del tema.
 
 ---
 
-## 4. Variaciones futuras
+## 4. Transiciones
 
-Componer solo si el tema base necesita diferenciarse más:
-
-- `music_main_normal.ogg`;
-- `music_main_otherside.ogg`;
-- `music_forest_acceptance.ogg`;
-- `music_ending.ogg`.
-
-No crear todas al inicio. El tema actual puede conservarse y alternar mezcla.
+Los cambios entre temas conservan una sola `AudioSource`. La fuente baja
+volumen, cambia clip y recupera el nivel objetivo durante `0.35 s`. El tema
+seleccionado se aplica de nuevo tras cambios de realidad o reinicios.
+La mezcla de realidad se resuelve desde el estado actual (`RealityManager`) al
+iniciar y terminar el cambio de clip para evitar desincronización de
+pitch/volumen durante transiciones de Room.
 
 ---
 

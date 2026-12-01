@@ -1,8 +1,9 @@
 # Lobby Room Design
 
-> **Estado `0.1.1-proto`:** Lobby está implementado con Family Picture, Staff
-> Key, Front Door y transición a Hallway. Este documento conserva la intención
-> visual; no convierte los props de ambiente no creados en bloqueantes.
+> **Estado `0.1.7-proto`:** Lobby está implementado con Family Picture, Staff
+> Key, Front Door, Hallway Entrance y props narrativos de recepción. Este
+> documento conserva la intención visual sin convertir mejoras opcionales en
+> bloqueantes.
 
 - Versión 0.2 - Diseño de Sala
 - Creado: 10/11/2026

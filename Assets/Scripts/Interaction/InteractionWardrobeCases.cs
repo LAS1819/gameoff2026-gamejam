@@ -31,7 +31,10 @@ internal static class InteractionWardrobeCases
         {
             wardrobeController.SetOpen(false);
             gameManager.SetFlag(GameFlagNames.BedroomWardrobeOpened, false);
-            ShowFeedback("You close the wardrobe.", 1.5f);
+            ShowFeedback(InteractionFeedbackText.Pick(
+                "I close the wardrobe and leave the darkness behind.",
+                "The wardrobe shuts, but the room feels no safer.",
+                "The doors return to their place with a tired scrape."), 1.5f);
             return true;
         }
 
@@ -40,17 +43,17 @@ internal static class InteractionWardrobeCases
 
         if (isOtherSide && !isLightOn)
         {
-            ShowFeedback("You open the wardrobe. Something is moving inside.", 1.9f);
+            ShowFeedback("The doors open. Something moves in the dark as if my refusal has taken shape.", 1.9f);
             return true;
         }
 
         if (isOtherSide && isLightOn)
         {
-            ShowFeedback("You open the wardrobe. Something glints inside.", 1.8f);
+            ShowFeedback("The light reaches inside. A small glint survives where the shadow used to be.", 1.8f);
             return true;
         }
 
-        ShowFeedback("You open the wardrobe.", 1.5f);
+        ShowFeedback("The wardrobe opens. For a moment, the room looks almost ordinary.", 1.5f);
         return true;
     }
 

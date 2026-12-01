@@ -1,7 +1,7 @@
 # Game Off 2026 - Prototype 0.1.7
 
 - Version: 0.1.7-proto
-- Updated: 2026-11-28
+- Updated: 2026-11-30
 - Status: complete playable vertical slice
 - Current sprint: 4 - final polish, QA, and delivery
 
@@ -39,6 +39,7 @@ The prototype now validates the complete game loop, not only the initial SHIFT f
 - Right click: examine
 - SHIFT or HUD button: change reality in supported rooms
 - Continue / Restart controls in the Story Overlay
+- F / HUD button to toggle the Lantern in the Basement
 
 ## Ending structure
 
@@ -52,23 +53,17 @@ Memories are optional, hidden progression Flags:
 
 ```text
 Lobby -> Hallway -> Bedroom / Library -> Basement -> Forest
-      -> Letter -> Ending summary -> Lobby
+      -> Letter -> Ending summary -> Main Menu
 ```
 
 The Forest cannot return to the Basement. It is the terminal narrative route.
 
 ## Still deferred
 
-- final copy and translations
-- final letter artwork
-- finalize the credits / dedication text and QA names
-- additional SFX
-- visual polish and accessibility checks
 - final WebGL and Windows build validation
 - private itch.io draft validation before public release
-- shared UI, font, inventory, cursor, and Memory presentation polish
-- room-by-room visual pass
-- Lantern activation and room/reality global-light baseline implemented in Sprint 4 Block 5
+- remaining visual polish and accessibility checks
+- post-release QA and balancing from player feedback
 
 The full final-sprint plan is in
 [MVP-Sprint-4.md](../02-Technical-Design/MVP-Sprint-4.md).
@@ -79,5 +74,5 @@ The full final-sprint plan is in
 - no blocking interaction gap remains
 - the final letter can be read
 - the three ending conditions are reachable through Memory flags
-- the ending can return cleanly to the Lobby
+- the ending can return cleanly to the Main Menu
 - the build compiles without runtime script errors

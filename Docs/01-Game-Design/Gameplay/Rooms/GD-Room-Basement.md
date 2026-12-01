@@ -113,8 +113,9 @@ Es la `Evidencia Principal` del `Basement`.
 
 Se encuentra entre cajas y objetos almacenados. En ella se localiza la `Manivela de la válvula`.
 
-En `0.1.1-proto` la caja entrega la manivela directamente. No existe requisito
-activo de linterna ni batería.
+En `0.1.7-proto` la caja entrega la manivela en `Other Side`, pero el jugador
+debe disponer de la Linterna y mantenerla activa para resolver las interacciones
+clave del Basement.
 
 La manivela se entrega una sola vez al usar la caja en el Otro Lado. La caja
 permanece visible como evidencia después de la recolección. Si el jugador vuelve

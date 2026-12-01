@@ -1,6 +1,6 @@
 # Hallway Room Design
 
-> **Estado `0.1.1-proto`:** Hallway, obstáculo, SHIFT, salida y puertas a Bedroom
+> **Estado `0.1.7-proto`:** Hallway, obstáculo, SHIFT, salida y puertas a Bedroom
 > / Library están implementados. Las referencias a puertas futuras o placeholders
 > son históricas.
 

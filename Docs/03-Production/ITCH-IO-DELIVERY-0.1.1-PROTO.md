@@ -1,15 +1,17 @@
-# itch.io Release Guide - `0.1.7-proto`
+# itch.io Release Guide - `0.1.8-proto`
 
 > Guía de entrega activa para Sprint 4. Probar primero en draft privado y
-> resolver copy y créditos provisionales antes de publicar.
+> verificar copy, créditos finales, metadatos y enlaces antes de publicar.
 
-This guide prepares the itch.io page for the `0.1.7-proto` candidate build.
+This guide prepares the itch.io page for the `0.1.8-proto` JAM release build.
+It is the public-facing source of truth for page copy, controls, credits, and
+release checklist before submission.
 
 ## Release details
 
 - **Title:** Silent Feel
 - **Subtitle:** A psychological point-and-click horror prototype
-- **Version:** `0.1.7-proto`
+- **Version:** `0.1.8-proto`
 - **Developer:** Zig-Art Studio
 - **Jam:** Game Off 2026
 - **Theme:** SHIFT
@@ -19,16 +21,28 @@ This guide prepares the itch.io page for the `0.1.7-proto` candidate build.
 - **Status:** Prototype / released in development
 - **Estimated duration:** 30-60 minutes
 - **Pricing:** Free
+- **Primary language:** English
+- **Build channel:** Draft/Restricted first, then Public
 
 ## Files
 
 1. Upload the WebGL build as **HTML / Play in browser**.
-2. Compress the build contents, not the outer `0.1.7-proto` folder.
+2. Compress the build contents, not the outer `0.1.8-proto` folder.
 3. Make sure `index.html` is at the root of the ZIP.
 4. Upload the Windows build as a separate downloadable ZIP.
 5. Suggested filenames:
-   - `SilentFeel-0.1.7-proto-WebGL.zip`
-   - `SilentFeel-0.1.7-proto-Windows-x64.zip`
+   - `SilentFeel-0.1.8-proto-WebGL.zip`
+   - `SilentFeel-0.1.8-proto-Windows-x64.zip`
+
+## Metadata quality gate
+
+Before publishing, verify:
+
+- cover, screenshots, and trailer (if present) use current visual identity;
+- title/subtitle are consistent with `Silent Feel` branding;
+- version is exactly `0.1.8-proto`;
+- no draft text (`TODO`, placeholders, or internal notes) remains visible;
+- all outbound links are active and point to official Zig-Art Studio channels.
 
 ## Page configuration
 
@@ -54,9 +68,12 @@ The embed must remain 16:9. The game uses a 640x360 internal render resolution, 
 >
 > Explore the rooms of an abandoned sanatorium, investigate objects, solve practical puzzles, and switch between the Normal reality and the Other Side using SHIFT. Things hidden in one reality may become reachable in the other, revealing new routes and fragments of a disturbing personal history.
 >
-> Version `0.1.7-proto` starts at the Main Menu and contains the complete playable route through the Lobby, Hallway, Bedroom, Library, Basement, Forest, Revelation Letter, and ending.
+> Version `0.1.8-proto` starts at the Main Menu and contains the complete playable route through the Lobby, Hallway, Bedroom, Library, Basement, Forest, Revelation Letter, and ending.
 >
 > Recover optional Memories to change the outcome. Finding 0-2 Memories leads to the Bad Ending, 3-4 to the Neutral Ending, and all 5 to the True Ending.
+
+Use this paragraph block as the default store copy. Keep spoilers limited to
+mechanics and high-level premise; avoid revealing scene-level twists.
 
 ### Controls
 
@@ -92,7 +109,7 @@ Share bugs, ideas, QA reports, and support for the project through GitHub or the
 Zig-Art Studio community channels. Constructive feedback is especially valuable
 before the final build and itch.io submission.
 
-- [View the public GitHub repository and give feedback](https://github.com/LAS1819/gameoff2026-gamejam)
+- [Give feedback or report issues on GitHub](https://github.com/LAS1819/gameoff2026-gamejam/issues)
 - [Zig-Art Studio on itch.io](https://zig-art-studio.itch.io/alumbra-project)
 - [Join the Discord community](https://discord.gg/QPqk5g3hNf)
 - [Join the Telegram channel](https://t.me/zigartstudio)
@@ -108,6 +125,13 @@ before the final build and itch.io submission.
 ### Browser notes
 
 > The WebGL version is recommended for desktop browsers. Use fullscreen for the clearest presentation. A Windows x64 build is also available as a download.
+
+### QA publish policy
+
+- Keep page **Draft** until all checklist items pass.
+- Run one full end-to-end session from browser embed (Main Menu -> Ending -> Restart).
+- Validate in at least one Chromium-based browser and one Firefox-based browser.
+- Re-open the page in private/incognito mode to avoid cache-based false positives.
 
 ### Minimum credits
 
@@ -132,7 +156,7 @@ Replace this block with a final contributor, asset, music, and font credit list 
 ## HTML description template
 
 Paste this block into the itch.io description editor after enabling HTML mode.
-Replace the GitHub URL if the repository is moved or published under a different location.
+Replace the GitHub URL only if the repository is moved or renamed.
 
 ```html
 <div>
@@ -160,7 +184,7 @@ Replace the GitHub URL if the repository is moved or published under a different
   </p>
 
   <p>
-    <strong>Version 0.1.7-proto</strong> starts at the Main Menu and includes:
+    <strong>Version 0.1.8-proto</strong> starts at the Main Menu and includes:
   </p>
   <p>
     <strong>Lobby → Hallway → Bedroom / Library → Basement → Forest</strong><br>
@@ -268,7 +292,7 @@ Replace the GitHub URL if the repository is moved or published under a different
   </p>
 
   <p>
-    <a href="https://github.com/LAS1819/gameoff2026-gamejam" target="_blank">View the public GitHub repository and give feedback</a><br>
+    <a href="https://github.com/LAS1819/gameoff2026-gamejam/issues" target="_blank">Give feedback or report issues on GitHub</a><br>
     <a href="https://discord.gg/QPqk5g3hNf" target="_blank">Join our Discord community</a><br>
     <a href="https://t.me/zigartstudio" target="_blank">Join our Telegram channel</a><br>
     <a href="https://www.linkedin.com/company/zigart-studio/" target="_blank">Follow Zig-Art Studio on LinkedIn</a><br>
@@ -307,14 +331,16 @@ Avoid describing scene-specific revelations or the truth behind the mystery befo
 ## Release checklist
 
 - [ ] Cover image and screenshots uploaded
+- [ ] Thumbnail and banner checked on desktop and mobile preview
 - [ ] Title and subtitle reviewed
 - [ ] Public description reviewed for spoilers
 - [ ] WebGL build opens from the itch.io embed
 - [ ] No black letterboxing appears outside the 16:9 play area
 - [ ] Fullscreen button tested
 - [ ] Browser cache tested in private/incognito mode
+- [ ] External links verified (GitHub, itch.io, Discord, Telegram, LinkedIn, Facebook, YouTube, Unity Play)
 - [ ] Windows x64 ZIP downloads and launches
-- [ ] Version `0.1.7-proto` is visible
+- [ ] Version `0.1.8-proto` is visible
 - [ ] Controls are readable on the page
 - [ ] Content notice is visible
 - [ ] Genres and tags are configured

@@ -81,7 +81,7 @@ internal static class InteractionResolver
                 uiManager.RefreshInventoryUI();
             }
 
-            var feedbackMessage = "You find the flashlight on the nightstand. No need to use it now.";
+            var feedbackMessage = "I found the flashlight. It will be useful where the building loses its light.";
             if (uiManager != null)
             {
                 uiManager.ShowFeedback(feedbackMessage, 1.8f);
@@ -130,7 +130,7 @@ internal static class InteractionResolver
             hud.RefreshInventoryUI();
         }
 
-        var pickupMessage = $"Picked up {interactable.displayName}.";
+        var pickupMessage = $"I take the {interactable.displayName}.";
         if (hud != null)
         {
             hud.ShowFeedback(pickupMessage, 1.8f);
@@ -187,6 +187,11 @@ internal static class InteractionResolver
             return InteractionSpecialCases.ResolveWornBookUse(interactable, onConsumed);
         }
 
+        if (interactable.id.Equals("reception_bell", StringComparison.OrdinalIgnoreCase))
+        {
+            return InteractionSpecialCases.ResolveReceptionBell(interactable);
+        }
+
         if (interactable.id.Equals("personal_effects_box", StringComparison.OrdinalIgnoreCase))
         {
             return InteractionSpecialCases.ResolvePersonalEffectsBox(interactable);
@@ -220,10 +225,18 @@ internal static class InteractionResolver
         ClearSelectedItemIfNeeded();
         InteractionOutcomeProcessor.ApplyUseOutcome(interactable, onConsumed);
 
+        var currentReality = RealityManager.Instance != null
+            ? RealityManager.Instance.CurrentReality
+            : RealityType.Normal;
+        var description = interactable.GetDescriptionForReality(currentReality);
         var uiManager = UIManager.Instance;
         if (uiManager != null)
         {
-            uiManager.ShowFeedback($"Used {interactable.displayName}.", 1.5f);
+            uiManager.ShowFeedback(
+                string.IsNullOrWhiteSpace(description)
+                    ? $"Nothing more happens with the {interactable.displayName}."
+                    : description,
+                1.5f);
         }
 
         return true;

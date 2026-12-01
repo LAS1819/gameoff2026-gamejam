@@ -1,12 +1,13 @@
 # GD-UI - UI del juego
 
-> **Estado `0.1.1-proto`:** inventario, SHIFT, feedback, carta, final y Memorias
-> están integrados en un HUD. La linterna solo distingue no obtenida / obtenida.
+> **Estado `0.1.7-proto`:** inventario, SHIFT, feedback, carta, final y Memorias
+> están integrados en un HUD. La Linterna puede activarse con `F` o desde el HUD
+> dentro del Basement.
 
 - **Versión** 0.1 - Diseño de UI
 - **Autor:** @LAS1819
 - **Creado:** 12/11/2026
-- **Actualizado:** 23/11/2026
+- **Actualizado:** 30/11/2026
 
 ---
 

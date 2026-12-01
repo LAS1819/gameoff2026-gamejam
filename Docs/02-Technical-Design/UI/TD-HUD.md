@@ -1,8 +1,8 @@
 # TD-HUD - HUD mínimo runtime (Sprint 2)
 
-- **Versión:** 3.6
+- **Versión:** 3.7
 - **Creado:** 2026-11-06
-- **Actualizado:** 2026-11-24
+- **Actualizado:** 2026-12-01
 - **Autor:** @LAS1819
 - **Estado:** Integrado en el HUD del prototipo; Sprint 4 amplía fuentes e inventario
 
@@ -19,10 +19,12 @@ Incluye:
 - pulse visual al cambiar de realidad,
 - fade corto al cambiar de room.
 - Story Overlay reutilizable para carta y final.
+- Settings modal reutilizable para ajustar los volúmenes de audio.
 - componentes visuales separados por responsabilidad:
   - `HUDInventoryView`;
   - `HUDStoryOverlayView`;
-  - `HUDMemoryDiscoveryView`.
+  - `HUDMemoryDiscoveryView`;
+  - `HUDSettingsView`.
 
 ## Fundaciones visuales Sprint 4
 
@@ -32,7 +34,8 @@ El Bloque 1 se diseña sin cambiar el sistema base del HUD:
 - [TD-Inventory.md](TD-Inventory.md): reemplazo visual de los tres slots.
 - [TD-Item-Sprites.md](TD-Item-Sprites.md): iconos prioritarios por item.
 - [TD-Cursor.md](TD-Cursor.md): cursor personalizado y fallback del sistema.
-- [TD-Overlay-Backgrounds.md](TD-Overlay-Backgrounds.md): fondos de Memorias, Carta y Final.
+- [TD-Overlay-Backgrounds.md](TD-Overlay-Backgrounds.md): familias de fondos para Memorias, carta/intros y final/créditos.
+- Settings reutiliza el frame oscuro de Ending/Credits.
 
 La implementación debe preservar el layout, los eventos y los estados existentes.
 
@@ -176,8 +179,10 @@ quedan limitados al viewport y tienen fallback por teclado y pointer.
 - bloquea controles de gameplay;
 - ofrece un botón Continue;
 - cambia al resumen de Ending;
-- muestra contador de Memorias y créditos provisionales;
-- ofrece Restart game y devuelve al Lobby;
+- muestra contador de Memorias;
+- continúa a la página de créditos y dedicatoria;
+- continúa a la página de tecnología, comunidad y repositorio;
+- ofrece Restart game en la última página y devuelve al Main Menu;
 - está preparado para arte final y localización.
 
 ### Separación de responsabilidades
@@ -195,6 +200,7 @@ Las vistas específicas mantienen su propio estado:
 - `HUDInventoryView`: slots, selección e inspección de objetos.
 - `HUDStoryOverlayView`: carta, final, reinicio y navegación modal.
 - `HUDMemoryDiscoveryView`: construcción, fade y presentación temporal de una Memoria.
+- `HUDSettingsView`: ajustes retro de volumen, restauración y cierre modal.
 
 ### Arte de overlays
 
@@ -202,8 +208,9 @@ Los requisitos visuales completos están separados en
 [TD-Overlay-Backgrounds.md](TD-Overlay-Backgrounds.md):
 
 - Memorias: panel azul ceniza con detalles de archivo;
-- Carta: textura de papel sin texto pintado;
-- Resumen Final: marco oscuro con ornamento dorado.
+- Introducción y Carta: frame claro de papel/documento sin texto pintado;
+- Resumen Final, Créditos y Dedicatoria: mismo frame oscuro con ornamento dorado.
+- Settings: reutiliza el mismo frame oscuro y contiene botones `-`, `+`, `Reset` y `Close`.
 
 Los PNG sirven como fondo. Los textos permanecen en UI Toolkit para permitir
 wrap, redimensionado y localización.

@@ -7,7 +7,7 @@ This folder contains the active technical reference for the `0.1.7-proto` vertic
 - [MVP-SPECIFICATION.md](./MVP-SPECIFICATION.md) - current end-to-end technical contract
 - [Technical-Design.md](./Technical-Design.md) - architecture principles
 - [MVP-Sprint-3.md](./MVP-Sprint-3.md) - Sprint 3 closeout and Sprint 4 handoff
-- [MVP-Sprint-4.md](./MVP-Sprint-4.md) - active polish, QA, build, and delivery sprint
+- [MVP-Sprint-4.md](./MVP-Sprint-4.md) - release checkpoint, polish, QA, build, and delivery
 - [GameObject-Hierarchy.md](./GameObject-Hierarchy.md) - scene hierarchy conventions
 
 ## Implemented room documents
@@ -38,6 +38,7 @@ This folder contains the active technical reference for the `0.1.7-proto` vertic
 - [SFX](./Audio/TD-SFX.md)
 - [Music](./Audio/TD-Music.md)
 - [Ambience](./Audio/TD-Ambience.md)
+- [PlayerPrefs](./Settings/TD-PlayerPrefs.md)
 
 ## Sprint history
 
@@ -59,4 +60,4 @@ This folder contains the active technical reference for the `0.1.7-proto` vertic
 - Lantern activation, global room/reality lighting and local Sprite Lights are implemented in `0.1.7-proto`
 - no persistent save or global clock in the `0.1.7-proto` scope
 
-Older sprint documents remain as historical records. They should not override the current `0.1.7-proto` specification.
+Older sprint documents remain as historical records. Their version numbers describe the milestone at that time and should not override the current `0.1.7-proto` specification.

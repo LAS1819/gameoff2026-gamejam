@@ -1,6 +1,6 @@
 # Room Hallway — Technical Spec
 
-> **Estado `0.1.1-proto`:** implementado. Las puertas de Bedroom y Library no
+> **Estado `0.1.7-proto`:** implementado. Las puertas de Bedroom y Library no
 > son placeholders: Bedroom abre en Other Side y Library consume Library Key.
 > Referencias futuras en este documento son históricas.
 
@@ -180,6 +180,23 @@ visibleInOtherReality: true
 
 ---
 
+### 3.7 Cenicero / Ashtray
+
+- **Narrativa:** el protagonista suele apagar sus penas fumando cigarrillos sin parar. El Cenicero representa ese hábito y la sensación de desahogo momentáneo.
+- **Id:** `ashtray`
+- **Sprite:** `spritesheet-ashtray-v1.png`
+  - Sprite 0: (Mundo Normal) representa el cenicero oxidado, pero sin restos de cigarrillos.
+  - Sprite 1: (Other Side) representa el cenicero mucho más oxidado y con desperfectos. Además, de él sobresale una montaña de ceniza que se desborda por todos los lados y llena el suelo alrededor.
+- **Nombre:** "Cenicero"
+- **Tipo de Interacción:** Examine
+- **Textos:**
+  - Mundo Normal: "El cenicero está limpio, sin restos de cigarrillos."
+    - English: "The ashtray is clean, with no cigarette butts."
+  - Otro Lado: "El cenicero rebosa de ceniza... pero no se ven restos de colillas."
+    - English: "The ashtray is overflowing with ash... but no cigarette butts are visible."
+- **Visible en Normal Reality:** true
+- **Visible en Other Reality:** true
+
 ## 4. Items del Room
 
 El Hallway no necesita un item principal en el MVP.
@@ -201,7 +218,7 @@ Esto es intencional:
 ## 5. Flags y estado de progresión
 
 | Flag | Descripción | Origen |
-|------|-------------|--------|
+| ------ | ------------- | -------- |
 | RealityUnlocked | El jugador ha comprendido que el bloqueo cambia con la realidad | `hallway_obstacle` |
 | ShiftPerformed | El jugador ha usado o activado SHIFT en el room | `shift_trigger` |
 

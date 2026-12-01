@@ -1,6 +1,6 @@
 # Memories Design
 
-> **Estado `0.1.1-proto`:** las cinco Memorias, su catálogo, flags, overlays y
+> **Estado `0.1.7-proto`:** las cinco Memorias, su catálogo, flags, overlays y
 > sprites están implementados. El Sprint 4 se limita a validar escenas, copy,
 > posiciones, duración y reinicio.
 

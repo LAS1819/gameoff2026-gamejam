@@ -16,8 +16,8 @@ infraestructuras nuevas. Una petición entra en el sprint solo si corrige un
 bloqueo, mejora la claridad, elimina un riesgo de entrega o completa contenido
 ya diseñado.
 
-Las ideas visuales y de presentación son invitadas al sprint, pero el sistema
-base se congela antes de añadir cualquier extensión experimental.
+Las ideas visuales y de presentación se admiten únicamente si no alteran el
+loop ya validado ni retrasan las builds de entrega.
 
 ## Punto de partida
 
@@ -322,91 +322,64 @@ ramas separadas sin deshacer ni reemplazar silenciosamente la entrega segura.
 
 ### Bloque 7 - Mejoras Finales
 
-- **Rama recomendada:** `feat/s4-final-polish`
-  - [ ] Main Room
-    - [ ] Gráficos: mejora de gráficos.
-  - [ ] Lobby
-    - [ ] Gráficos: mejora de gráficos.
-    - [ ] Interactables: añadido de nuevos interactables para aumentar narrativa, immersión y jugabilidad.
-  - [ ] Hallway
-    - [ ] Gráficos: mejora de gráficos.
-  - [ ] Bedroom
-    - [ ] Gráficos: mejora de gráficos.
-  - [ ] Library
-    - [ ] Gráficos: mejora de gráficos.
-  - [ ] Basement
-    - [ ] Gráficos: mejora de gráficos.
-  - [ ] Forest
-    - [ ] Gráficos: mejora de gráficos.
+- **Rama:** `feat/s4-final-polish`
+  - [x] **General**
+    - [x] UI Textos Feedback: hacer que los textos se rendericen sobre los elementos visuales. En estos momentos, aparecen detrás de los Modales de UI.
+    - [x] SFX Monstruos: crear y añadir SFX que represente los Monstruos (Bedroom y Basement) y tengan loop continuo.
+    - [x] UI Modal Backgrounds: crear y añadir backgrounds para los modales de UI (ahora están con gráficos provisionales).
+    - [x] UI Modal Exclusivity: asegurar que los modales de UI bloqueen cualquier interacción con otros elementos de la Room. Desconectar colisionadores mientras el modal está activo.
+    - [x] **Música**:
+      - [x] Tema 1: añadir primer tema para Lobby, Hallway, Bedroom
+      - [x] Tema 2: añadir segundo tema para rooms Library, Basement
+      - [x] Tema 3: añadir tercer tema para Main Menu y para Ending
+  - [x] **Main Room**
+    - [x] Gráficos: mejora de gráficos.
+    - [x] Textos: mejora de textos con descripciones finales.
+    - [x] Interactables:
+      - [x] Botón Settings: controles retro de General, Music, SFX y Ambience con persistencia.
+  - [x] **Lobby**
+    - [x] Gráficos: mejora de gráficos.
+    - [x] Interactables: Reception Bell, Scattered Newspapers y Key Cabinet integrados en el catálogo y la escena.
+    - [x] Textos: mejora de textos con descripciones finales.
+  - [x] **Hallway**
+    - [x] Gráficos: mejora de gráficos.
+    - [x] Interactables: Ashtray integrado en el catálogo y la escena.
+    - [x] Textos: mejora de textos con descripciones finales.
+  - [x] **Bedroom**
+    - [x] Gráficos: mejora de gráficos.
+    - [x] Interactables: Bed y Super Hero Poster
+    - [x] Textos: mejora de textos con descripciones finales.
+      - [x] *Computer Screen*: muestra correctamente el código del Basement una vez insertado el floppy disk.
+    - [x] Fixes
+      - [x] *Wardrobe Rendering*: el Wardrobe está renderizado de forma correcta, pero cuando se interactúa en él, y se abren las puertas, el Renderizado no cuadra con los demás Interactables y se superponen de forma incorrecta. Se debe resolver aumentando la capa de renderizado en el momento que se abren las puertas.
+  - [x] **Library**
+    - [x] Gráficos: mejora de gráficos.
+      - [x] Background v2
+      - [x] Shelf Interactive
+      - [x] Shelf Right
+    - [x] Interactables:
+      - [x] *Code Panel*: se añade como Interactable independiente (antes estaba embebido en el Background).
+    - [x] Textos: mejora de textos con descripciones finales.
+      - [x] *Code Panel:* mejorar descripción en Other Reality para indicar que necesita un código.
+  - [x] **Basement**
+    - [x] Gráficos: mejora de gráficos.
+      - [x] Background v2
+    - [x] Interactables:
+      - [x] Box with Tubes, Cables and Syringes integrated in the catalog and the scene.
+    - [x] Textos: mejora de textos con descripciones finales.
+    - [x] Fixes
+      - [x] *Denial Manifestation*: cuando se consigue resolver el puzle del Basement y se ve cómo el Denial Manifestation desaparece, vuelve a aparecer el mismo evento de desaparición si se cambia de Realidad sin reiniciar el estado del puzle. Hay que evitar que, una vez el Denial Manifestation ha desaparecido, vuelva a aparecer.
+  - [x] **Forest**
+    - [x] Gráficos: mejora de gráficos.
+      - Background Sky v2 -> 5 sprites con detalles de Luna/Eclipse/Anochecer
+      - Outer Forest v2 -> Añadido de detalles a los 5 sprites.
+      - Central Path v2 -> Añadido de detalles a los 5 sprites.
+      - Border Trees v2 -> Añadido de detalles a los 5 sprites.
+    - [x] Textos: mejora de textos con descripciones finales.
 
-**Gate:** una captura Normal y una captura final deben ser legibles en un vistazo.
+**Versión:** `0.1.8-proto`
 
-### Bloque 8 - Barrido visual de Hallway
-
-- **Rama recomendada:** `art/s4-hallway-polish`
-- [ ] Mejorar fondos Normal / Other Side.
-- [ ] Revisar obstáculo, SHIFT y puertas de Bedroom / Library.
-- [ ] Revisar hitboxes después de cualquier ajuste visual.
-- [ ] Revisar Memory 02 en Other Side.
-- [ ] Validar acceso de ida y regreso a Lobby, Bedroom y Library.
-
-**Gate:** SHIFT cambia la percepción sin confundir el camino ni ocultar hotspots.
-
-### Bloque 9 - Barrido visual de Bedroom
-
-- **Rama recomendada:** `art/s4-bedroom-polish`
-- [ ] Mejorar ordenador, torre, monitor y Floppy Disk.
-- [ ] Revisar lámpara, interruptor, armario y monstruo.
-- [ ] Revisar ventana y salida a Hallway.
-- [ ] Revisar Memory 03 en Other Side.
-- [ ] Validar la progresión completa y el retorno a Hallway.
-
-**Gate:** luz, armario, llave y ordenador siguen claros en ambas realidades.
-
-### Bloque 10 - Barrido visual de Library
-
-- **Rama recomendada:** `art/s4-library-polish`
-- [ ] Mejorar estantería principal, estantería secreta y Worn Book.
-- [ ] Revisar Floppy Disk, panel de código y Basement Door.
-- [ ] Revisar salida a Hallway.
-- [ ] Revisar Memory 04 en Other Side.
-- [ ] Validar Worn Book -> Disk -> código -> acceso a Basement.
-
-**Gate:** el secreto y el panel son visibles sin instrucciones externas.
-
-### Bloque 11 - Barrido visual de Basement
-
-- **Rama recomendada:** `art/s4-basement-polish`
-- [ ] Mejorar caja de efectos, válvula, manivela y tuberías.
-- [ ] Revisar vapor, manifestación y estado Normal / Other Side.
-- [ ] Revisar Memory 05 en Other Side.
-- [ ] Revisar salida a Library y salida desbloqueada al Forest.
-- [ ] Validar evidencia -> reparación -> vapor -> manifestación -> Forest.
-
-**Gate:** todo el puzzle sigue resoluble sin recurrir a nombres internos o logs.
-
-### Bloque 12 - Barrido visual de Forest
-
-- **Rama recomendada:** `art/s4-forest-polish`
-- [ ] Mejorar fondo y las cuatro capas por profundidad.
-- [ ] Revisar la sala final, mesa, luz y carta.
-- [ ] Revisar Story Overlay, tres finales y dedicatoria.
-- [ ] Revisar el restart limpio al Lobby.
-- [ ] Validar rangos `0-2`, `3-4` y `5`.
-
-**Gate:** profundidad, carta y finales son legibles sin solapamientos.
-
-### Bloque 13 - Lote experimental
-
-- **Rama recomendada:** `feat/s4-forest-light-progress`
-- [ ] No iniciar hasta cerrar el Linterna/Global Light del Bloque 5.
-- [ ] Exponer una prueba aislada de luces 2D progresivas en Forest.
-- [ ] Mantener la linterna ausente en Forest; no añadir una regla nueva por allí.
-- [ ] No obligar luz 2D para resolver puzzle, carta o finales existentes.
-- [ ] Mantener fallback visual sin Light 2D.
-
-**Gate:** prueba aislada estable en WebGL y Windows. Si supera el corte del
-29/11, crear una rama nueva por extensión: `feat/s4-forest-light-progress`.
+---
 
 ## Prioridades
 
@@ -505,7 +478,7 @@ ramas separadas sin deshacer ni reemplazar silenciosamente la entrega segura.
 | Basement | Caja, manivela, presión, vapor y manifestación sincronizados |
 | Forest | Profundidad 1-6, sala final, carta y salida narrativa |
 | Finales | Se alcanzan 0-2, 3-4 y 5 Memorias |
-| Restart | Vuelve al Lobby con estado limpio |
+| Restart | Vuelve al Main Menu con estado limpio |
 | WebGL | Inicia y completa el loop desde itch.io |
 | Windows | ZIP limpio inicia, juega y reinicia |
 

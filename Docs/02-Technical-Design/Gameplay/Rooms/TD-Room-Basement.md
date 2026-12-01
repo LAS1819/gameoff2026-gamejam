@@ -429,6 +429,29 @@ visibleInOtherReality: true
   - 00: Caja de Herramientas en Realidad Normal. Algo oxidada y cerrada.
   - 01: Caja de Herramientas en Otra Realidad. Bastante oxidada, con formas extrañas del óxido, y abierta.
 
+---
+
+### 5.12 Caja con Tubos, Cables y Jeringas / Box with Tubes, Cables and Syringes
+
+- **Narrativa:** la `Caja con Tubos, Cables y Jeringas` representa un recuerdo del pasado relacionado con el ingreso de su padre en la UCI, después de suceder lo que quiere olvidar. Recuerdos que ha intentado guardar en su memoria, dentro de una caja imaginaria.
+- **Ubicación:** se ubicará en una leja de la estantería de la izquierda (`left_shelf`).
+
+- **Id:** `box_with_tubes_cables_syringes`
+- **Nombre:** `Box with Tubes, Cables and Syringes`
+- **Interacción:** `Examine`
+  - **Textos:**
+    - *Realidad Normal:* "A box with tubes, cables and syringes. It seems it hasn't been used in years."
+    - *Otra Realidad:* "The box glows with a faint light. It contains memories of a painful past."
+- **Visible en Realidad Normal:** `true`
+- **Visible en Otra Realidad:** `true`
+- **Interactuable en Realidad Normal:** `true`
+- **Interactuable en Otra Realidad:** `true`
+- **Linterna requerida:** `true`
+
+- **Sprite:** `sprite-basement-box-with-tubes-cables-syringes-v1.png` <- Caja con Tubos, Cables y Jeringas (sólo un sprite de momento)
+
+---
+
 #### Desbloqueo de Memoria 05
 
 - La Memoria 05 sólo puede descubrirse en la Otra Realidad.
