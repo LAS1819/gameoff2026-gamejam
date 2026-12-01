@@ -2,8 +2,8 @@
 
 - **Versión:** 3.0
 - **Creado:** 2026-11-23
-- **Actualizado:** 2026-11-30
-- **Estado:** Música por progresión, ambiente Forest y loops de amenaza integrados
+- **Actualizado:** 2026-12-01
+- **Estado:** Música por progresión, ambiente Forest, loops de amenaza y ajuste de volumen integrados
 
 ---
 
@@ -129,7 +129,27 @@ La implementación futura puede exponer:
 - `AmbientVolume`;
 - `SFXVolume`.
 
-Los parámetros del mixer no requieren cambios hasta que exista Settings real.
+### Ajustes de volumen
+
+El botón Settings controla cuatro niveles desde el mismo facade:
+
+```text
+General
+Music
+SFX
+Ambience
+```
+
+La implementación actual usa multiplicadores de categoría sobre las fuentes
+activas, sin crear buses ni parámetros adicionales en el Audio Mixer:
+
+- `AudioListener.volume` controla General;
+- `MusicManager` aplica un multiplicador a música;
+- `SFXManager` aplica un multiplicador a SFX y loops;
+- `AmbientManager` aplica un multiplicador a ambiente.
+
+Los valores se representan como porcentajes `0-100%`, se ajustan en bloques
+de `10%` mediante botones retro `-` / `+`, y se guardan con `PlayerPrefs`.
 
 ---
 

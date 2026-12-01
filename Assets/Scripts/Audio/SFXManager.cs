@@ -57,6 +57,7 @@ public class SFXManager : MonoBehaviour
     private AudioSource oneShotSource;
     private AudioSource steamSource;
     private AudioSource monsterSource;
+    private float categoryVolume = 1f;
 
     public float RootVolume => rootVolume;
 
@@ -70,11 +71,24 @@ public class SFXManager : MonoBehaviour
         rootVolume = Mathf.Clamp01(volume);
         if (steamSource != null)
         {
-            steamSource.volume = rootVolume * steamLoopVolume;
+            steamSource.volume = rootVolume * steamLoopVolume * categoryVolume;
         }
         if (monsterSource != null)
         {
-            monsterSource.volume = rootVolume * monsterLoopVolume;
+            monsterSource.volume = rootVolume * monsterLoopVolume * categoryVolume;
+        }
+    }
+
+    public void SetCategoryVolume(float volume)
+    {
+        categoryVolume = Mathf.Clamp01(volume);
+        if (steamSource != null)
+        {
+            steamSource.volume = rootVolume * steamLoopVolume * categoryVolume;
+        }
+        if (monsterSource != null)
+        {
+            monsterSource.volume = rootVolume * monsterLoopVolume * categoryVolume;
         }
     }
 
@@ -89,7 +103,7 @@ public class SFXManager : MonoBehaviour
             return;
         }
 
-        oneShotSource.volume = rootVolume;
+        oneShotSource.volume = rootVolume * categoryVolume;
         oneShotSource.PlayOneShot(clip, Mathf.Clamp01(clipVolume));
     }
 
@@ -109,7 +123,7 @@ public class SFXManager : MonoBehaviour
         }
 
         steamSource.loop = true;
-        steamSource.volume = rootVolume * steamLoopVolume;
+        steamSource.volume = rootVolume * steamLoopVolume * categoryVolume;
         if (!steamSource.isPlaying)
         {
             steamSource.Play();
@@ -140,7 +154,7 @@ public class SFXManager : MonoBehaviour
         }
 
         monsterSource.loop = true;
-        monsterSource.volume = rootVolume * monsterLoopVolume;
+        monsterSource.volume = rootVolume * monsterLoopVolume * categoryVolume;
         if (!monsterSource.isPlaying)
         {
             monsterSource.Play();

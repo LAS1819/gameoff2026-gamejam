@@ -10,6 +10,7 @@ public class AmbientManager : MonoBehaviour
 
     private AudioSource ambientSource;
     private AudioClip ambientClip;
+    private float categoryVolume = 1f;
 
     private void Awake()
     {
@@ -36,7 +37,7 @@ public class AmbientManager : MonoBehaviour
         }
 
         ambientSource.loop = true;
-        ambientSource.volume = volume;
+        ambientSource.volume = volume * categoryVolume;
         if (!ambientSource.isPlaying)
         {
             ambientSource.Play();
@@ -48,6 +49,15 @@ public class AmbientManager : MonoBehaviour
         if (ambientSource != null && ambientSource.isPlaying)
         {
             ambientSource.Stop();
+        }
+    }
+
+    public void SetCategoryVolume(float volume)
+    {
+        categoryVolume = Mathf.Clamp01(volume);
+        if (ambientSource != null && ambientSource.isPlaying)
+        {
+            ambientSource.volume = this.volume * categoryVolume;
         }
     }
 

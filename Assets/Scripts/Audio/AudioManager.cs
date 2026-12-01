@@ -5,6 +5,11 @@ public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance { get; private set; }
 
+    private const string MasterVolumePref = "SilentFeel.Volume.Master";
+    private const string MusicVolumePref = "SilentFeel.Volume.Music";
+    private const string SfxVolumePref = "SilentFeel.Volume.SFX";
+    private const string AmbientVolumePref = "SilentFeel.Volume.Ambient";
+
     [SerializeField] private AudioClip themeFatherClip;
     [SerializeField] private AudioClip rememberThemeClip;
     [SerializeField] private AudioClip endingThemeClip;
@@ -20,6 +25,10 @@ public class AudioManager : MonoBehaviour
     private bool inventoryEventsSubscribed;
     private bool forestDepthEventsSubscribed;
     private bool rememberThemeUnlocked;
+    private float masterVolume = 1f;
+    private float musicVolume = 1f;
+    private float sfxVolume = 1f;
+    private float ambientVolume = 1f;
 
     private void Awake()
     {
@@ -54,6 +63,7 @@ public class AudioManager : MonoBehaviour
             musicManager.Configure(themeFatherClip);
         }
         ambientManager.Configure(ambulanceAmbientClip);
+        LoadVolumeSettings();
     }
 
     private void OnEnable()
@@ -182,6 +192,82 @@ public class AudioManager : MonoBehaviour
         if (sfxManager != null)
         {
             sfxManager.SetRootVolume(volume);
+        }
+    }
+
+    public float MasterVolume => masterVolume;
+    public float MusicVolume => musicVolume;
+    public float SfxVolume => sfxVolume;
+    public float AmbientVolume => ambientVolume;
+
+    public void SetMasterVolume(float volume)
+    {
+        masterVolume = Mathf.Clamp01(volume);
+        AudioListener.volume = masterVolume;
+        PlayerPrefs.SetFloat(MasterVolumePref, masterVolume);
+        PlayerPrefs.Save();
+    }
+
+    public void SetMusicVolume(float volume)
+    {
+        musicVolume = Mathf.Clamp01(volume);
+        if (musicManager != null)
+        {
+            musicManager.SetCategoryVolume(musicVolume);
+        }
+        PlayerPrefs.SetFloat(MusicVolumePref, musicVolume);
+        PlayerPrefs.Save();
+    }
+
+    public void SetSfxVolume(float volume)
+    {
+        sfxVolume = Mathf.Clamp01(volume);
+        if (sfxManager != null)
+        {
+            sfxManager.SetCategoryVolume(sfxVolume);
+        }
+        PlayerPrefs.SetFloat(SfxVolumePref, sfxVolume);
+        PlayerPrefs.Save();
+    }
+
+    public void SetAmbientVolume(float volume)
+    {
+        ambientVolume = Mathf.Clamp01(volume);
+        if (ambientManager != null)
+        {
+            ambientManager.SetCategoryVolume(ambientVolume);
+        }
+        PlayerPrefs.SetFloat(AmbientVolumePref, ambientVolume);
+        PlayerPrefs.Save();
+    }
+
+    public void ResetVolumeSettings()
+    {
+        SetMasterVolume(1f);
+        SetMusicVolume(1f);
+        SetSfxVolume(1f);
+        SetAmbientVolume(1f);
+    }
+
+    private void LoadVolumeSettings()
+    {
+        masterVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(MasterVolumePref, 1f));
+        musicVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(MusicVolumePref, 1f));
+        sfxVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(SfxVolumePref, 1f));
+        ambientVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(AmbientVolumePref, 1f));
+
+        AudioListener.volume = masterVolume;
+        if (musicManager != null)
+        {
+            musicManager.SetCategoryVolume(musicVolume);
+        }
+        if (sfxManager != null)
+        {
+            sfxManager.SetCategoryVolume(sfxVolume);
+        }
+        if (ambientManager != null)
+        {
+            ambientManager.SetCategoryVolume(ambientVolume);
         }
     }
 

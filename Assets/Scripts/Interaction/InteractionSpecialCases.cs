@@ -33,11 +33,12 @@ internal static class InteractionSpecialCases
 
     public static bool ResolveMainMenuSettings()
     {
-        if (AudioManager.Instance != null)
+        if (UIManager.Instance == null)
         {
-            AudioManager.Instance.PlaySFX(SFXCue.UiDenied);
+            Debug.LogError("[InteractionSpecialCases] UIManager instance not found while opening Settings.");
+            return false;
         }
-        ShowFeedback("Some choices are already fixed here. Settings will remain unavailable in this prototype.", 1.8f);
+        UIManager.Instance.ShowSettings();
         return true;
     }
 

@@ -13,7 +13,7 @@
 Definir la familia visual final para todas las ventanas modales del MVP:
 
 - Introducción;
-- descubrimiento de Memorias;
+- Descubrimiento de Memorias;
 - Carta Revelación;
 - Resumen Final;
 - Créditos y Dedicatoria.
@@ -32,6 +32,9 @@ Familia Memory / Archive
 Familia Dark / Ending
 ├── Resumen Final
 └── Créditos y Dedicatoria
+
+El mismo frame oscuro se reutiliza también para Settings, una utilidad de
+menú compacta que no crea una cuarta familia visual.
 ```
 
 Esto mantiene el sistema simple y permite sustituir tres backgrounds sin añadir
@@ -58,6 +61,7 @@ Los PNG contienen decoracion de marco y superficie. No contienen:
 | Carta Revelación | `HUDStoryOverlayView` | `story-overlay-panel-letter` | `sprite-ui-story-letter-background-v2.png` | Implementado |
 | Resumen Final | `HUDStoryOverlayView` | ending oscuro base | `sprite-ui-story-ending-background-v2.png` | Implementado |
 | Créditos y Dedicatoria | `HUDStoryOverlayView` | `story-overlay-panel-ending-credits` | mismo ending oscuro | Reusar framing |
+| Settings de Audio | `HUDSettingsView` | `settings-panel` | mismo ending oscuro | Implementado |
 
 Jerarquías actuales:
 

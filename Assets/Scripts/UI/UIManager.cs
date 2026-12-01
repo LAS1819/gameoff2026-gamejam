@@ -107,6 +107,24 @@ public class UIManager : MonoBehaviour
         }
     }
 
+    public void ShowSettings()
+    {
+        TryResolveHudController();
+        if (hudController != null)
+        {
+            hudController.ShowSettings();
+        }
+    }
+
+    public void HideSettings()
+    {
+        TryResolveHudController();
+        if (hudController != null)
+        {
+            hudController.HideSettings();
+        }
+    }
+
     public void ShowEndingOverlay(string title, string farewell, int memoryCount)
     {
         TryResolveHudController();

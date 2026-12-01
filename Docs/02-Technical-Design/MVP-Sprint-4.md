@@ -323,35 +323,36 @@ ramas separadas sin deshacer ni reemplazar silenciosamente la entrega segura.
 ### Bloque 7 - Mejoras Finales
 
 - **Rama:** `feat/s4-final-polish`
-  - [ ] **General**
+  - [x] **General**
     - [x] UI Textos Feedback: hacer que los textos se rendericen sobre los elementos visuales. En estos momentos, aparecen detrás de los Modales de UI.
     - [x] SFX Monstruos: crear y añadir SFX que represente los Monstruos (Bedroom y Basement) y tengan loop continuo.
-    - [ ] UI Modal Backgrounds: crear y añadir backgrounds para los modales de UI (ahora están con gráficos provisionales).
+    - [x] UI Modal Backgrounds: crear y añadir backgrounds para los modales de UI (ahora están con gráficos provisionales).
     - [x] UI Modal Exclusivity: asegurar que los modales de UI bloqueen cualquier interacción con otros elementos de la Room. Desconectar colisionadores mientras el modal está activo.
-    - [ ] **Música**:
+    - [x] **Música**:
       - [x] Tema 1: añadir primer tema para Lobby, Hallway, Bedroom
       - [x] Tema 2: añadir segundo tema para rooms Library, Basement
       - [x] Tema 3: añadir tercer tema para Main Menu y para Ending
-  - [ ] **Main Room**
+  - [x] **Main Room**
     - [x] Gráficos: mejora de gráficos.
     - [x] Textos: mejora de textos con descripciones finales.
-    - [ ] Interactables:
-      - [ ] Botón Settings: quitar botón si no se le añade funcionalidad.
-  - [ ] **Lobby**
+    - [x] Interactables:
+      - [x] Botón Settings: controles retro de General, Music, SFX y Ambience con persistencia.
+  - [x] **Lobby**
     - [x] Gráficos: mejora de gráficos.
     - [x] Interactables: Reception Bell, Scattered Newspapers y Key Cabinet integrados en el catálogo y la escena.
     - [x] Textos: mejora de textos con descripciones finales.
-  - [ ] **Hallway**
+  - [x] **Hallway**
     - [x] Gráficos: mejora de gráficos.
     - [x] Interactables: Ashtray integrado en el catálogo y la escena.
     - [x] Textos: mejora de textos con descripciones finales.
-  - [ ] **Bedroom**
+  - [x] **Bedroom**
     - [x] Gráficos: mejora de gráficos.
     - [x] Interactables: Bed y Super Hero Poster
     - [x] Textos: mejora de textos con descripciones finales.
+      - [x] *Computer Screen*: muestra correctamente el código del Basement una vez insertado el floppy disk.
     - [x] Fixes
       - [x] *Wardrobe Rendering*: el Wardrobe está renderizado de forma correcta, pero cuando se interactúa en él, y se abren las puertas, el Renderizado no cuadra con los demás Interactables y se superponen de forma incorrecta. Se debe resolver aumentando la capa de renderizado en el momento que se abren las puertas.
-  - [ ] **Library**
+  - [x] **Library**
     - [x] Gráficos: mejora de gráficos.
       - [x] Background v2
       - [x] Shelf Interactive
@@ -360,7 +361,7 @@ ramas separadas sin deshacer ni reemplazar silenciosamente la entrega segura.
       - [x] *Code Panel*: se añade como Interactable independiente (antes estaba embebido en el Background).
     - [x] Textos: mejora de textos con descripciones finales.
       - [x] *Code Panel:* mejorar descripción en Other Reality para indicar que necesita un código.
-  - [ ] **Basement**
+  - [x] **Basement**
     - [x] Gráficos: mejora de gráficos.
       - [x] Background v2
     - [x] Interactables:
@@ -368,7 +369,7 @@ ramas separadas sin deshacer ni reemplazar silenciosamente la entrega segura.
     - [x] Textos: mejora de textos con descripciones finales.
     - [x] Fixes
       - [x] *Denial Manifestation*: cuando se consigue resolver el puzle del Basement y se ve cómo el Denial Manifestation desaparece, vuelve a aparecer el mismo evento de desaparición si se cambia de Realidad sin reiniciar el estado del puzle. Hay que evitar que, una vez el Denial Manifestation ha desaparecido, vuelva a aparecer.
-  - [ ] **Forest**
+  - [x] **Forest**
     - [x] Gráficos: mejora de gráficos.
       - Background Sky v2 -> 5 sprites con detalles de Luna/Eclipse/Anochecer
       - Outer Forest v2 -> Añadido de detalles a los 5 sprites.

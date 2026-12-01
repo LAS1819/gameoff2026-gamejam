@@ -89,7 +89,7 @@ public class BedroomComputerController : MonoBehaviour
             return true;
         }
 
-        var codeText = "Basement access code: 4821";
+        var codeText = "Basement access code: 1958";
         AwardBasementCode();
 
         ShowFeedback($"The monitor holds a message for me: {codeText}.", 2.6f);

@@ -71,6 +71,7 @@ public class HUDController : MonoBehaviour
     private HUDInventoryView inventoryView;
     private HUDStoryOverlayView storyView;
     private HUDMemoryDiscoveryView memoryView;
+    private HUDSettingsView settingsView;
     private int modalInputBlockedUntilFrame = -1;
 
     private void OnEnable()
@@ -117,6 +118,10 @@ public class HUDController : MonoBehaviour
         if (memoryView != null)
         {
             memoryView.Update();
+        }
+        if (settingsView != null)
+        {
+            settingsView.Update();
         }
         UpdateInteractableHover();
     }
@@ -256,6 +261,22 @@ public class HUDController : MonoBehaviour
         }
     }
 
+    public void ShowSettings()
+    {
+        if (settingsView != null)
+        {
+            settingsView.Show();
+        }
+    }
+
+    public void HideSettings()
+    {
+        if (settingsView != null)
+        {
+            settingsView.Hide();
+        }
+    }
+
     public void ShowEndingOverlay(string title, string farewell, int memoryCount)
     {
         if (storyView != null)
@@ -275,7 +296,8 @@ public class HUDController : MonoBehaviour
     public bool IsStoryOverlayVisible()
     {
         return (storyView != null && storyView.IsVisible)
-            || (memoryView != null && memoryView.IsVisible);
+            || (memoryView != null && memoryView.IsVisible)
+            || (settingsView != null && settingsView.IsVisible);
     }
 
     public bool IsModalInputBlocked()
@@ -393,6 +415,7 @@ public class HUDController : MonoBehaviour
             memory05Concept,
             memoryDiscoveryDuration);
         storyView = new HUDStoryOverlayView(this, hudRoot);
+        settingsView = new HUDSettingsView(this, hudRoot);
 
         BindShiftButton(root);
         inventoryView.Bind();

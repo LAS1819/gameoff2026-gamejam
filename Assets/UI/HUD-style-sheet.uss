@@ -429,3 +429,119 @@ VisualElement {}
     -unity-font-style: normal;
     font-size: 14px;
 }
+
+.settings-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+.settings-backdrop {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.82);
+}
+
+.settings-panel {
+    position: relative;
+    width: 58%;
+    max-width: 620px;
+    min-width: 420px;
+    min-height: 250px;
+    max-height: 320px;
+    padding: 18px 32px 16px;
+    align-items: stretch;
+    justify-content: flex-start;
+    background-image: url("project://database/Assets/Visuals/UI/Story/sprite-ui-story-ending-background-v2.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    -unity-slice-left: 24;
+    -unity-slice-top: 24;
+    -unity-slice-right: 24;
+    -unity-slice-bottom: 24;
+    -unity-slice-scale: 1;
+}
+
+.settings-eyebrow {
+    color: rgba(230, 212, 166, 0.86);
+    font-size: 11px;
+    -unity-text-align: middle-center;
+    letter-spacing: 2px;
+}
+
+.settings-title {
+    color: rgba(244, 228, 190, 0.98);
+    font-size: 20px;
+    -unity-font-definition: url("project://database/Assets/Fonts/PressStart2P-Regular-SDF.asset");
+    -unity-text-align: middle-center;
+    margin-bottom: 10px;
+}
+
+.settings-volume-row {
+    height: 34px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.settings-volume-label {
+    width: 120px;
+    color: rgba(241, 229, 201, 0.98);
+    font-size: 13px;
+}
+
+.settings-volume-controls {
+    width: 180px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.settings-volume-button {
+    width: 42px;
+    height: 34px;
+    color: rgba(248, 236, 205, 0.98);
+    background-color: rgba(70, 52, 36, 0.92);
+    border-width: 1px;
+    border-color: rgba(238, 216, 169, 0.72);
+    border-radius: 4px;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/Fonts/PressStart2P-Regular-SDF.asset");
+    font-size: 12px;
+}
+
+.settings-volume-value {
+    width: 82px;
+    color: rgba(229, 201, 134, 0.96);
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Fonts/PressStart2P-Regular-SDF.asset");
+    -unity-text-align: middle-center;
+}
+
+.settings-actions {
+    height: 42px;
+    flex-direction: row;
+    justify-content: center;
+    margin-top: 8px;
+}
+
+.settings-action-button {
+    min-width: 176px;
+    height: 42px;
+    margin: 0 8px;
+    color: rgba(248, 236, 205, 0.98);
+    background-color: rgba(70, 52, 36, 0.92);
+    border-width: 1px;
+    border-color: rgba(238, 216, 169, 0.72);
+    border-radius: 6px;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/Fonts/PressStart2P-Regular-SDF.asset");
+    font-size: 12px;
+}
