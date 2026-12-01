@@ -18,6 +18,9 @@ Lobby
   -> Forest
   -> Revelation Letter
   -> Ending
+  -> Ending summary
+  -> Credits and dedication
+  -> Project and community
   -> Restart to Main Menu
 ```
 
@@ -80,7 +83,8 @@ Implemented states:
 - SHIFT button
 - Lantern indicator
 - room and reality transition overlays
-- reusable Story Overlay for the letter and ending
+- reusable Story Overlay for the letter, ending, credits and community pages
+- retro Settings modal with persistent audio volume controls
 - Memory discovery overlay with five pixel-art sprites
 - configurable `memoryDiscoveryDuration` and manual Continue control
 - three ending variants
@@ -135,14 +139,16 @@ The prototype is accepted when:
 ## Sprint 4 work
 
 - final narrative copy and letter art integrated
-- third Credits / Dedication page and QA names integrated
+- three Ending pages integrated: Summary, Credits/Dedication and Project/Community
+- retro Main Menu Settings integrated for General, Music, SFX and Ambience
 - English delivery copy frozen
 - final SFX and audio polish integrated
-- final accessibility pass completed
+- final overlay artwork and 9-slice backgrounds integrated
+- modal interaction click-through isolation verified
 - nested-interaction hierarchy and Lantern gating stabilized
-- WebGL and Windows delivery build validation pending
-- itch.io private-draft and publication checks pending
-- Lantern and room/reality global-light baseline implemented in Sprint 4 Block 5; cursor-follow light deferred
+- WebGL and Windows delivery build validation remains the final release gate
+- itch.io private-draft and publication checks remain the final public-release gate
+- Lantern and room/reality global-light baseline implemented in Sprint 4 Block 5
 
 ## Technical rules
 

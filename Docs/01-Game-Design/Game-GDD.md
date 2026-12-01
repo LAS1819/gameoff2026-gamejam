@@ -13,8 +13,6 @@
 
 ---
 
-________________________________________
-
 ## 1. Visión general
 
 Aventura gráfica de terror psicológico basada en la exploración, la observación y la resolución de puzles mediante el cambio entre dos realidades superpuestas.
@@ -22,6 +20,11 @@ Aventura gráfica de terror psicológico basada en la exploración, la observaci
 El jugador deberá alternar entre ambas realidades utilizando la habilidad SHIFT para descubrir pistas, acceder a nuevas rutas, modificar elementos del entorno y desvelar la verdad oculta tras los acontecimientos.
 
 La experiencia está diseñada específicamente para la Game Off 2026 y gira en torno a la interpretación del tema "SHIFT" como un cambio entre diferentes planos de existencia.
+
+El protagonista ya ha muerto al comenzar la historia. Su viaje no es una búsqueda
+de supervivencia, sino una última oportunidad de atravesar sus recuerdos,
+aceptar la verdad y reencontrarse con su padre antes de continuar hacia el más
+allá.
 
 ### Características principales
 
@@ -36,8 +39,6 @@ La experiencia está diseñada específicamente para la Game Off 2026 y gira en 
 - Rejugabilidad: Eventos opcionales y múltiples finales.
 - Finalización: desenlace narrativo y reinicio opcional al Lobby.
 - Alcance: Proyecto diseñado para completarse en una game jam de un mes.
-
-________________________________________
 
 ## 2. Pilares jugables
 
@@ -58,8 +59,6 @@ Las acciones realizadas en una realidad pueden afectar a la otra.
 ### 2.4 Terror Psicológico
 
 Generar tensión mediante la ambientación, los sonidos y los eventos inesperados.
-
-________________________________________
 
 ## 3. Sistema SHIFT
 
@@ -91,8 +90,6 @@ Representa una versión alterada del mundo.
   - El jugador conserva su posición.
   - Cada escenario (o casi todos) posee una versión en ambas realidades.
 
-________________________________________
-
 ## 4. Sistema Temporal
 
 **Fuera del alcance de `0.1.9-proto`.**
@@ -100,8 +97,6 @@ ________________________________________
 La propuesta inicial de reloj global, espera y eventos por hora se conserva como
 idea histórica, pero no existe en la versión jugable. La progresión actual
 avanza únicamente mediante flags, objetos e interacciones de rooms.
-
-________________________________________
 
 ## 5. Sistema de inventario
 
@@ -117,8 +112,6 @@ ________________________________________
 - Reducir microgestión.
 - Facilitar el desarrollo.
 - Centrar la experiencia en los puzles.
-
-________________________________________
 
 ## 6. Sistema de interacción
 
@@ -140,8 +133,6 @@ La interacción utiliza clic directo sin menú contextual.
 | Usar | Interactuar con un objeto, mecanismo o elemento del escenario. |
 
 Las acciones específicas como Abrir, Cerrar, Empujar o Activar serán resueltas internamente por el sistema y no se mostrarán como opciones independientes.
-
-________________________________________
 
 ## 7. Tipos de elementos interactivos
 
@@ -180,8 +171,6 @@ Los cambios de estado podrán afectar:
 
 Los estados constituyen la base de la mayoría de puzles del juego.
 
-________________________________________
-
 ## 9. Uso de Objetos y Experimentación
 
 El jugador podrá utilizar los objetos del inventario sobre elementos del escenario.
@@ -199,8 +188,6 @@ El jugador podrá utilizar los objetos del inventario sobre elementos del escena
 - Las interacciones siempre se realizarán entre:
 - Objeto del Inventario  Elemento del Escenario
 
-________________________________________
-
 ## 10. Guardado y Progreso
 
 ### Reinicio de prototipo
@@ -214,8 +201,6 @@ El prototipo mantiene el progreso durante la sesión y ofrece reinicio completo 
 - Reiniciar restablece flags, inventario, profundidad del Forest y room activa.
 
 Un sistema de guardado persistente queda fuera del MVP. Puede evaluarse en una iteración posterior si el alcance final lo justifica.
-
-________________________________________
 
 ## 11. Eventos dinámicos y rejugabilidad
 
@@ -235,8 +220,6 @@ El juego contará con eventos opcionales capaces de modificar determinados acont
 
 - Aumentar la sensación de descubrimiento y favorecer múltiples finales sin incrementar significativamente el contenido necesario.
 
-________________________________________
-
 ## 12. Perspectiva y presentación
 
 El juego utilizará escenarios de pixel art con cámara fija.
@@ -247,8 +230,6 @@ El juego utilizará escenarios de pixel art con cámara fija.
 - Transiciones simples entre escenarios.
 
 El uso de cámara fija reduce el alcance de producción y aumenta el detalle visual de cada localización.
-
-________________________________________
 
 ## 13. Plataformas y accesibilidad
 
@@ -264,8 +245,6 @@ ________________________________________
 - Interfaz legible
 - Compatible con ratón y teclado
 - Sesiones de juego cortas
-
-________________________________________
 
 ## 14. Filosofía de diseño
 
@@ -285,5 +264,3 @@ El proyecto está diseñado específicamente para ser desarrollado por una sola 
 ### Alcance controlado
 
 - Alcance controlado y finalización del proyecto por encima de la cantidad de contenido.
-
-________________________________________

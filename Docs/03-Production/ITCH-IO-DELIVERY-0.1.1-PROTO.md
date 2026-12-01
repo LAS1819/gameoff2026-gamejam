@@ -60,13 +60,13 @@ The embed must remain 16:9. The game uses a 640x360 internal render resolution, 
 
 ### Short description
 
-> **Silent Feel** is a psychological horror point-and-click adventure created for Game Off 2026. Explore a liminal building, switch between two realities, uncover hidden memories, and discover what happened to your father.
+> **Silent Feel** is a psychological horror point-and-click adventure created for Game Off 2026. A lost protagonist explores a liminal building, switches between two realities and searches for one final chance to find his father and say goodbye.
 
 ### Full description
 
 > A silent building. Two overlapping realities. Five memories someone tried to erase.
 >
-> Explore the rooms of an abandoned sanatorium, investigate objects, solve practical puzzles, and switch between the Normal reality and the Other Side using SHIFT. Things hidden in one reality may become reachable in the other, revealing new routes and fragments of a disturbing personal history.
+> Explore a liminal building that resists a clear identity, investigate objects, solve practical puzzles, and switch between the Normal reality and the Other Side using SHIFT. The structure feels familiar but impossible, combining traces of places the protagonist remembers. Hidden things become reachable in the Other Side, revealing fragments of a disturbing personal history.
 >
 > Version `0.1.9-proto` starts at the Main Menu and contains the complete playable route through the Lobby, Hallway, Bedroom, Library, Basement, Forest, Revelation Letter, and ending.
 >
@@ -82,6 +82,7 @@ Left Click  - Interact, use an item, collect, or change rooms
 Right Click - Examine
 SHIFT / HUD - Switch reality in supported rooms
 F / Lantern - Turn the flashlight on or off in the Basement
+Settings    - General, Music, SFX and Ambience volume controls
 Escape      - Close or advance narrative interfaces
 Enter       - Close or advance narrative interfaces
 Space       - Close or advance narrative interfaces
@@ -97,6 +98,8 @@ Restart     - Reset progress and return to the Main Menu
 - A complete revelation, ending evaluation, and restart loop
 - Three endings based on the number of Memories recovered
 - Runtime HUD, inventory, story overlays, and Memory presentation
+- Persistent audio Settings for General, Music, SFX and Ambience
+- Expanded Credits, Dedication and Project/Community ending pages
 
 ### Technology
 
@@ -129,7 +132,7 @@ before the final build and itch.io submission.
 ### QA publish policy
 
 - Keep page **Draft** until all checklist items pass.
-- Run one full end-to-end session from browser embed (Main Menu -> Ending -> Restart).
+- Run one full end-to-end session from browser embed (Main Menu -> Ending -> Credits/Dedication -> Project/Community -> Restart).
 - Validate in at least one Chromium-based browser and one Firefox-based browser.
 - Re-open the page in private/incognito mode to avoid cache-based false positives.
 
@@ -173,8 +176,9 @@ Replace the GitHub URL only if the repository is moved or renamed.
 
   <h2>🌫️ The Story</h2>
   <p>
-    Explore an abandoned sanatorium and investigate rooms where objects, memories and
-    realities do not agree. Switch between the <strong>Normal reality</strong> and the
+    Explore a liminal building that refuses to reveal whether it is a hotel, a residence,
+    a hospital or something created by memory. Investigate rooms where objects,
+    memories and realities do not agree. Switch between the <strong>Normal reality</strong> and the
     <strong>Other Side</strong> using <strong>SHIFT</strong> to uncover hidden routes and
     fragments of a disturbing personal history.
   </p>
@@ -188,7 +192,8 @@ Replace the GitHub URL only if the repository is moved or renamed.
   </p>
   <p>
     <strong>Lobby → Hallway → Bedroom / Library → Basement → Forest</strong><br>
-    <strong>Revelation Letter → Ending → Restart</strong>
+    <strong>Revelation Letter → Ending → Credits/Dedication</strong><br>
+    <strong>Project/Community → Restart</strong>
   </p>
 
   <hr>
@@ -211,6 +216,10 @@ Replace the GitHub URL only if the repository is moved or renamed.
       <tr>
         <td><strong>F / Lantern Button</strong></td>
         <td>Turn the flashlight on or off in the Basement</td>
+      </tr>
+      <tr>
+        <td><strong>Main Menu Settings</strong></td>
+        <td>Adjust General, Music, SFX and Ambience volume</td>
       </tr>
       <tr>
         <td><strong>Escape / Enter / Space</strong></td>
@@ -244,6 +253,8 @@ Replace the GitHub URL only if the repository is moved or renamed.
     <li>Connected rooms, inventory objects, flags, and puzzle progression</li>
     <li>Five optional Memories with meaningful ending consequences</li>
     <li>A complete revelation, ending evaluation, and clean restart loop</li>
+    <li>Retro Main Menu Settings with persistent audio volume controls</li>
+    <li>Credits, dedication, project and community presentation pages</li>
     <li>Lantern-gated exploration through the dark Basement</li>
     <li>Global and local 2D lighting, retro cursor, and a centralized HUD</li>
   </ul>
@@ -348,7 +359,7 @@ Avoid describing scene-specific revelations or the truth behind the mystery befo
 - [ ] Zig-Art Studio community and Unity Play links are present
 - [ ] QA Testers Karq and Barbsky are credited
 - [ ] Special dedication to the father is present
-- [ ] Lobby through Ending and Restart flow works from itch.io
+- [ ] Lobby through Ending, Credits, Community and Restart flow works from itch.io
 
 ## Related guides
 

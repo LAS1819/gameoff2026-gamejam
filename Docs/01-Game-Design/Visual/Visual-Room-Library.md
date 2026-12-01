@@ -228,7 +228,7 @@ Visualmente:
 
 ## 6. Estados visuales por realidad
 
-### Realidad Normal
+**Realidad Normal:**
 
 - orden visual claro;
 - libros con lomos legibles;
@@ -236,7 +236,7 @@ Visualmente:
 - el libro desgastado es destacable, pero no imposible de ignorar;
 - la habitación parece “vivida” y archivada, no perturbada.
 
-### El Otro Lado
+**El Otro Lado:**
 
 - la misma estructura mantiene su forma, pero se desordena por la percepción;
 - algunos títulos cambian o son ilegibles;

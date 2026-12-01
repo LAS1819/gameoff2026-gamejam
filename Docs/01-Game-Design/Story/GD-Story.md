@@ -46,6 +46,17 @@ La mecánica SHIFT representa tanto un cambio entre realidades como un cambio en
 - La verdad final no consiste únicamente en descubrir que ha muerto.
 - La verdadera revelación es comprender que su padre murió meses atrás y que nunca fue capaz de aceptar esa pérdida.
 
+### El estado del protagonista
+
+El protagonista no viaja desde la vida hacia el edificio. Ya ha muerto y llega
+al límite entre su memoria y el más allá como una última oportunidad de resolver
+la despedida pendiente.
+
+El edificio no es una realidad física comprobable. Es una construcción liminal
+forjada por su negación, sus recuerdos y su necesidad de volver a ver al padre.
+Aunque el jugador desconoce esta verdad al empezar, el recorrido debe hacer que
+la respuesta resulte inevitable al terminar.
+
 ### Idea Central
 
 > El protagonista no busca a su padre porque lo eche de menos.

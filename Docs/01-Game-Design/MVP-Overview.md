@@ -7,7 +7,7 @@
 
 ## Objective
 
-Deliver a short, coherent point-and-click horror experience before final content and presentation polish.
+Deliver a complete, coherent point-and-click horror experience for the Game Off 2026 jam.
 
 The prototype now validates the complete game loop, not only the initial SHIFT foundation.
 
@@ -31,14 +31,15 @@ The prototype now validates the complete game loop, not only the initial SHIFT f
 - Basement evidence, Valve Handle, pressure release, steam, and denial manifestation
 - Forest depth advance and final black-room state
 - Revelation Letter and Memory-dependent ending
-- ending summary and restart loop
+- ending summary, expanded credits/community page and restart loop
+- audio Settings in the Main Menu
 
 ## Player inputs
 
 - Left click: interact / use / collect / transition
 - Right click: examine
 - SHIFT or HUD button: change reality in supported rooms
-- Continue / Restart controls in the Story Overlay
+- Continue / Community / Restart controls in the Story Overlay
 - F / HUD button to toggle the Lantern in the Basement
 
 ## Ending structure
@@ -53,17 +54,17 @@ Memories are optional, hidden progression Flags:
 
 ```text
 Lobby -> Hallway -> Bedroom / Library -> Basement -> Forest
-      -> Letter -> Ending summary -> Main Menu
+      -> Letter -> Ending summary -> Credits/Dedication
+      -> Project/Community -> Main Menu
 ```
 
 The Forest cannot return to the Basement. It is the terminal narrative route.
 
-## Still deferred
+## Final delivery scope
 
 - final WebGL and Windows build validation
-- private itch.io draft validation before public release
-- remaining visual polish and accessibility checks
-- post-release QA and balancing from player feedback
+- itch.io private-draft and public publication checks
+- only critical fixes found during build validation
 
 The full final-sprint plan is in
 [MVP-Sprint-4.md](../02-Technical-Design/MVP-Sprint-4.md).

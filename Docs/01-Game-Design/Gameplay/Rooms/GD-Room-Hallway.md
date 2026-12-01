@@ -12,7 +12,7 @@
 
 ## 1. Qué representa esta Room
 
-El Hallway es la primera habitación donde el juego deja claro que el edificio ya no funciona como lo hacía antes. Es la zona de transición entre la seguridad del Lobby y la inestabilidad del sanatorio, y funciona como el primer gran punto de ruptura tanto de la geometría del espacio como de la percepción del protagonista.
+El Hallway es la primera habitación donde el juego deja claro que el edificio ya no funciona como lo hacía antes. Es la zona de transición entre la seguridad del Lobby y la inestabilidad del lugar liminal, y funciona como el primer gran punto de ruptura tanto de la geometría del espacio como de la percepción del protagonista.
 
 Desde la perspectiva narrativa, esta Room representa la primera grieta emocional del personaje: el pasillo no es solo un lugar físico, sino la primera manifestación de la mentira que ha construido para no aceptar la muerte de su padre. El edificio empieza a reflejar lo que él no quiere admitir: que su memoria no es estable, que la ausencia no es un camino cómodo y que la verdad siempre acaba apareciendo bajo otra forma.
 
@@ -120,4 +120,4 @@ No hay un ítem clave principal en el Hallway, sino una comprensión clave: que 
 
 ## 7. Resumen corto
 
-El Hallway es la primera prueba real del sanatorio: una zona estrecha, opresiva y cambiante en la que el jugador descubre que avanzar no siempre implica seguir el mismo camino. Aquí se introduce la mecánica esencial del juego y la sensación de que el edificio no está estable ni en un solo estado de realidad.
+El Hallway es la primera prueba real del edificio liminal: una zona estrecha, opresiva y cambiante en la que el jugador descubre que avanzar no siempre implica seguir el mismo camino. Aquí se introduce la mecánica esencial del juego y la sensación de que el edificio no está estable ni en un solo estado de realidad.

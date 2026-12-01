@@ -56,7 +56,8 @@ NOTA: para ahorrar tiempo, realizar recompilaciones sobre la misma carpeta de sa
    - entrada de ratón (clic izquierdo/derecho),
    - transición entre salas clave,
    - HUD visible y funcional,
-   - ending y retorno al lobby.
+   - Settings de volumen y persistencia,
+   - Ending, créditos, comunidad y retorno al Main Menu.
 
 ## 3) Build Windows
 
@@ -94,7 +95,8 @@ NOTA: para ahorrar tiempo, realizar recompilaciones sobre la misma carpeta de sa
    - arranque sin popup de error,
    - input y navegación idénticos a Editor,
    - audio y UI correctos,
-   - cierre y reapertura sin problemas.
+   - Settings de audio y PlayerPrefs persistentes,
+   - Ending, créditos, comunidad y cierre/reapertura sin problemas.
 
 ## 4) Entrega temprana en itch.io (recomendada)
 
@@ -117,6 +119,8 @@ La configuración de la página, los metadatos y el texto listo para publicar es
 - [ ] Build WebGL generada y probada
 - [ ] Build Windows generada y probada
 - [ ] Test básico de flujo completo superado
+- [ ] Settings de audio probado y valores persistidos/reiniciados
+- [ ] Secuencia Ending -> Credits -> Community -> Restart probada
 - [ ] Draft de itch.io publicado en privado para validación interna
 - [ ] Resolución WebGL configurada a **640 x 360** y probada dentro de un embed 16:9
 - [ ] Resolución Windows configurada a **1920 x 1080** como predeterminada y probada también en una ventana 1280 x 720

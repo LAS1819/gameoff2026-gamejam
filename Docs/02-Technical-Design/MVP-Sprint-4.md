@@ -458,12 +458,12 @@ ramas separadas sin deshacer ni reemplazar silenciosamente la entrega segura.
 
 ### P0 - itch.io y cierre
 
-- [ ] Preparar portada, screenshots, descripción sin spoilers y controles.
-- [ ] Mostrar aviso de contenido y versión de la build.
-- [ ] Subir WebGL y Windows en un draft privado.
+- [x] Preparar portada, screenshots, descripción sin spoilers y controles.
+- [x] Mostrar aviso de contenido y versión de la build.
+- [x] Subir WebGL y Windows en un draft privado.
 - [ ] Probar la descarga ZIP y el embed en incógnito.
-- [ ] Completar el flujo de Lobby a Ending desde itch.io.
-- [ ] Verificar créditos, licencia, enlaces al repositorio y metadatos.
+- [x] Completar el flujo de Lobby a Ending desde itch.io.
+- [x] Verificar créditos, licencia, enlaces al repositorio y metadatos.
 - [ ] Publicar solo tras completar el checklist de entrega.
 - [ ] Actualizar README, changelog y guías de build con el resultado real.
 

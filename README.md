@@ -10,7 +10,9 @@
 
 `0.1.9-proto` is the complete playable point-and-click horror JAM release created for Game Off 2026.
 
-The player explores a liminal building by switching between the Normal reality and the Other Side, recovering memories, and following the truth behind a father's disappearance. The current prototype includes the full route from the Lobby to the Forest, revelation letter, ending evaluation, and restart loop.
+The player explores a liminal building created from personal memory, switching between the Normal reality and the Other Side, recovering memories, and following the truth behind a father's disappearance. The building has no fixed real-world identity and may feel at times like a hotel, a residence, a hospital or a place that has never existed. The current prototype includes the full route from the Lobby to the Forest, revelation letter, ending evaluation, and restart loop.
+
+The protagonist begins a final journey through memory and liminal reality for one last chance to face the truth, find his father and complete the farewell that remained unfinished.
 
 ## Table of contents
 
@@ -48,6 +50,8 @@ Main Menu
   -> Forest
   -> Revelation Letter
   -> Ending
+  -> Credits and Dedication
+  -> Project and Community
   -> Restart to Main Menu
 ```
 
@@ -64,6 +68,8 @@ The ending depends on the number of optional Memories recovered:
 - Reality switching (Normal / Other Side) in supported Rooms
 - Forest depth progression with final reveal sequence
 - Updated runtime audio routing (music, ambience, world loops)
+- Retro Main Menu Settings for General, Music, SFX and Ambience volumes
+- Expanded Credits flow with dedication and Project/Community page
 - Finalized public-facing copy and delivery checklists for release
 
 ## Prototype highlights
@@ -79,10 +85,13 @@ The ending depends on the number of optional Memories recovered:
 - Basement pressure, steam, and denial manifestation sequence
 - Four-layer Forest depth progression
 - Revelation letter and reusable Story Overlay
-- Ending summary, Memory count, and restart loop
+- Ending summary, Memory count, expanded Credits/Dedication and Project/Community pages
+- Retro Main Menu Settings with persistent volume preferences
 - Runtime music and centralized HUD
 - Custom retro cursor with system-cursor fallback
 - Graphical 9-slice backgrounds for Memory, Revelation Letter, and Ending overlays
+- Expanded final overlay flow: Summary, Credits/Dedication and Project/Community
+- Settings modal with persistent audio volume preferences
 - Global Room/Reality lighting plus Lantern gating in Basement
 - Local Sprite Lights for HORIZON, Bedroom ceiling and Forest ambulance lights
 - Forest depth 1-6 with progressive lights and a final no-light table scene

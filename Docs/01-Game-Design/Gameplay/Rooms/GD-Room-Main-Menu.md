@@ -113,14 +113,14 @@ Al clicar la puerta:
 
 En `0.1.9-proto`, `Settings` abre un modal retro de audio con volumen persistente.
 
-Comportamiento MVP:
+Comportamiento final:
 
-- muestra feedback: `Settings are not available in this prototype.`;
-- mantiene visible el menú;
-- no modifica flags ni progreso.
-
-Si en una iteración posterior se añaden volumen o vídeo, deben configurarse
-mediante el HUD y reutilizando este mismo interactable.
+- permite ajustar General, Music, SFX y Ambience;
+- usa botones retro `-` y `+` en incrementos de 10%;
+- permite restaurar 100% con `Reset`;
+- persiste los valores con `PlayerPrefs`;
+- mantiene el menú abierto en segundo plano;
+- no modifica flags ni progreso de partida.
 
 ---
 
