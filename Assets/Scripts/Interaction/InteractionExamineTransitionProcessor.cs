@@ -108,7 +108,15 @@ internal static class InteractionExamineTransitionProcessor
 
         if (UIManager.Instance != null)
         {
+            var currentReality = RealityManager.Instance != null
+                ? RealityManager.Instance.CurrentReality
+                : RealityType.Normal;
+            var examinationDescription = interactable.GetDescriptionForReality(currentReality);
             UIManager.Instance.ShowMemoryDiscovery(memory);
+            if (!string.IsNullOrWhiteSpace(examinationDescription))
+            {
+                UIManager.Instance.ShowFeedback(examinationDescription);
+            }
         }
 
         return true;

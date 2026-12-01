@@ -155,15 +155,10 @@ La longitud se cuenta después de `Trim()` y no se puede usar `Random` o
 escape secuencias como criterio de lectura. El límite máximo evita que cualquier
 texto de catálogo pueda bloquear información por demasiado tiempo.
 
-Casos excepcionales que sí pueden usar override:
-
-- código del ordenador que debe permanecer hasta confirmar que el jugador pudo
-  leerlo;
-- revelaciones narrativas críticas;
-- mensajes que se eliminan manualmente.
-
-No crear una tabla de duración por Room ni por interacción. La política central
-debe cubrir toda la UI y solo permitir overrides breves y documentados.
+No existe una tabla de duración por Room o por interacción. La política central
+cubre toda la UI. Si un mensaje crítico necesita permanecer más tiempo, el
+jugador puede cerrarlo pulsando directamente sobre el propio recuadro de
+feedback; no debe añadirse una excepción de duración por código.
 
 #### Validación requerida
 
