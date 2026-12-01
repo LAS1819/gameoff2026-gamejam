@@ -91,6 +91,29 @@ VisualElement {}
     opacity: 1;
 }
 
+.game-version-label {
+    position: absolute;
+    top: 10px;
+    right: 25px;
+    color: rgba(238, 216, 169, 0.92);
+    font-size: 8px;
+    -unity-font-definition: url("project://database/Assets/Fonts/PressStart2P-Regular-SDF.asset");
+    -unity-text-align: upper-center;
+    white-space: nowrap;
+}
+
+.studio-copyright-label {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    translate: -50% 0;
+    color: rgba(238, 216, 169, 0.74);
+    font-size: 10px;
+    -unity-font-definition: url("project://database/Assets/Fonts/PressStart2P-Regular-SDF.asset");
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
 .hover-name-text {
     position: absolute;
     left: 50%;
@@ -222,7 +245,6 @@ VisualElement {}
     -unity-slice-top: 24;
     -unity-slice-right: 24;
     -unity-slice-bottom: 24;
-    -unity-slice-scale: 1;
 }
 
 .memory-discovery-image {
@@ -305,7 +327,6 @@ VisualElement {}
     -unity-slice-top: 24;
     -unity-slice-right: 24;
     -unity-slice-bottom: 24;
-    -unity-slice-scale: 1;
     flex-direction: column;
     overflow: visible;
 }
@@ -465,7 +486,6 @@ VisualElement {}
     -unity-slice-top: 24;
     -unity-slice-right: 24;
     -unity-slice-bottom: 24;
-    -unity-slice-scale: 1;
 }
 
 .settings-eyebrow {

@@ -50,6 +50,8 @@ public class HUDController : MonoBehaviour
     private PanelRenderer.VersionedUIReloadCallback reloadCallback;
     private Label feedbackText;
     private Label hoverNameText;
+    private Label gameVersionLabel;
+    private Label studioCopyrightLabel;
     private VisualElement shiftButton;
     private VisualElement lanternIcon;
     private VisualElement transitionOverlay;
@@ -330,6 +332,14 @@ public class HUDController : MonoBehaviour
         {
             feedbackText.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
         }
+        if (gameVersionLabel != null)
+        {
+            gameVersionLabel.style.display = visible && isMainMenu ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+        if (studioCopyrightLabel != null)
+        {
+            studioCopyrightLabel.style.display = visible && isMainMenu ? DisplayStyle.Flex : DisplayStyle.None;
+        }
         if (shiftButton != null)
         {
             shiftButton.style.display = visible && !isMainMenu ? DisplayStyle.Flex : DisplayStyle.None;
@@ -386,6 +396,30 @@ public class HUDController : MonoBehaviour
         inventoryPanel = root.Q<VisualElement>("inventory-panel");
         feedbackText = root.Q<Label>("feedback-text");
         hoverNameText = root.Q<Label>("hover-name-text");
+        gameVersionLabel = root.Q<Label>("game-version-label");
+        if (gameVersionLabel == null)
+        {
+            gameVersionLabel = new Label
+            {
+                name = "game-version-label",
+                text = "v" + Application.version
+            };
+            gameVersionLabel.AddToClassList("game-version-label");
+            gameVersionLabel.pickingMode = PickingMode.Ignore;
+            hudRoot.Add(gameVersionLabel);
+        }
+        studioCopyrightLabel = root.Q<Label>("studio-copyright-label");
+        if (studioCopyrightLabel == null)
+        {
+            studioCopyrightLabel = new Label
+            {
+                name = "studio-copyright-label",
+                text = "Zig-Art Studio (c) 2026"
+            };
+            studioCopyrightLabel.AddToClassList("studio-copyright-label");
+            studioCopyrightLabel.pickingMode = PickingMode.Ignore;
+            hudRoot.Add(studioCopyrightLabel);
+        }
         if (hoverNameText == null)
         {
             hoverNameText = new Label

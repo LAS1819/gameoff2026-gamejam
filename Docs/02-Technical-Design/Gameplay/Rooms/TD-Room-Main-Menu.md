@@ -2,7 +2,7 @@
 
 - **Versión:** 1.1
 - **Creado:** 2026-11-25
-- **Estado:** Integrado en el flujo de RoomData; documentación preparada para versión/copyright
+- **Estado:** Integrado en el flujo de RoomData; versión/copyright implementados
 
 ---
 
@@ -253,9 +253,8 @@ Estilo recomendado:
 ```uss
 .game-version-label {
     position: absolute;
-    top: 112px;
-    left: 50%;
-    translate: -50% 0;
+    top: 205px;
+    right: 34px;
     color: rgba(238, 216, 169, 0.90);
     font-size: 12px;
     -unity-text-align: middle-center;
