@@ -38,6 +38,7 @@ This folder contains the active technical reference for the `0.1.7-proto` vertic
 - [SFX](./Audio/TD-SFX.md)
 - [Music](./Audio/TD-Music.md)
 - [Ambience](./Audio/TD-Ambience.md)
+- [PlayerPrefs](./Settings/TD-PlayerPrefs.md)
 
 ## Sprint history
 

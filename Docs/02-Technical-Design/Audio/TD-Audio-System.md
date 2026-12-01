@@ -151,6 +151,9 @@ activas, sin crear buses ni parámetros adicionales en el Audio Mixer:
 Los valores se representan como porcentajes `0-100%`, se ajustan en bloques
 de `10%` mediante botones retro `-` / `+`, y se guardan con `PlayerPrefs`.
 
+La política completa de claves, lectura, reset y WebGL está documentada en
+[TD-PlayerPrefs.md](../Settings/TD-PlayerPrefs.md).
+
 ---
 
 ## 6. Importación
