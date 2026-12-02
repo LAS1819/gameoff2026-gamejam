@@ -230,6 +230,26 @@ This repository is public for the Game Off 2026 jam. It may contain work-in-prog
 
 ## License
 
-No project-wide code or asset license has been declared yet. All rights remain reserved unless explicitly stated otherwise.
+### Source Code
 
-Third-party packages, fonts, audio, and assets retain their original licenses and attribution requirements. Please do not assume that the repository content can be redistributed, modified, or reused commercially without permission.
+This repository's source code is licensed under:
+
+GNU General Public License v3.0 (GPL-3.0)
+
+### Assets and Documentation
+
+The following are licensed separately under
+Creative Commons Attribution-NonCommercial 4.0:
+
+- Narrative
+- Story content
+- Documentation
+- Artwork
+- Audio
+- Characters
+- World design
+- Room designs
+
+Commercial reuse is not permitted without explicit author permission.
+
+Copyright © 2026 Zig-Art Studio
