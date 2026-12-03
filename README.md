@@ -4,7 +4,7 @@
 [![Unity](https://img.shields.io/badge/Unity-6000.6.9f1-000000?logo=unity&logoColor=white)](https://unity.com/releases/editor/whats-new/6000.6.9)
 [![Platforms](https://img.shields.io/badge/platforms-WebGL%20%7C%20Windows-blue)](#play)
 [![Status](https://img.shields.io/badge/status-playable%20prototype-yellow)](#current-scope)
-[![License](https://img.shields.io/badge/license-not%20declared-lightgrey)](#license)
+[![License](https://img.shields.io/badge/License-GPL%203.0-lightgrey)](#license)
 
 **A psychological horror point-and-click prototype for Game Off 2026.**
 
@@ -230,6 +230,26 @@ This repository is public for the Game Off 2026 jam. It may contain work-in-prog
 
 ## License
 
-No project-wide code or asset license has been declared yet. All rights remain reserved unless explicitly stated otherwise.
+### Source Code
 
-Third-party packages, fonts, audio, and assets retain their original licenses and attribution requirements. Please do not assume that the repository content can be redistributed, modified, or reused commercially without permission.
+This repository's source code is licensed under:
+
+GNU General Public License v3.0 (GPL-3.0)
+
+### Assets and Documentation
+
+The following are licensed separately under
+Creative Commons Attribution-NonCommercial 4.0:
+
+- Narrative
+- Story content
+- Documentation
+- Artwork
+- Audio
+- Characters
+- World design
+- Room designs
+
+Commercial reuse is not permitted without explicit author permission.
+
+Copyright © 2026 Zig-Art Studio
