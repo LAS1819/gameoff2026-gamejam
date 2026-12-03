@@ -4,7 +4,7 @@
 [![Unity](https://img.shields.io/badge/Unity-6000.6.9f1-000000?logo=unity&logoColor=white)](https://unity.com/releases/editor/whats-new/6000.6.9)
 [![Platforms](https://img.shields.io/badge/platforms-WebGL%20%7C%20Windows-blue)](#play)
 [![Status](https://img.shields.io/badge/status-playable%20prototype-yellow)](#current-scope)
-[![License](https://img.shields.io/badge/license-not%20declared-lightgrey)](#license)
+[![License](https://img.shields.io/badge/License-GPL%203.0-lightgrey)](#license)
 
 **A psychological horror point-and-click prototype for Game Off 2026.**
 
